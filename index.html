@@ -86,25 +86,10 @@
       justify-content: space-between;
       padding: 4px 0 12px;
     }
-    .brand {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-    .brand-title {
-      font-size: 17px;
-      font-weight: 700;
-      letter-spacing: -.3px;
-    }
-    .brand-date {
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .top-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .brand { display: flex; align-items: baseline; gap: 8px; }
+    .brand-title { font-size: 17px; font-weight: 700; letter-spacing: -.3px; }
+    .brand-date { font-size: 13px; color: var(--muted); }
+    .top-actions { display: flex; align-items: center; gap: 4px; }
 
     /* Buttons & Inputs */
     button, .btn-link {
@@ -126,37 +111,13 @@
     }
     button:active, .btn-link:active { opacity: .65; }
 
-    .btn-icon {
-      width: 34px;
-      height: 34px;
-      padding: 0;
-      border-radius: 9px;
-      color: var(--muted);
-    }
+    .btn-icon { width: 34px; height: 34px; padding: 0; border-radius: 9px; color: var(--muted); }
     .btn-icon:hover { color: var(--text); }
-
-    .btn-solid {
-      background: var(--accent);
-      color: var(--accent-inv);
-      font-weight: 600;
-    }
-    .btn-subtle {
-      background: var(--surface-2);
-      border-color: var(--border);
-      color: var(--text);
-    }
-    .btn-outline {
-      border-color: var(--border);
-      color: var(--muted);
-    }
-    .btn-outline.active {
-      border-color: var(--text);
-      color: var(--text);
-    }
-    .btn-danger {
-      color: var(--lesson);
-      border-color: var(--border);
-    }
+    .btn-solid { background: var(--accent); color: var(--accent-inv); font-weight: 600; }
+    .btn-subtle { background: var(--surface-2); border-color: var(--border); color: var(--text); }
+    .btn-outline { border-color: var(--border); color: var(--muted); }
+    .btn-outline.active { border-color: var(--text); color: var(--text); }
+    .btn-danger { color: var(--lesson); border-color: var(--border); }
     .btn-xs { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
 
     input, select, textarea {
@@ -172,12 +133,12 @@
       transition: border-color .15s;
     }
     input:focus, select:focus, textarea:focus { border-color: var(--muted); }
-    textarea { resize: vertical; min-height: 80px; line-height: 1.45; }
+    textarea { resize: vertical; min-height: 84px; line-height: 1.45; }
 
     svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
     svg.ico-sm { width: 14px; height: 14px; }
 
-    /* Live Status Card (Flat & Minimal) */
+    /* Live Status Card */
     .live-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -185,112 +146,32 @@
       padding: 14px 15px;
       margin-bottom: 14px;
     }
-    .live-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-    .live-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .status-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--muted);
-    }
+    .live-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 6px; }
+    .live-status { display: inline-flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 600; color: var(--muted); }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
     .live-card.is-lesson .status-dot { background: var(--lesson); }
     .live-card.is-lesson .live-status { color: var(--lesson); }
     .live-card.is-lesson.is-soon .status-dot { background: var(--warn); }
     .live-card.is-lesson.is-soon .live-status { color: var(--warn); }
     .live-card.is-break .status-dot { background: var(--break); }
     .live-card.is-break .live-status { color: var(--break); }
-
-    .live-clock {
-      font-size: 12px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .live-main {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-    }
-    .live-subject {
-      font-size: 19px;
-      font-weight: 700;
-      letter-spacing: -.3px;
-      line-height: 1.2;
-      min-width: 0;
-    }
-    .live-timer {
-      font-size: 28px;
-      font-weight: 700;
-      letter-spacing: -.8px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-      flex-shrink: 0;
-    }
+    .live-clock { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .live-main { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .live-subject { font-size: 19px; font-weight: 700; letter-spacing: -.3px; line-height: 1.2; min-width: 0; }
+    .live-timer { font-size: 28px; font-weight: 700; letter-spacing: -.8px; font-variant-numeric: tabular-nums; line-height: 1; flex-shrink: 0; }
     .live-card.is-soon .live-timer { color: var(--warn); }
-
-    .live-sub {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 5px;
-      display: flex;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .live-room {
-      color: var(--text);
-      font-weight: 600;
-    }
-
-    .progress-track {
-      height: 3px;
-      background: var(--surface-2);
-      border-radius: 99px;
-      overflow: hidden;
-      margin-top: 12px;
-    }
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: var(--muted);
-      transition: width .7s linear, background .25s ease;
-    }
+    .live-sub { font-size: 12px; color: var(--muted); margin-top: 5px; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .live-room { color: var(--text); font-weight: 600; }
+    .progress-track { height: 3px; background: var(--surface-2); border-radius: 99px; overflow: hidden; margin-top: 12px; }
+    .progress-fill { height: 100%; width: 0%; background: var(--muted); transition: width .7s linear, background .25s ease; }
     .live-card.is-lesson .progress-fill { background: var(--lesson); }
     .live-card.is-lesson.is-soon .progress-fill { background: var(--warn); }
     .live-card.is-break .progress-fill { background: var(--break); }
     .live-card.is-done .progress-fill { background: var(--ok); }
-
-    .live-quiet {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 13px;
-      color: var(--muted);
-    }
-    .live-quiet strong { color: var(--text); font-weight: 600; }
+    .live-quiet { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted); }
 
     /* Days Strip */
-    .days-row {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
+    .days-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
     .day-pill {
       padding: 8px 4px;
       border-radius: 10px;
@@ -306,46 +187,15 @@
     .day-pill .d-name { font-size: 12px; font-weight: 600; }
     .day-pill .d-num { font-size: 11px; font-variant-numeric: tabular-nums; opacity: .75; }
     .day-pill.today { border-color: var(--border); }
-    .day-pill.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: var(--accent-inv);
-    }
-    .day-pill.has-ovr::after {
-      content: "";
-      position: absolute;
-      top: 5px;
-      right: 6px;
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--warn);
-    }
+    .day-pill.active { background: var(--accent); border-color: var(--accent); color: var(--accent-inv); }
+    .day-pill.has-ovr::after { content: ""; position: absolute; top: 5px; right: 6px; width: 4px; height: 4px; border-radius: 50%; background: var(--warn); }
 
-    /* Subtle Day Action Row */
-    .day-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-      padding: 2px 0;
-    }
-    .day-info {
-      font-size: 12px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .day-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; padding: 2px 0; }
+    .day-info { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
     .day-info strong { color: var(--text); font-weight: 600; }
-    .day-actions {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .day-actions { display: flex; align-items: center; gap: 4px; }
 
-    /* Banners (Note & Photo) */
+    /* Banners */
     .inline-banner {
       display: flex;
       align-items: center;
@@ -359,349 +209,105 @@
       font-size: 13px;
       cursor: pointer;
     }
-    .inline-banner-left {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      min-width: 0;
-      flex: 1;
-    }
-    .inline-banner-text {
-      min-width: 0;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-    .thumb-sm {
-      width: 30px;
-      height: 30px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      flex-shrink: 0;
-    }
+    .inline-banner-left { display: flex; align-items: center; gap: 9px; min-width: 0; flex: 1; }
+    .inline-banner-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .thumb-sm { width: 30px; height: 30px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
 
-    /* Lesson List (Clean Divided List) */
-    .lesson-list {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      overflow: hidden;
-    }
-    .lesson-item {
-      border-bottom: 1px solid var(--border-soft);
-      position: relative;
-    }
+    /* Lesson List */
+    .lesson-list { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); overflow: hidden; }
+    .lesson-item { border-bottom: 1px solid var(--border-soft); position: relative; }
     .lesson-item:last-child { border-bottom: none; }
-    .lesson-item.current::before {
-      content: "";
-      position: absolute;
-      left: 0;
-      top: 0;
-      bottom: 0;
-      width: 3px;
-      background: var(--lesson);
-    }
+    .lesson-item.current::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--lesson); }
     .lesson-item.past .lesson-row { opacity: .45; }
-    .lesson-item.cancelled .lesson-name {
-      text-decoration: line-through;
-      color: var(--muted);
-    }
-
-    .lesson-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      cursor: pointer;
-    }
-    .lesson-idx {
-      width: 18px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      text-align: center;
-      flex-shrink: 0;
-    }
+    .lesson-item.cancelled .lesson-name { text-decoration: line-through; color: var(--muted); }
+    .lesson-row { display: flex; align-items: center; gap: 12px; padding: 12px 14px; cursor: pointer; }
+    .lesson-idx { width: 18px; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; text-align: center; flex-shrink: 0; }
     .lesson-item.current .lesson-idx { color: var(--lesson); font-weight: 700; }
-
     .lesson-body { flex: 1; min-width: 0; }
-    .lesson-top {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
-    .lesson-name {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: -.15px;
-    }
-    .lesson-meta {
-      font-size: 12px;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-      margin-top: 1px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .mark-dot {
-      font-size: 10px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: .3px;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 1px 5px;
-      border-radius: 5px;
-    }
+    .lesson-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .lesson-name { font-size: 15px; font-weight: 600; letter-spacing: -.15px; }
+    .lesson-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 1px; display: flex; align-items: center; gap: 6px; }
+    .mark-dot { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .3px; color: var(--muted); border: 1px solid var(--border); padding: 1px 5px; border-radius: 5px; }
     .mark-dot.dop { color: var(--dop); border-color: transparent; background: var(--surface-2); }
     .mark-dot.ovr { color: var(--warn); border-color: transparent; background: var(--surface-2); }
     .mark-dot.cancel { color: var(--lesson); border-color: transparent; background: var(--surface-2); }
-
-    .lesson-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-end;
-      gap: 3px;
-      flex-shrink: 0;
-    }
-    .lesson-room {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
+    .lesson-right { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+    .lesson-room { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
     .lesson-item.current .lesson-room { color: var(--text); }
-    .hw-pip {
-      font-size: 11px;
-      color: var(--break);
-      font-weight: 600;
-    }
+    .hw-pip { font-size: 11px; color: var(--break); font-weight: 600; }
     .hw-pip.due { color: var(--warn); }
     .hw-pip.done { color: var(--ok); }
 
-    /* Inline Lesson Drawer (HW + 1-Tap Override) */
-    .lesson-drawer {
-      display: none;
-      padding: 2px 14px 14px 44px;
-      background: var(--bg);
-      border-top: 1px solid var(--border-soft);
-    }
+    /* Inline Lesson Drawer */
+    .lesson-drawer { display: none; padding: 2px 14px 14px 44px; background: var(--bg); border-top: 1px solid var(--border-soft); }
     .lesson-item.expanded .lesson-drawer { display: block; }
-
     .drawer-section { margin-top: 10px; }
-    .drawer-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-      margin-bottom: 6px;
-    }
-
-    .inline-ovr-grid {
-      display: grid;
-      grid-template-columns: 1fr 68px;
-      gap: 6px;
-      margin-bottom: 6px;
-    }
-    .inline-ovr-actions {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-    }
+    .drawer-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; margin-bottom: 6px; }
+    .inline-ovr-grid { display: grid; grid-template-columns: 1fr 68px; gap: 6px; margin-bottom: 6px; }
+    .inline-ovr-actions { display: flex; gap: 6px; flex-wrap: wrap; }
 
     /* Homework Items */
     .hw-list { display: flex; flex-direction: column; gap: 6px; }
-    .hw-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .lesson-drawer .hw-card { background: var(--surface); }
-
-    .hw-check {
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      border: 1.5px solid var(--muted);
-      padding: 0;
-      margin-top: 2px;
-      flex-shrink: 0;
-      color: transparent;
-    }
-    .hw-card.completed .hw-check {
-      background: var(--ok);
-      border-color: var(--ok);
-      color: #fff;
-    }
+    .hw-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; display: flex; align-items: flex-start; gap: 10px; }
+    .hw-check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--muted); padding: 0; margin-top: 2px; flex-shrink: 0; color: transparent; }
+    .hw-card.completed .hw-check { background: var(--ok); border-color: var(--ok); color: #fff; }
     .hw-content { flex: 1; min-width: 0; }
     .hw-text { font-size: 14px; word-break: break-word; }
     .hw-card.completed .hw-text { text-decoration: line-through; color: var(--muted); }
-    .hw-sub {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 3px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .hw-sub { font-size: 11px; color: var(--muted); margin-top: 3px; display: flex; align-items: center; gap: 8px; }
     .hw-due-tag { color: var(--warn); font-weight: 600; }
-    .hw-photo {
-      margin-top: 6px;
-      width: 68px;
-      height: 48px;
-      border-radius: 6px;
-      object-fit: cover;
-      border: 1px solid var(--border);
-      cursor: pointer;
-      display: block;
-    }
-
-    .hw-quick-row {
-      display: flex;
-      gap: 6px;
-      margin-top: 8px;
-    }
+    .hw-photo { margin-top: 6px; width: 68px; height: 48px; border-radius: 6px; object-fit: cover; border: 1px solid var(--border); cursor: pointer; display: block; }
+    .hw-quick-row { display: flex; gap: 6px; margin-top: 8px; }
 
     /* Views */
     .view { display: none; }
     .view.active { display: block; }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin: 16px 0 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: .5px;
-    }
+    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
     .section-head:first-child { margin-top: 2px; }
-
-    .box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--r);
-      padding: 13px;
-      margin-bottom: 12px;
-    }
-
-    .empty {
-      text-align: center;
-      padding: 28px 14px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 13px; margin-bottom: 12px; }
+    .empty { text-align: center; padding: 28px 14px; color: var(--muted); font-size: 13px; }
 
     /* Grades */
-    .grade-display {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      padding: 12px 2px 14px;
-      border-bottom: 1px solid var(--border-soft);
-      margin-bottom: 12px;
-    }
-    .grade-big {
-      font-size: 38px;
-      font-weight: 700;
-      letter-spacing: -1px;
-      font-variant-numeric: tabular-nums;
-      line-height: 1;
-    }
+    .grade-display { display: flex; align-items: baseline; justify-content: space-between; padding: 12px 2px 14px; border-bottom: 1px solid var(--border-soft); margin-bottom: 12px; }
+    .grade-big { font-size: 38px; font-weight: 700; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1; }
     .grade-big.g5 { color: var(--ok); }
     .grade-big.g4 { color: var(--break); }
     .grade-big.g3 { color: var(--warn); }
     .grade-big.g2 { color: var(--lesson); }
-
-    .grade-chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      min-height: 34px;
-      margin-bottom: 12px;
-    }
-    .g-chip {
-      width: 30px;
-      height: 30px;
-      padding: 0;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-weight: 700;
-      font-size: 14px;
-    }
+    .grade-chips { display: flex; flex-wrap: wrap; gap: 6px; min-height: 34px; margin-bottom: 12px; }
+    .g-chip { width: 30px; height: 30px; padding: 0; border-radius: 8px; background: var(--surface-2); border: 1px solid var(--border); font-weight: 700; font-size: 14px; }
     .g-chip.g5 { color: var(--ok); }
     .g-chip.g4 { color: var(--break); }
     .g-chip.g3 { color: var(--warn); }
     .g-chip.g2 { color: var(--lesson); }
-
-    .grade-pad {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-    .g-key {
-      padding: 12px 0;
-      font-size: 17px;
-      font-weight: 700;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-    }
-
-    .grade-advice {
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
+    .grade-pad { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-bottom: 10px; }
+    .g-key { padding: 12px 0; font-size: 17px; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); }
+    .grade-advice { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 4px; }
     .grade-advice strong { color: var(--text); font-weight: 600; }
-
-    .grade-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 11px 13px;
-      border-bottom: 1px solid var(--border-soft);
-      cursor: pointer;
-    }
+    .grade-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 13px; border-bottom: 1px solid var(--border-soft); cursor: pointer; }
     .grade-row:last-child { border-bottom: none; }
 
     /* Segmented */
-    .seg {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
+    .seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+    .seg.two { grid-template-columns: repeat(2, 1fr); }
+    .seg button { padding: 6px 4px; font-size: 12px; color: var(--muted); border-radius: 7px; }
+    .seg button.active { background: var(--surface-2); color: var(--text); font-weight: 600; }
+
+    /* Import Preview */
+    .import-preview {
+      margin-top: 10px;
+      padding: 10px 11px;
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 3px;
-    }
-    .seg.two { grid-template-columns: repeat(2, 1fr); }
-    .seg button {
-      padding: 6px 4px;
+      border-radius: 9px;
       font-size: 12px;
       color: var(--muted);
-      border-radius: 7px;
+      max-height: 150px;
+      overflow-y: auto;
     }
-    .seg button.active {
-      background: var(--surface-2);
-      color: var(--text);
-      font-weight: 600;
-    }
+    .import-preview-head { font-weight: 600; color: var(--text); margin-bottom: 5px; }
+    .import-preview-line { padding: 2px 0; display: flex; justify-content: space-between; gap: 8px; }
+    .import-preview-line span:first-child { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* Settings Editors */
     .edit-row-bell { display: grid; grid-template-columns: 22px 1fr 1fr 28px; gap: 6px; align-items: center; margin-bottom: 6px; }
@@ -709,7 +315,7 @@
     .dop-btn { padding: 8px 2px; font-size: 11px; border: 1px solid var(--border); color: var(--muted); }
     .dop-btn.on { color: var(--dop); border-color: var(--dop); }
 
-    /* Bottom Navigation (3 minimal tabs) */
+    /* Bottom Navigation */
     .tabbar {
       position: fixed;
       bottom: 0;
@@ -722,33 +328,12 @@
       padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
       z-index: 20;
     }
-    .tabbar-inner {
-      max-width: 520px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 4px;
-    }
-    .tab-btn {
-      flex-direction: column;
-      gap: 3px;
-      padding: 6px 4px;
-      font-size: 11px;
-      color: var(--muted);
-      border-radius: 10px;
-    }
+    .tabbar-inner { max-width: 520px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .tab-btn { flex-direction: column; gap: 3px; padding: 6px 4px; font-size: 11px; color: var(--muted); border-radius: 10px; }
     .tab-btn.active { color: var(--text); }
 
-    /* Bottom Sheet Modal (Replacements Paste / Settings) */
-    .sheet-overlay {
-      position: fixed;
-      inset: 0;
-      background: var(--sheet-backdrop);
-      z-index: 50;
-      display: none;
-      align-items: flex-end;
-      justify-content: center;
-    }
+    /* Bottom Sheet Modals */
+    .sheet-overlay { position: fixed; inset: 0; background: var(--sheet-backdrop); z-index: 50; display: none; align-items: flex-end; justify-content: center; }
     .sheet-overlay.open { display: flex; }
     .sheet {
       width: 100%;
@@ -760,52 +345,16 @@
       border-radius: 18px 18px 0 0;
       padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
     }
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
+    .sheet-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
     .sheet-title { font-size: 16px; font-weight: 700; }
 
     /* Zoomable Lightbox */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, .96);
-      z-index: 60;
-      display: none;
-      flex-direction: column;
-      padding: calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
-    }
+    .lightbox { position: fixed; inset: 0; background: rgba(0, 0, 0, .96); z-index: 60; display: none; flex-direction: column; padding: calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom)); }
     .lightbox.open { display: flex; }
-    .lightbox-bar {
-      width: 100%;
-      max-width: 520px;
-      margin: 0 auto 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: #fff;
-    }
+    .lightbox-bar { width: 100%; max-width: 520px; margin: 0 auto 10px; display: flex; align-items: center; justify-content: space-between; color: #fff; }
     .lightbox-bar button { color: #fff; background: rgba(255, 255, 255, .12); padding: 6px 10px; }
-    .lightbox-stage {
-      flex: 1;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      touch-action: none;
-    }
-    .lightbox-stage img {
-      max-width: 100%;
-      max-height: 100%;
-      object-fit: contain;
-      transform-origin: center center;
-      will-change: transform;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
+    .lightbox-stage { flex: 1; overflow: hidden; display: flex; align-items: center; justify-content: center; touch-action: none; }
+    .lightbox-stage img { max-width: 100%; max-height: 100%; object-fit: contain; transform-origin: center center; will-change: transform; user-select: none; -webkit-user-drag: none; }
 
     .toast {
       position: fixed;
@@ -828,6 +377,7 @@
 
     .hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
     .row-gap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 11px; background: var(--bg); padding: 1px 4px; border-radius: 4px; }
   </style>
 </head>
 <body>
@@ -852,6 +402,41 @@
     </div>
     <div id="lightbox-stage" class="lightbox-stage">
       <img id="lightbox-img" alt="Фото" />
+    </div>
+  </div>
+
+  <!-- Smart Dnevnik.ru Import Sheet -->
+  <div id="import-sheet" class="sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">Импорт из Дневник.ру</span>
+        <button type="button" class="btn-icon" data-close-sheet="import-sheet">✕</button>
+      </div>
+
+      <div class="row-gap" style="margin-bottom:10px; justify-content:space-between;">
+        <button type="button" id="btn-paste-clipboard" class="btn-subtle btn-xs">Вставить из буфера</button>
+        <div id="import-type-group" class="seg" style="width:190px;">
+          <button type="button" class="active" data-imp-type="auto">Авто</button>
+          <button type="button" data-imp-type="hw">ДЗ</button>
+          <button type="button" data-imp-type="grades">Оценки</button>
+        </div>
+      </div>
+
+      <textarea id="import-text" rows="5" placeholder="Вставь скопированные задания или таблицу оценок из Дневник.ру (или нажми «Вставить из буфера» после Команды iOS)..."></textarea>
+
+      <div id="import-grades-mode-wrap" style="display:none; margin-top:8px;">
+        <div id="import-grades-mode" class="seg two">
+          <button type="button" class="active" data-gmode="replace">Заменить оценки</button>
+          <button type="button" data-gmode="append">Добавить к текущим</button>
+        </div>
+      </div>
+
+      <div id="import-preview" class="import-preview" style="display:none;"></div>
+
+      <div class="row-gap" style="margin-top:12px;">
+        <button type="button" id="btn-apply-import" class="btn-solid" style="flex:1;">Применить импорт</button>
+        <button type="button" id="btn-clear-import" class="btn-outline">Очистить</button>
+      </div>
     </div>
   </div>
 
@@ -904,12 +489,14 @@
         <button type="button" id="btn-reset-demo" class="btn-danger btn-xs">Сброс базы 9В</button>
       </div>
 
-      <div class="section-head"><span>Автоматизация iOS (Команды)</span></div>
+      <div class="section-head"><span>Автоматизация iOS (Дневник.ру)</span></div>
+      <div class="row-gap" style="margin-bottom:8px;">
+        <button type="button" id="btn-copy-ios-js" class="btn-subtle btn-xs">Скопировать JS для Команды iOS</button>
+      </div>
       <div class="hint" style="margin-bottom:0;">
-        Ссылки для приложения «Команды» на iPhone:<br />
-        <code>?hw=физика §14</code> — добавить ДЗ<br />
-        <code>?ovr=1 литра 25; 4 отмена</code> — замены на день<br />
-        <code>?note=Паспорт</code> — заметка дня
+        Ссылки для Safari / Команд:<br />
+        <code>?hw=физика §14</code> · <code>?grades=Физика:5,4,5</code><br />
+        <code>?ovr=1 литра 25; 4 отмена</code> · <code>?note=Паспорт</code>
       </div>
     </div>
   </div>
@@ -921,6 +508,7 @@
         <span id="top-date" class="brand-date"></span>
       </div>
       <div class="top-actions">
+        <button type="button" id="btn-open-import" class="btn-xs btn-subtle">Импорт</button>
         <a href="https://schools.dnevnik.ru/" target="_blank" rel="noopener" class="btn-link btn-xs btn-outline">Дневник</a>
         <button type="button" id="btn-open-settings" class="btn-icon" aria-label="Настройки">
           <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
@@ -952,7 +540,7 @@
       <div class="box">
         <form id="smart-hw-form">
           <div style="display:flex; gap:6px; align-items:flex-start;">
-            <textarea id="smart-hw-input" rows="1" style="min-height:40px; max-height:140px; resize:none;" placeholder="физика §14, упр 5 (можно сразу списком)"></textarea>
+            <textarea id="smart-hw-input" rows="1" style="min-height:40px; max-height:140px; resize:none;" placeholder="физика §14, упр 5 (или вставь блок из Дневник.ру)"></textarea>
             <button type="button" id="btn-hw-new-photo" class="btn-icon btn-outline" style="height:40px; width:40px;" title="Фото">
               <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
             </button>
@@ -964,12 +552,15 @@
             <button type="button" id="btn-clear-hw-photo" class="btn-xs btn-outline">Убрать</button>
           </div>
         </form>
-        <div class="hint" style="margin:7px 0 0;">Предмет и дата ближайшего урока определяются автоматически.</div>
+        <div class="hint" style="margin:7px 0 0;">Предмет, даты и дубли распознаются автоматически.</div>
       </div>
 
       <div class="section-head">
         <span>Задания (<span id="hw-count">0</span>)</span>
-        <button type="button" id="btn-clear-done" class="btn-xs btn-outline">Убрать готовые</button>
+        <div class="row-gap">
+          <button type="button" id="btn-hw-import" class="btn-xs btn-outline">Из Дневника</button>
+          <button type="button" id="btn-clear-done" class="btn-xs btn-outline">Убрать готовые</button>
+        </div>
       </div>
       <div id="all-hw-list" class="hw-list"></div>
     </section>
@@ -979,7 +570,7 @@
       <div class="box">
         <div style="display:flex; gap:8px; margin-bottom:10px;">
           <select id="grade-subject" style="flex:1;"></select>
-          <div id="grade-thr-group" class="seg two" style="width:128px; flex-shrink:0;">
+          <div id="grade-thr-group" class="seg two" style="width:120px; flex-shrink:0;">
             <button type="button" data-thr="4.5">4.5</button>
             <button type="button" data-thr="4.6">4.6</button>
           </div>
@@ -1013,7 +604,10 @@
         <div id="grade-advice" class="grade-advice"></div>
       </div>
 
-      <div class="section-head"><span>Предметы</span></div>
+      <div class="section-head">
+        <span>Предметы</span>
+        <button type="button" id="btn-grades-import" class="btn-xs btn-outline">Из Дневника</button>
+      </div>
       <div id="grade-overview" class="lesson-list"></div>
     </section>
   </main>
@@ -1044,7 +638,7 @@
         window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
       }
 
-      // Минималистичная монохромная иконка 9В для экрана «Домой» iOS
+      // Монохромная иконка 9В
       (() => {
         const c = document.createElement('canvas');
         c.width = c.height = 180;
@@ -1063,14 +657,16 @@
       const DAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'];
       const DAYS_FULL = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница'];
       const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const MONTH_KEYS = ['янв', 'фев', 'мар', 'апр', 'ма', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
       const THEME_COLORS = { dark: '#0b0b0d', amoled: '#000000', light: '#f6f6f7' };
       const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
+      // Порядок важен: «физическая культура» и «физк» идут строго раньше «физ» (Физика)
       const SUBJECTS = [
-        { keys: ['разг', 'ров'], name: 'Разговоры о важном', room: '24' },
-        { keys: ['физк', 'фк', 'спорт'], name: 'Физкультура', room: 'СЗ' },
+        { keys: ['разг', 'важном', 'ров'], name: 'Разговоры о важном', room: '24' },
+        { keys: ['физическ', 'физкульт', 'физк', 'фк', 'спорт'], name: 'Физкультура', room: 'СЗ' },
         { keys: ['физ'], name: 'Физика', room: '32' },
-        { keys: ['иск'], name: 'Искусство общения', room: '15' },
+        { keys: ['искусств', 'общен', 'иск'], name: 'Искусство общения', room: '15' },
         { keys: ['био'], name: 'Биология', room: '10' },
         { keys: ['геом'], name: 'Геометрия', room: '12' },
         { keys: ['алг'], name: 'Алгебра', room: '12' },
@@ -1079,15 +675,32 @@
         { keys: ['инф'], name: 'Информатика', room: '22' },
         { keys: ['лит'], name: 'Литература', room: '25' },
         { keys: ['англ', 'иностр', 'иняз'], name: 'Английский язык', room: '11' },
-        { keys: ['труд', 'техн'], name: 'Труд', room: '21' },
+        { keys: ['труд', 'технол', 'техн'], name: 'Труд', room: '21' },
         { keys: ['хим'], name: 'Химия', room: '20' },
         { keys: ['рус'], name: 'Русский язык', room: '25' },
-        { keys: ['вер', 'стат'], name: 'Вероятность и статистика', room: '27' },
+        { keys: ['вероят', 'стат', 'вер'], name: 'Вероятность и статистика', room: '27' },
         { keys: ['геог'], name: 'География', room: '10' },
-        { keys: ['рос', 'гориз', 'рмг'], name: 'Россия — мои горизонты', room: '20' },
-        { keys: ['обзр', 'обж'], name: 'ОБЗР', room: '20' },
-        { keys: ['общ'], name: 'Обществознание', room: '12' }
+        { keys: ['росси', 'гориз', 'рмг'], name: 'Россия — мои горизонты', room: '20' },
+        { keys: ['обзр', 'обж', 'основы безопасн', 'безопасн'], name: 'ОБЗР', room: '20' },
+        { keys: ['обществ', 'общ'], name: 'Обществознание', room: '12' }
       ];
+
+      // Готовый скрипт для Apple Shortcuts («Выполнить JavaScript на веб-странице»)
+      const IOS_SHORTCUT_JS = `(() => {
+  const hint = (location.href + ' ' + document.title).toLowerCase();
+  const isGrades = /mark|grade|progress|успеваем|оценк/.test(hint);
+  const isHw = /homework|zadani|домашн/.test(hint);
+  const rows = [];
+  document.querySelectorAll('table tr').forEach((tr) => {
+    const cells = Array.from(tr.querySelectorAll('th, td'))
+      .map((td) => td.innerText.replace(/\\s+/g, ' ').trim())
+      .filter(Boolean);
+    if (cells.length >= 2) rows.push(cells.join('\\t'));
+  });
+  const body = rows.length >= 2 ? rows.join('\\n') : (document.body.innerText || '');
+  const tag = isGrades ? '[9V:GRADES]' : (isHw ? '[9V:HW]' : '[9V:AUTO]');
+  completion(tag + '\\n' + body.trim().slice(0, 9000));
+})();`;
 
       const L = (name, room, dop = false) => ({ name, room, dop });
       const EMPTY = () => ({ name: '', room: '', dop: false });
@@ -1141,6 +754,12 @@
         gradeChips: $('grade-chips'),
         gradeAdvice: $('grade-advice'),
         gradeOverview: $('grade-overview'),
+        importSheet: $('import-sheet'),
+        importTypeGroup: $('import-type-group'),
+        importText: $('import-text'),
+        importGradesModeWrap: $('import-grades-mode-wrap'),
+        importGradesMode: $('import-grades-mode'),
+        importPreview: $('import-preview'),
         ovrSheet: $('ovr-sheet'),
         ovrSheetTitle: $('ovr-sheet-title'),
         ovrPasteText: $('ovr-paste-text'),
@@ -1183,7 +802,7 @@
         DOM.toast.textContent = msg;
         DOM.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => DOM.toast.classList.remove('show'), 2000);
+        toastTimer = setTimeout(() => DOM.toast.classList.remove('show'), 2200);
       };
 
       const loadState = () => {
@@ -1208,7 +827,7 @@
 
       let state = loadState();
 
-      // Автоочистка старых замен (>14 дней) и старых выполненных ДЗ (>3 дня)
+      // Автоочистка старых замен (>14 дней) и выполненных ДЗ (>3 дня)
       (() => {
         const now = Date.now();
         for (const k of Object.keys(state.overrides)) {
@@ -1271,7 +890,6 @@
         return out;
       };
 
-      // Если сегодня пятница после уроков или выходной — показываем уже следующую учебную неделю
       const buildWeekDates = (now) => {
         const dow = now.getDay();
         const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1318,7 +936,6 @@
       const getLessons = (dayIdx, dateKey, includeCancelled = false) =>
         getResolvedSlots(dayIdx, dateKey).filter((s) => s.name && (includeCancelled || !s.cancelled));
 
-      // Автоматический выбор дня: вечером после последнего урока сразу показываем завтрашний день
       const pickSmartDay = (now = new Date()) => {
         const todayIdx = getTodayIdx(now);
         if (todayIdx === -1) return { day: 0, autoNext: true };
@@ -1333,8 +950,7 @@
 
       let currentDateKey = dateKeyOf(new Date());
       let weekDates = buildWeekDates(new Date());
-      const smartInit = pickSmartDay(new Date());
-      let selectedDay = smartInit.day;
+      let selectedDay = pickSmartDay(new Date()).day;
       let userManuallyPickedDay = false;
       let editDay = selectedDay;
       let expandedSlot = null;
@@ -1342,6 +958,8 @@
       let pendingHwPhotoTargetId = null;
       let selectedGradeSubject = 'Физика';
       let lastLiveSlot = -99;
+      let importTypeMode = 'auto';   // 'auto' | 'hw' | 'grades'
+      let importGradesMode = 'replace'; // 'replace' | 'append'
 
       const hasOverride = (dateKey) => {
         const o = state.overrides[dateKey];
@@ -1373,11 +991,20 @@
         return wa.length >= 4 && wb.length >= 4 && (la.includes(wb) || lb.includes(wa));
       };
 
+      const keyAtWordStart = (text, key) => {
+        const re = new RegExp('(?:^|[\\s(/—–-])' + key, 'i');
+        return re.test(text);
+      };
+
+      const findKnownSubject = (raw, startOnly = false) => {
+        const lower = String(raw || '').trim().toLowerCase();
+        if (!lower) return null;
+        return SUBJECTS.find((s) => s.keys.some((k) => startOnly ? lower.startsWith(k) : keyAtWordStart(lower, k))) || null;
+      };
+
       const resolveSubject = (raw) => {
-        const cleaned = raw.trim();
-        const lower = cleaned.toLowerCase();
-        const m = SUBJECTS.find((s) => s.keys.some((k) => lower.includes(k)));
-        return m ? { name: m.name, room: m.room } : { name: cleaned, room: '' };
+        const m = findKnownSubject(raw);
+        return m ? { name: m.name, room: m.room } : { name: String(raw || '').trim(), room: '' };
       };
 
       const findNextLessonDate = (subject) => {
@@ -1403,6 +1030,278 @@
       };
 
       // ==========================================
+      // УМНЫЙ ПАРСЕР ДНЕВНИК.РУ (ДЗ + ОЦЕНКИ)
+      // ==========================================
+      const parseRussianDate = (str) => {
+        const s = String(str || '').trim().toLowerCase();
+        if (!s) return null;
+        const now = new Date();
+
+        // Формат ДД.ММ(.ГГГГ)
+        const num = s.match(/\b(\d{1,2})\.(\d{2})(?:\.(\d{2,4}))?\b/);
+        if (num) {
+          const day = Number(num[1]);
+          const mon = Number(num[2]) - 1;
+          let yr = num[3] ? Number(num[3]) : now.getFullYear();
+          if (yr < 100) yr += 2000;
+          if (day >= 1 && day <= 31 && mon >= 0 && mon <= 11) {
+            if (!num[3] && mon < now.getMonth() - 6) yr++;
+            const dt = new Date(yr, mon, day);
+            const dow = dt.getDay();
+            const dPrefix = dow >= 1 && dow <= 5 ? DAYS_SHORT[dow - 1] + ', ' : '';
+            return { dueDate: dateKeyOf(dt), dueLabel: `${dPrefix}${day} ${MONTHS[mon]}` };
+          }
+        }
+
+        // Формат «17 декабря» / «17 дек»
+        const txt = s.match(/\b(\d{1,2})\s+([а-яё]{3,10})\b/);
+        if (txt) {
+          const day = Number(txt[1]);
+          const word = txt[2];
+          const mon = MONTH_KEYS.findIndex((k) => word.startsWith(k));
+          if (day >= 1 && day <= 31 && mon !== -1) {
+            let yr = now.getFullYear();
+            if (mon < now.getMonth() - 6) yr++;
+            const dt = new Date(yr, mon, day);
+            const dow = dt.getDay();
+            const dPrefix = dow >= 1 && dow <= 5 ? DAYS_SHORT[dow - 1] + ', ' : '';
+            return { dueDate: dateKeyOf(dt), dueLabel: `${dPrefix}${day} ${MONTHS[mon]}` };
+          }
+        }
+        return null;
+      };
+
+      const DNEVNIK_NOISE_RE = /^(предмет|задание|домашнее задание|домашние задания|срок сдачи|статус|не выполнено|выполнено|на проверке|нет задания|заданий нет|подробнее|показать все|прикрепл[её]нные файлы|дневник\.ру|все предметы|на неделю|оценки|средний балл|итог|четверть|посещаемость|пропуски|комментарий|работа на уроке|итоговая|успеваемость|\d+\s*%)$/i;
+
+      const extractMarksFromText = (str) => {
+        if (!str) return [];
+        // Отрезаем всё начиная со среднего балла (например, «4.67» или «4,67»), чтобы не зацепить итоговую оценку
+        let cleaned = str.replace(/\b\d{1,2}\.\d{2}(?:\.\d{2,4})?\b/g, ' '); // убираем даты
+        const avgMatch = cleaned.match(/\b[1-5][.,]\d{1,2}\b/);
+        if (avgMatch) cleaned = cleaned.slice(0, avgMatch.index);
+        cleaned = cleaned.replace(/\d+\s*%/g, ' ');
+        // Двойные оценки через слэш (например «5/4» или «4/5»)
+        cleaned = cleaned.replace(/([2-5])\s*\/\s*([2-5])/g, '$1 $2');
+        // Извлекаем только отдельные цифры 2..5
+        const tokens = cleaned.match(/(?<![\d.,])[2-5](?![\d.,])/g);
+        return tokens ? tokens.map(Number) : [];
+      };
+
+      const parseDnevnikGrades = (raw) => {
+        const text = String(raw || '').replace(/^\[9V:(GRADES|HW|AUTO)\]\s*/i, '').trim();
+        if (!text) return {};
+        const result = {};
+        const addMarks = (subj, marks) => {
+          if (!subj || !marks.length) return;
+          if (!result[subj]) result[subj] = [];
+          result[subj].push(...marks);
+        };
+
+        const lines = text.split(/\n|;/).map((l) => l.trim()).filter(Boolean);
+        let currentSubj = null;
+        let sawAverage = false;
+
+        for (const line of lines) {
+          if (DNEVNIK_NOISE_RE.test(line)) continue;
+
+          // Табличная строка из Дневник.ру (ячейки через Tab)
+          if (line.includes('\t')) {
+            const cells = line.split('\t').map((c) => c.trim()).filter(Boolean);
+            if (!cells.length) continue;
+            const known = findKnownSubject(cells[0]);
+            if (!known) continue;
+            const marks = [];
+            for (let i = 1; i < cells.length; i++) {
+              const cell = cells[i];
+              // Как только встретили ячейку со средним баллом — дальше идёт четвертная/итоговая, стоп
+              if (/^[1-5][.,]\d{1,2}$/.test(cell)) break;
+              marks.push(...extractMarksFromText(cell));
+            }
+            addMarks(known.name, marks);
+            currentSubj = known.name;
+            sawAverage = false;
+            continue;
+          }
+
+          // Убираем ведущую нумерацию вроде «1. Алгебра ...»
+          const stripped = line.replace(/^\d{1,2}[.)]\s+/, '').trim();
+
+          // Проверка: начинается ли строка с известного предмета (например «Физика: 5 4 5» или просто «Физика»)
+          const colonMatch = stripped.match(/^([^:–—-]{2,42})[:–—-]\s*(.+)$/);
+          if (colonMatch) {
+            const known = findKnownSubject(colonMatch[1]);
+            if (known) {
+              const marks = extractMarksFromText(colonMatch[2]);
+              addMarks(known.name, marks);
+              currentSubj = known.name;
+              sawAverage = /\b[1-5][.,]\d{1,2}\b/.test(colonMatch[2]);
+              continue;
+            }
+          }
+
+          const knownLine = findKnownSubject(stripped);
+          if (knownLine) {
+            // Пробуем отделить название предмета от оценок в той же строке
+            const withoutName = stripped.replace(/^[а-яёa-z\s()—–-]+/i, '').trim();
+            const marks = extractMarksFromText(withoutName);
+            currentSubj = knownLine.name;
+            sawAverage = /\b[1-5][.,]\d{1,2}\b/.test(withoutName);
+            if (marks.length) addMarks(knownLine.name, marks);
+            continue;
+          }
+
+          // Если предмет уже задан предыдущей строкой (многострочное копирование с мобильного)
+          if (currentSubj) {
+            if (/^[1-5][.,]\d{1,2}$/.test(stripped)) {
+              sawAverage = true;
+              continue;
+            }
+            if (sawAverage) continue; // пропускаем итоговую оценку после среднего балла
+            const marks = extractMarksFromText(stripped);
+            if (marks.length) {
+              addMarks(currentSubj, marks);
+              if (/\b[1-5][.,]\d{1,2}\b/.test(stripped)) sawAverage = true;
+            }
+          }
+        }
+        return result;
+      };
+
+      const isDuplicateHw = (subject, text) => {
+        const norm = (s) => String(s || '').toLowerCase().replace(/\s+/g, ' ').trim();
+        const t = norm(text);
+        return state.homework.some((h) => !h.done && subjectMatches(h.subject, subject) && norm(h.text) === t);
+      };
+
+      const parseDnevnikHomework = (raw) => {
+        const text = String(raw || '').replace(/^\[9V:(GRADES|HW|AUTO)\]\s*/i, '').trim();
+        if (!text) return [];
+
+        const lines = text.split(/\n|;/).map((l) => l.trim()).filter(Boolean);
+        const items = [];
+        let activeDate = null;
+        let pendingSubj = null;
+
+        const pushItem = (subject, task, explicitDate) => {
+          const cleanTask = String(task || '')
+            .replace(/\b(не выполнено|выполнено|на проверке)\b/gi, '')
+            .replace(/^[:\-–—•\s]+/, '')
+            .trim();
+          if (!cleanTask || cleanTask.length < 2 || DNEVNIK_NOISE_RE.test(cleanTask)) return;
+          if (/^[1-5]([.,]\d{1,2})?$/.test(cleanTask)) return;
+          const dateObj = explicitDate || activeDate || findNextLessonDate(subject);
+          items.push({
+            subject,
+            text: cleanTask,
+            dueDate: dateObj.dueDate || '',
+            dueLabel: dateObj.dueLabel || '',
+            dup: isDuplicateHw(subject, cleanTask)
+          });
+        };
+
+        for (const line of lines) {
+          if (DNEVNIK_NOISE_RE.test(line)) continue;
+
+          // Заголовок даты (например «Четверг, 17 декабря» или «17.12.2026»)
+          if (line.length <= 32 && !line.includes('\t')) {
+            const dt = parseRussianDate(line);
+            const known = findKnownSubject(line);
+            if (dt && !known) {
+              activeDate = dt;
+              pendingSubj = null;
+              continue;
+            }
+          }
+
+          // Табличная строка из Дневник.ру (Tab-разделители)
+          if (line.includes('\t')) {
+            const cells = line.split('\t').map((c) => c.trim()).filter((c) => c && !DNEVNIK_NOISE_RE.test(c));
+            if (cells.length >= 2) {
+              let subj = null;
+              let dt = null;
+              const taskParts = [];
+              for (const cell of cells) {
+                if (!subj) {
+                  const k = findKnownSubject(cell);
+                  if (k && cell.length <= 42) { subj = k.name; continue; }
+                }
+                if (!dt && cell.length <= 24) {
+                  const d = parseRussianDate(cell);
+                  if (d) { dt = d; continue; }
+                }
+                taskParts.push(cell);
+              }
+              if (subj && taskParts.length) {
+                pushItem(subj, taskParts.join(' · '), dt);
+                pendingSubj = null;
+                continue;
+              }
+            }
+          }
+
+          // Строка-заголовок одного предмета (задание идёт на следующей строке)
+          const knownOnly = findKnownSubject(line, true);
+          if (knownOnly && line.length <= 44 && !/[\d§№:,]/.test(line)) {
+            const wordCount = line.split(/\s+/).length;
+            if (wordCount <= 5) {
+              pendingSubj = knownOnly.name;
+              continue;
+            }
+          }
+
+          // Формат «предмет задание» или «предмет: задание» в одной строке
+          let matchedSubj = null;
+          let task = line;
+          for (const item of SUBJECTS) {
+            for (const key of item.keys) {
+              const m = line.match(new RegExp(`^(${key}[а-яё.\\s()]*?)[:\\-–—\\s]+(.+)$`, 'i'));
+              if (m && m[2].trim()) {
+                matchedSubj = item.name;
+                task = m[2].trim();
+                break;
+              }
+            }
+            if (matchedSubj) break;
+          }
+
+          if (matchedSubj) {
+            pushItem(matchedSubj, task, null);
+            pendingSubj = null;
+            continue;
+          }
+
+          // Нестандартный «Предмет: задание»
+          const sep = line.match(/^([^:\-–—]{2,26})[:\-–—]\s*(.+)$/);
+          if (sep && !pendingSubj) {
+            pushItem(resolveSubject(sep[1]).name, sep[2].trim(), null);
+            continue;
+          }
+
+          // Если предыдущая строка была названием предмета — это его задание
+          if (pendingSubj) {
+            pushItem(pendingSubj, line, null);
+            pendingSubj = null;
+          } else {
+            pushItem('Общее', line, null);
+          }
+        }
+
+        return items;
+      };
+
+      const detectImportKind = (raw) => {
+        if (/^\[9V:GRADES\]/i.test(raw.trim())) return 'grades';
+        if (/^\[9V:HW\]/i.test(raw.trim())) return 'hw';
+        const g = parseDnevnikGrades(raw);
+        const gSubjCount = Object.keys(g).length;
+        const gMarksCount = Object.values(g).reduce((n, a) => n + a.length, 0);
+        const h = parseDnevnikHomework(raw);
+        const hasAverages = /\b[2-5][.,]\d{2}\b/.test(raw);
+        if (gSubjCount > 0 && (hasAverages || gMarksCount >= h.length * 2 || !h.length)) return 'grades';
+        return 'hw';
+      };
+
+      // ==========================================
       // LIVE STATUS STRIP
       // ==========================================
       const getLiveStatus = (now) => {
@@ -1422,15 +1321,9 @@
           const left = lessons[0].startSec - nowSec;
           const pct = left < 3600 ? Math.min(100, ((3600 - left) / 3600) * 100) : 0;
           return {
-            mode: 'before',
-            status: 'До уроков',
-            title: lessons[0].name,
-            room: lessons[0].room,
-            timer: fmtCountdown(left),
-            subLeft: `1-й урок в ${lessons[0].start}`,
-            subRight: lessons[0].room ? `каб. ${lessons[0].room}` : '',
-            progress: pct,
-            currentIdx: -1
+            mode: 'before', status: 'До уроков', title: lessons[0].name, room: lessons[0].room,
+            timer: fmtCountdown(left), subLeft: `1-й урок в ${lessons[0].start}`,
+            subRight: lessons[0].room ? `каб. ${lessons[0].room}` : '', progress: pct, currentIdx: -1
           };
         }
 
@@ -1441,31 +1334,21 @@
             const left = cur.endSec - nowSec;
             const pct = Math.min(100, ((nowSec - cur.startSec) / Math.max(1, cur.endSec - cur.startSec)) * 100);
             return {
-              mode: 'lesson',
-              soon: left <= 300,
+              mode: 'lesson', soon: left <= 300,
               status: left <= 300 ? 'Скоро звонок' : `Урок ${cur.idx + 1}`,
-              title: cur.name,
-              room: cur.room,
-              timer: fmtCountdown(left),
+              title: cur.name, room: cur.room, timer: fmtCountdown(left),
               subLeft: `${cur.start}–${cur.end}${cur.room ? ` · каб. ${cur.room}` : ''}`,
               subRight: next ? `Далее: ${next.name}${next.room ? ` (${next.room})` : ''}` : 'Последний урок',
-              progress: pct,
-              currentIdx: cur.idx
+              progress: pct, currentIdx: cur.idx
             };
           }
           if (next && nowSec >= cur.endSec && nowSec < next.startSec) {
             const left = next.startSec - nowSec;
             const pct = Math.min(100, ((nowSec - cur.endSec) / Math.max(1, next.startSec - cur.endSec)) * 100);
             return {
-              mode: 'break',
-              status: 'Перемена',
-              title: next.name,
-              room: next.room,
-              timer: fmtCountdown(left),
-              subLeft: `Начало в ${next.start}`,
-              subRight: next.room ? `каб. ${next.room}` : '',
-              progress: pct,
-              currentIdx: -1
+              mode: 'break', status: 'Перемена', title: next.name, room: next.room,
+              timer: fmtCountdown(left), subLeft: `Начало в ${next.start}`,
+              subRight: next.room ? `каб. ${next.room}` : '', progress: pct, currentIdx: -1
             };
           }
         }
@@ -1548,7 +1431,7 @@
       };
 
       // ==========================================
-      // SCHEDULE VIEW + INLINE REPLACEMENTS & HW
+      // SCHEDULE VIEW
       // ==========================================
       const renderDays = () => {
         DOM.daysRow.innerHTML = weekDates.map((d, i) => `
@@ -1576,7 +1459,6 @@
         DOM.btnShortCycle.textContent = sm ? `${sm}м` : '40м';
         DOM.btnShortCycle.classList.toggle('active', Boolean(sm));
 
-        // Banners: Note + Photo
         let banners = '';
         if (ovr?.note) {
           banners += `
@@ -1646,9 +1528,7 @@
                     ${l.dop ? '<span class="mark-dot dop">доп</span>' : ''}
                     ${l.cancelled ? '<span class="mark-dot cancel">отмена</span>' : (l.isChanged ? '<span class="mark-dot ovr">замена</span>' : '')}
                   </div>
-                  <div class="lesson-meta">
-                    <span>${l.start}–${l.end}</span>
-                  </div>
+                  <div class="lesson-meta"><span>${l.start}–${l.end}</span></div>
                 </div>
                 <div class="lesson-right">
                   ${l.room ? `<span class="lesson-room">${esc(l.room)}</span>` : ''}
@@ -1694,11 +1574,11 @@
       };
 
       // ==========================================
-      // HOMEWORK VIEW (SMART AUTO-PARSE)
+      // HOMEWORK & IMPORT ACTIONS
       // ==========================================
-      const addHomework = (subject, text, photo = null, silent = false) => {
+      const addHomework = (subject, text, photo = null, silent = false, dueOverride = null) => {
         const cleanSubj = (subject || '').trim() || 'Общее';
-        const { dueDate, dueLabel } = findNextLessonDate(cleanSubj);
+        const dObj = dueOverride && dueOverride.dueDate ? dueOverride : findNextLessonDate(cleanSubj);
         state.homework.unshift({
           id: 'hw-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
           subject: cleanSubj,
@@ -1706,49 +1586,102 @@
           done: false,
           doneAt: null,
           createdAt: Date.now(),
-          dueDate,
-          dueLabel,
+          dueDate: dObj.dueDate || '',
+          dueLabel: dObj.dueLabel || '',
           photo: photo || null
         });
         saveState();
         if (!silent) {
           renderLessons();
           renderHomework();
-          toast(dueLabel ? `${cleanSubj} · к ${dueLabel}` : 'ДЗ добавлено');
+          toast(dObj.dueLabel ? `${cleanSubj} · к ${dObj.dueLabel}` : 'ДЗ добавлено');
         }
       };
 
-      const parseAndAddSmartHw = (raw, photo = null) => {
-        const lines = raw.split(/\n|;/).map((s) => s.trim()).filter(Boolean);
-        if (!lines.length && !photo) return;
-        if (!lines.length && photo) { addHomework('Общее', 'Фото задания', photo); return; }
-
+      const commitParsedHomework = (items, photo = null) => {
         let added = 0;
-        lines.forEach((line, idx) => {
-          let matchedSubj = null;
-          let task = line;
-
-          for (const item of SUBJECTS) {
-            for (const key of item.keys) {
-              const m = line.match(new RegExp(`^(${key}[а-яё.\\s]*)[:\\-–—\\s]+(.+)$`, 'i'));
-              if (m && m[2].trim()) { matchedSubj = item.name; task = m[2].trim(); break; }
-            }
-            if (matchedSubj) break;
-          }
-
-          if (!matchedSubj) {
-            const sep = line.match(/^([^:\-–—]{2,26})[:\-–—]\s*(.+)$/);
-            if (sep) { matchedSubj = resolveSubject(sep[1]).name; task = sep[2].trim(); }
-            else matchedSubj = 'Общее';
-          }
-
-          addHomework(matchedSubj, task, idx === 0 ? photo : null, true);
+        let skipped = 0;
+        items.forEach((it, idx) => {
+          if (it.dup) { skipped++; return; }
+          addHomework(it.subject, it.text, idx === 0 ? photo : null, true, { dueDate: it.dueDate, dueLabel: it.dueLabel });
           added++;
         });
+        if (added) {
+          saveState();
+          renderLessons();
+          renderHomework();
+        }
+        return { added, skipped };
+      };
 
-        renderLessons();
-        renderHomework();
-        toast(added === 1 ? 'ДЗ сохранено' : `Добавлено заданий: ${added}`);
+      const commitParsedGrades = (map, mode = 'replace') => {
+        const entries = Object.entries(map);
+        if (!entries.length) return 0;
+        let firstSubj = null;
+        for (const [subj, marks] of entries) {
+          if (!firstSubj) firstSubj = subj;
+          if (mode === 'append' && Array.isArray(state.grades[subj])) {
+            state.grades[subj].push(...marks);
+          } else {
+            state.grades[subj] = [...marks];
+          }
+        }
+        if (firstSubj) selectedGradeSubject = firstSubj;
+        saveState();
+        renderGrades();
+        return entries.length;
+      };
+
+      const renderImportPreview = () => {
+        const raw = DOM.importText.value.trim();
+        if (!raw) {
+          DOM.importPreview.style.display = 'none';
+          DOM.importGradesModeWrap.style.display = 'none';
+          return;
+        }
+        const kind = importTypeMode === 'auto' ? detectImportKind(raw) : importTypeMode;
+        DOM.importGradesModeWrap.style.display = kind === 'grades' ? 'block' : 'none';
+
+        if (kind === 'grades') {
+          const map = parseDnevnikGrades(raw);
+          const entries = Object.entries(map);
+          if (!entries.length) {
+            DOM.importPreview.style.display = 'block';
+            DOM.importPreview.innerHTML = '<div class="import-preview-head">Оценки не распознаны</div><div>Проверь, что в тексте есть названия предметов и оценки (2–5).</div>';
+            return;
+          }
+          const total = entries.reduce((n, [, a]) => n + a.length, 0);
+          DOM.importPreview.style.display = 'block';
+          DOM.importPreview.innerHTML = `
+            <div class="import-preview-head">Оценки · ${entries.length} предм. (${total} шт.)</div>
+            ${entries.slice(0, 8).map(([s, a]) => `<div class="import-preview-line"><span>${esc(s)}</span><span>${a.join(' ')}</span></div>`).join('')}
+            ${entries.length > 8 ? `<div>…и ещё ${entries.length - 8}</div>` : ''}
+          `;
+        } else {
+          const items = parseDnevnikHomework(raw);
+          if (!items.length) {
+            DOM.importPreview.style.display = 'block';
+            DOM.importPreview.innerHTML = '<div class="import-preview-head">Задания не распознаны</div><div>Вставь строки с предметом и текстом ДЗ.</div>';
+            return;
+          }
+          const fresh = items.filter((i) => !i.dup).length;
+          const dups = items.length - fresh;
+          DOM.importPreview.style.display = 'block';
+          DOM.importPreview.innerHTML = `
+            <div class="import-preview-head">ДЗ · ${fresh} новых${dups ? ` (${dups} уже есть)` : ''}</div>
+            ${items.slice(0, 6).map((i) => `<div class="import-preview-line"><span>${esc(i.subject)}: ${esc(i.text)}</span><span>${esc(i.dueLabel || '')}</span></div>`).join('')}
+            ${items.length > 6 ? `<div>…и ещё ${items.length - 6}</div>` : ''}
+          `;
+        }
+      };
+
+      const openImportSheet = (presetType = 'auto') => {
+        importTypeMode = presetType;
+        DOM.importTypeGroup.querySelectorAll('[data-imp-type]').forEach((b) =>
+          b.classList.toggle('active', b.dataset.impType === presetType)
+        );
+        DOM.importSheet.classList.add('open');
+        renderImportPreview();
       };
 
       const renderHomework = () => {
@@ -1832,7 +1765,7 @@
         const marks = Array.isArray(state.grades[selectedGradeSubject]) ? state.grades[selectedGradeSubject] : [];
         DOM.gradeChips.innerHTML = marks.length
           ? marks.map((m, i) => `<button type="button" class="g-chip g${m}" data-rm-grade="${i}">${m}</button>`).join('')
-          : '<span style="font-size:12px; color:var(--muted); align-self:center;">Нажимай оценки ниже</span>';
+          : '<span style="font-size:12px; color:var(--muted); align-self:center;">Нажимай оценки ниже или импортируй из Дневника</span>';
 
         if (!marks.length) {
           DOM.gradeAvg.className = 'grade-big';
@@ -1879,7 +1812,7 @@
       };
 
       // ==========================================
-      // SETTINGS SHEET (AUTO-SAVE)
+      // SETTINGS SHEET
       // ==========================================
       const renderDatalist = () => {
         DOM.datalist.innerHTML = getAllSubjects().map((s) => `<option value="${esc(s)}"></option>`).join('');
@@ -1916,7 +1849,7 @@
       };
 
       // ==========================================
-      // BULK REPLACEMENTS APPLY (1 TAP)
+      // BULK REPLACEMENTS
       // ==========================================
       const applyReplacementsText = (raw, dayIdx) => {
         const lines = raw.split(/\n|;/).map((s) => s.trim()).filter(Boolean);
@@ -2000,7 +1933,7 @@
       }, { passive: false });
       DOM.lightboxStage.addEventListener('touchend', () => { zoom.drag = false; zoom.pDist = 0; });
 
-      // Swipe left/right to switch days
+      // Swipe days
       let swipe = null;
       DOM.viewSchedule.addEventListener('touchstart', (e) => {
         if (e.touches.length !== 1 || e.target.closest('input, textarea, select')) return;
@@ -2059,7 +1992,80 @@
         renderLessons();
       });
 
-      // Cycle shortened lessons: 40 -> 35 -> 30 -> 40
+      // Import Sheet Events
+      $('btn-open-import').addEventListener('click', () => openImportSheet('auto'));
+      $('btn-hw-import').addEventListener('click', () => openImportSheet('hw'));
+      $('btn-grades-import').addEventListener('click', () => openImportSheet('grades'));
+
+      DOM.importTypeGroup.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-imp-type]');
+        if (!b) return;
+        importTypeMode = b.dataset.impType;
+        DOM.importTypeGroup.querySelectorAll('[data-imp-type]').forEach((el) =>
+          el.classList.toggle('active', el === b)
+        );
+        renderImportPreview();
+      });
+
+      DOM.importGradesMode.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-gmode]');
+        if (!b) return;
+        importGradesMode = b.dataset.gmode;
+        DOM.importGradesMode.querySelectorAll('[data-gmode]').forEach((el) =>
+          el.classList.toggle('active', el === b)
+        );
+      });
+
+      DOM.importText.addEventListener('input', renderImportPreview);
+
+      $('btn-paste-clipboard').addEventListener('click', async () => {
+        try {
+          const clip = await navigator.clipboard.readText();
+          if (!clip || !clip.trim()) return toast('Буфер обмена пуст');
+          DOM.importText.value = clip;
+          renderImportPreview();
+          toast('Вставлено из буфера');
+        } catch {
+          DOM.importText.focus();
+          toast('Нажми в поле ниже и выбери «Вставить»');
+        }
+      });
+
+      $('btn-clear-import').addEventListener('click', () => {
+        DOM.importText.value = '';
+        renderImportPreview();
+      });
+
+      $('btn-apply-import').addEventListener('click', () => {
+        const raw = DOM.importText.value.trim();
+        if (!raw) return toast('Сначала вставь текст из Дневник.ру');
+        const kind = importTypeMode === 'auto' ? detectImportKind(raw) : importTypeMode;
+
+        if (kind === 'grades') {
+          const map = parseDnevnikGrades(raw);
+          const count = commitParsedGrades(map, importGradesMode);
+          if (!count) return toast('Оценки не найдены');
+          DOM.importText.value = '';
+          DOM.importSheet.classList.remove('open');
+          switchTab('grades');
+          toast(`Оценки обновлены: ${count} предм.`);
+        } else {
+          const items = parseDnevnikHomework(raw);
+          if (!items.length) return toast('Задания не найдены');
+          const { added, skipped } = commitParsedHomework(items);
+          DOM.importText.value = '';
+          DOM.importSheet.classList.remove('open');
+          switchTab('homework');
+          toast(added ? `Добавлено ДЗ: ${added}${skipped ? ` (дублей: ${skipped})` : ''}` : 'Все задания уже есть');
+        }
+      });
+
+      $('btn-copy-ios-js').addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(IOS_SHORTCUT_JS); toast('JS для Команды iOS скопирован'); }
+        catch { prompt('Скопируй JS для Команды iOS:', IOS_SHORTCUT_JS); }
+      });
+
+      // Day Controls
       DOM.btnShortCycle.addEventListener('click', () => {
         const dateKey = weekDates[selectedDay].key;
         const cur = Number(state.overrides[dateKey]?.shortMode) || 0;
@@ -2144,7 +2150,7 @@
         }
       });
 
-      // Inline lesson interactions (Expand, HW, Inline Override Auto-Save)
+      // Inline lesson interactions
       DOM.lessonList.addEventListener('click', (e) => {
         if (handleHwClick(e)) return;
 
@@ -2237,7 +2243,13 @@
         e.preventDefault();
         const raw = DOM.smartHwInput.value.trim();
         if (!raw && !pendingNewHwPhoto) return;
-        parseAndAddSmartHw(raw, pendingNewHwPhoto);
+        if (!raw && pendingNewHwPhoto) {
+          addHomework('Общее', 'Фото задания', pendingNewHwPhoto);
+        } else {
+          const items = parseDnevnikHomework(raw);
+          const { added, skipped } = commitParsedHomework(items, pendingNewHwPhoto);
+          toast(added ? (added === 1 ? 'ДЗ сохранено' : `Добавлено ДЗ: ${added}`) : (skipped ? 'Такое ДЗ уже есть' : 'Не удалось распознать'));
+        }
         DOM.smartHwInput.value = '';
         DOM.smartHwInput.style.height = '40px';
         pendingNewHwPhoto = null;
@@ -2338,7 +2350,7 @@
         ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); })
       );
 
-      // Settings Auto-Save Events
+      // Settings Auto-Save
       DOM.themeGroup.addEventListener('click', (e) => {
         const b = e.target.closest('[data-set-theme]');
         if (!b) return;
@@ -2455,23 +2467,46 @@
       });
 
       // ==========================================
-      // URL AUTOMATION HOOKS (iOS Shortcuts / Siri)
+      // URL & HASH AUTOMATION HOOKS (Safari / iOS Shortcuts)
       // ==========================================
       (() => {
-        const q = new URLSearchParams(location.search);
+        const params = new URLSearchParams(location.search);
+        if (location.hash.length > 1) {
+          const hp = new URLSearchParams(location.hash.slice(1));
+          hp.forEach((v, k) => { if (!params.has(k)) params.set(k, v); });
+        }
+
         let handled = false;
-        if (q.has('hw')) {
-          parseAndAddSmartHw(q.get('hw') || '');
+        if (params.has('sync')) {
+          const raw = params.get('sync') || '';
+          const kind = detectImportKind(raw);
+          if (kind === 'grades') {
+            const n = commitParsedGrades(parseDnevnikGrades(raw), 'replace');
+            if (n) { switchTab('grades'); toast(`Оценки обновлены: ${n} предм.`); }
+          } else {
+            const { added } = commitParsedHomework(parseDnevnikHomework(raw));
+            if (added) { switchTab('homework'); toast(`Добавлено ДЗ: ${added}`); }
+          }
           handled = true;
         }
-        if (q.has('ovr')) {
-          const n = applyReplacementsText(q.get('ovr') || '', selectedDay);
+        if (params.has('hw')) {
+          const { added } = commitParsedHomework(parseDnevnikHomework(params.get('hw') || ''));
+          if (added) toast(`Добавлено ДЗ: ${added}`);
+          handled = true;
+        }
+        if (params.has('grades')) {
+          const n = commitParsedGrades(parseDnevnikGrades(params.get('grades') || ''), 'replace');
+          if (n) toast(`Оценки обновлены: ${n} предм.`);
+          handled = true;
+        }
+        if (params.has('ovr')) {
+          const n = applyReplacementsText(params.get('ovr') || '', selectedDay);
           if (n) toast(`Замены: ${n} ур.`);
           handled = true;
         }
-        if (q.has('note')) {
+        if (params.has('note')) {
           const k = weekDates[selectedDay].key;
-          state.overrides[k] = { ...(state.overrides[k] || {}), note: (q.get('note') || '').trim() };
+          state.overrides[k] = { ...(state.overrides[k] || {}), note: (params.get('note') || '').trim() };
           cleanOverride(k);
           saveState();
           toast('Заметка добавлена');
