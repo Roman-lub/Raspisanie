@@ -1,4 +1,4 @@
-const CACHE_NAME = '9v-uroki-v4';
+const CACHE_NAME = '9v-uroki-v5';
 const ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', (event) => {

@@ -6,84 +6,56 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="9В Уроки" />
-  <meta id="theme-color-meta" name="theme-color" content="#090b11" />
+  <meta name="apple-mobile-web-app-title" content="9В" />
+  <meta id="theme-color-meta" name="theme-color" content="#0b0b0d" />
   <link id="apple-icon" rel="apple-touch-icon" href="" />
-  <title>9В • Уроки, Замены, ДЗ и Оценки</title>
+  <title>9В • Расписание</title>
   <style>
     :root, [data-theme="dark"] {
-      --bg: #090b11;
-      --surface: #121622;
-      --surface-2: #1a2032;
-      --hero-bg: linear-gradient(155deg, #151c2f 0%, #101420 100%);
-      --tabbar-bg: rgba(9, 11, 17, .9);
-      --border: rgba(255, 255, 255, .08);
-      --border-strong: rgba(255, 255, 255, .14);
-      --text: #f3f5fa;
-      --muted: #8892ad;
-      --blue: #3b82f6;
-      --blue-soft: rgba(59, 130, 246, .16);
-      --blue-text: #60a5fa;
-      --green: #22c55e;
-      --green-soft: rgba(34, 197, 94, .15);
-      --green-text: #4ade80;
-      --amber: #f59e0b;
-      --amber-soft: rgba(245, 158, 11, .16);
-      --amber-text: #fbbf24;
-      --purple: #a855f7;
-      --purple-soft: rgba(168, 85, 247, .18);
-      --purple-text: #d8b4fe;
-      --red: #ef4444;
-      --red-soft: rgba(239, 68, 68, .16);
-      --red-text: #f87171;
-      --current-bg: #1d1520;
-      --track-bg: rgba(255, 255, 255, .08);
-      --toast-bg: #1e293b;
-      --toast-text: #ffffff;
-      --r: 16px;
+      --bg: #0b0b0d;
+      --surface: #141417;
+      --surface-2: #1c1c21;
+      --border: #25252b;
+      --border-soft: rgba(255, 255, 255, .06);
+      --text: #f4f4f6;
+      --muted: #82828e;
+      --accent: #f4f4f6;
+      --accent-inv: #0b0b0d;
+      --lesson: #e04848;
+      --break: #4c8bf5;
+      --warn: #d99326;
+      --ok: #38a169;
+      --dop: #9b87d6;
+      --bar-bg: rgba(11, 11, 13, .88);
+      --sheet-backdrop: rgba(0, 0, 0, .64);
+      --r: 12px;
     }
 
     [data-theme="amoled"] {
       --bg: #000000;
-      --surface: #0a0b10;
-      --surface-2: #141722;
-      --hero-bg: linear-gradient(155deg, #0d1018 0%, #050609 100%);
-      --tabbar-bg: rgba(0, 0, 0, .94);
-      --border: rgba(255, 255, 255, .09);
-      --border-strong: rgba(255, 255, 255, .16);
-      --current-bg: #170d12;
-      --toast-bg: #141722;
+      --surface: #0b0b0d;
+      --surface-2: #141418;
+      --border: #1e1e24;
+      --bar-bg: rgba(0, 0, 0, .94);
     }
 
     [data-theme="light"] {
-      --bg: #f3f5fa;
+      --bg: #f6f6f7;
       --surface: #ffffff;
-      --surface-2: #e9eef7;
-      --hero-bg: linear-gradient(155deg, #ffffff 0%, #eef3fc 100%);
-      --tabbar-bg: rgba(255, 255, 255, .92);
-      --border: rgba(15, 23, 42, .09);
-      --border-strong: rgba(15, 23, 42, .16);
-      --text: #0f172a;
-      --muted: #5c6782;
-      --blue: #2563eb;
-      --blue-soft: rgba(37, 99, 235, .12);
-      --blue-text: #1d4ed8;
-      --green: #16a34a;
-      --green-soft: rgba(22, 163, 74, .12);
-      --green-text: #15803d;
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, .14);
-      --amber-text: #b45309;
-      --purple: #9333ea;
-      --purple-soft: rgba(147, 51, 234, .12);
-      --purple-text: #7e22ce;
-      --red: #dc2626;
-      --red-soft: rgba(220, 38, 38, .12);
-      --red-text: #dc2626;
-      --current-bg: #fff5f5;
-      --track-bg: rgba(15, 23, 42, .1);
-      --toast-bg: #0f172a;
-      --toast-text: #ffffff;
+      --surface-2: #ededf0;
+      --border: #e3e3e8;
+      --border-soft: rgba(0, 0, 0, .05);
+      --text: #111114;
+      --muted: #6c6c76;
+      --accent: #111114;
+      --accent-inv: #ffffff;
+      --lesson: #cf3434;
+      --break: #2563eb;
+      --warn: #b7791f;
+      --ok: #25855a;
+      --dop: #6b52ae;
+      --bar-bg: rgba(246, 246, 247, .9);
+      --sheet-backdrop: rgba(15, 15, 20, .35);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
@@ -92,557 +64,709 @@
 
     body {
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 14px;
+      line-height: 1.4;
+      -webkit-font-smoothing: antialiased;
       overscroll-behavior-y: none;
       padding-top: env(safe-area-inset-top);
-      transition: background .2s, color .2s;
     }
 
     .app {
       width: 100%;
-      max-width: 560px;
+      max-width: 520px;
       margin: 0 auto;
-      padding: 12px 15px calc(126px + env(safe-area-inset-bottom));
+      padding: 10px 16px calc(92px + env(safe-area-inset-bottom));
     }
 
-    /* Hero Card */
-    .hero {
-      background: var(--hero-bg);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 16px 17px;
-      margin-bottom: 14px;
-      transition: border-color .3s, box-shadow .3s;
-    }
-    .hero.is-lesson { border-color: rgba(239, 68, 68, .5); box-shadow: 0 8px 28px rgba(239, 68, 68, .13); }
-    .hero.is-lesson.is-soon { border-color: rgba(245, 158, 11, .72); box-shadow: 0 8px 30px rgba(245, 158, 11, .2); }
-    .hero.is-break  { border-color: rgba(59, 130, 246, .5); box-shadow: 0 8px 28px rgba(59, 130, 246, .13); }
-    .hero.is-before { border-color: rgba(99, 102, 241, .38); }
-
-    .hero-top, .hero-title-row, .timer-row, .day-toolbar, .section-title, .lightbox-bar {
+    /* Top Header */
+    .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      padding: 4px 0 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
       gap: 8px;
     }
-    .hero-top { margin-bottom: 10px; }
-    .hero-title-row { margin-bottom: 4px; gap: 10px; }
-    .timer-row { align-items: baseline; margin-bottom: 10px; gap: 10px; }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
+    .brand-title {
+      font-size: 17px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: .6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--surface-2);
+      letter-spacing: -.3px;
+    }
+    .brand-date {
+      font-size: 13px;
       color: var(--muted);
     }
-    .badge.live  { background: var(--red-soft); color: var(--red-text); }
-    .badge.soon  { background: var(--amber-soft); color: var(--amber-text); animation: soonPulse 1.4s ease-in-out infinite; }
-    .badge.break { background: var(--blue-soft); color: var(--blue-text); }
-
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-      animation: pulse 1.5s infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: .35; transform: scale(.78); }
-    }
-    @keyframes soonPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.04); }
-    }
-
-    .clock-now { font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-    .hero-title { font-size: 22px; font-weight: 800; line-height: 1.2; }
-    .hero-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
-    .countdown { font-size: 36px; font-weight: 800; letter-spacing: -1px; font-variant-numeric: tabular-nums; line-height: 1; transition: color .3s; }
-    .hero.is-soon .countdown { color: var(--amber-text); }
-
-    .next-info { text-align: right; font-size: 12px; color: var(--muted); max-width: 58%; }
-    .next-info strong {
-      display: block;
-      color: var(--text);
-      font-size: 13px;
-      margin-top: 2px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .room-pill {
-      display: inline-flex;
-      align-items: center;
-      font-size: 12px;
-      font-weight: 800;
-      padding: 4px 9px;
-      border-radius: 9px;
-      background: var(--surface-2);
-      border: 1px solid var(--border-strong);
-      color: var(--text);
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .room-pill.hero-room {
-      font-size: 13px;
-      padding: 5px 11px;
-      background: var(--blue-soft);
-      border-color: rgba(59, 130, 246, .32);
-      color: var(--blue-text);
-    }
-    .hero.is-lesson .room-pill.hero-room {
-      background: var(--red-soft);
-      border-color: rgba(239, 68, 68, .35);
-      color: var(--red-text);
-    }
-
-    /* Dynamic Progress Bar */
-    .progress-wrap { margin-top: 2px; }
-    .progress-track {
-      position: relative;
-      height: 8px;
-      background: var(--track-bg);
-      border-radius: 99px;
-      overflow: hidden;
-    }
-    .progress-fill {
-      position: relative;
-      height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      background: linear-gradient(90deg, #4f46e5, #818cf8);
-      transition: width .85s cubic-bezier(.25, .8, .25, 1), background .35s ease, box-shadow .35s ease;
-      overflow: hidden;
-      will-change: width;
-    }
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .45) 50%, transparent 100%);
-      transform: translateX(-100%);
-      opacity: 0;
-    }
-    .hero.is-lesson .progress-fill {
-      background: linear-gradient(90deg, #b91c1c, #ef4444 55%, #f87171);
-      box-shadow: 0 0 12px rgba(239, 68, 68, .62);
-    }
-    .hero.is-lesson.is-soon .progress-fill {
-      background: linear-gradient(90deg, #dc2626, #f59e0b 65%, #fbbf24);
-      box-shadow: 0 0 14px rgba(245, 158, 11, .7);
-    }
-    .hero.is-break .progress-fill {
-      background: linear-gradient(90deg, #1d4ed8, #3b82f6 55%, #60a5fa);
-      box-shadow: 0 0 12px rgba(59, 130, 246, .62);
-    }
-    .hero.is-done .progress-fill {
-      background: linear-gradient(90deg, #16a34a, #4ade80);
-    }
-    .hero.is-lesson .progress-fill::after,
-    .hero.is-break .progress-fill::after,
-    .hero.is-before .progress-fill::after {
-      opacity: 1;
-      animation: barShimmer 2.1s linear infinite;
-    }
-    @keyframes barShimmer {
-      0% { transform: translateX(-100%); }
-      100% { transform: translateX(180%); }
-    }
-
-    .progress-meta {
+    .top-actions {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-top: 6px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      font-variant-numeric: tabular-nums;
-    }
-    .hero.is-lesson .progress-pct { color: var(--red-text); }
-    .hero.is-lesson.is-soon .progress-pct { color: var(--amber-text); }
-    .hero.is-break  .progress-pct { color: var(--blue-text); }
-    .hero.is-before .progress-pct { color: #818cf8; }
-
-    .quick-hw-form {
-      display: flex;
-      gap: 8px;
-      margin-top: 12px;
-      padding-top: 12px;
-      border-top: 1px solid var(--border);
+      gap: 4px;
     }
 
-    /* Controls */
-    input, select, textarea {
-      background: var(--bg);
-      border: 1px solid var(--border);
-      color: var(--text);
-      border-radius: 11px;
-      padding: 10px 12px;
-      font-size: 15px;
-      outline: none;
-      width: 100%;
-      font-family: inherit;
-    }
-    textarea { resize: vertical; min-height: 84px; line-height: 1.4; }
-    input:focus, select:focus, textarea:focus { border-color: var(--blue); }
-
+    /* Buttons & Inputs */
     button, .btn-link {
       font-family: inherit;
-      border: none;
-      cursor: pointer;
-      color: var(--text);
-      background: var(--surface-2);
-      border-radius: 11px;
-      font-weight: 600;
       font-size: 13px;
-      padding: 10px 13px;
-      transition: transform .08s ease, opacity .15s ease;
-      text-decoration: none;
+      font-weight: 500;
+      color: var(--text);
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 9px;
+      padding: 7px 10px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity .12s, background .12s, border-color .12s;
     }
-    button:active, .btn-link:active { transform: scale(.96); }
+    button:active, .btn-link:active { opacity: .65; }
 
-    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
-    .btn-primary { background: var(--blue); color: #fff; white-space: nowrap; }
-    .btn-amber { background: var(--amber-soft); color: var(--amber-text); border: 1px solid rgba(245, 158, 11, .35); }
-    .btn-purple { background: var(--purple-soft); color: var(--purple-text); border: 1px solid rgba(168, 85, 247, .32); }
-    .btn-danger { background: var(--red-soft); color: var(--red-text); }
-    .btn-ghost { background: transparent; color: var(--muted); padding: 6px 8px; }
+    .btn-icon {
+      width: 34px;
+      height: 34px;
+      padding: 0;
+      border-radius: 9px;
+      color: var(--muted);
+    }
+    .btn-icon:hover { color: var(--text); }
 
-    /* Days */
-    .days-row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
-    .day-pill {
-      padding: 8px 4px 10px;
-      border-radius: 13px;
+    .btn-solid {
+      background: var(--accent);
+      color: var(--accent-inv);
+      font-weight: 600;
+    }
+    .btn-subtle {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn-outline {
+      border-color: var(--border);
+      color: var(--muted);
+    }
+    .btn-outline.active {
+      border-color: var(--text);
+      color: var(--text);
+    }
+    .btn-danger {
+      color: var(--lesson);
+      border-color: var(--border);
+    }
+    .btn-xs { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
+
+    input, select, textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 9px 11px;
+      outline: none;
+      transition: border-color .15s;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--muted); }
+    textarea { resize: vertical; min-height: 80px; line-height: 1.45; }
+
+    svg.ico { width: 17px; height: 17px; stroke: currentColor; fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+    svg.ico-sm { width: 14px; height: 14px; }
+
+    /* Live Status Card (Flat & Minimal) */
+    .live-card {
       background: var(--surface);
       border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 14px 15px;
+      margin-bottom: 14px;
+    }
+    .live-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .live-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--muted);
+    }
+    .live-card.is-lesson .status-dot { background: var(--lesson); }
+    .live-card.is-lesson .live-status { color: var(--lesson); }
+    .live-card.is-lesson.is-soon .status-dot { background: var(--warn); }
+    .live-card.is-lesson.is-soon .live-status { color: var(--warn); }
+    .live-card.is-break .status-dot { background: var(--break); }
+    .live-card.is-break .live-status { color: var(--break); }
+
+    .live-clock {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .live-main {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .live-subject {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -.3px;
+      line-height: 1.2;
+      min-width: 0;
+    }
+    .live-timer {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -.8px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      flex-shrink: 0;
+    }
+    .live-card.is-soon .live-timer { color: var(--warn); }
+
+    .live-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 5px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .live-room {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .progress-track {
+      height: 3px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--muted);
+      transition: width .7s linear, background .25s ease;
+    }
+    .live-card.is-lesson .progress-fill { background: var(--lesson); }
+    .live-card.is-lesson.is-soon .progress-fill { background: var(--warn); }
+    .live-card.is-break .progress-fill { background: var(--break); }
+    .live-card.is-done .progress-fill { background: var(--ok); }
+
+    .live-quiet {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .live-quiet strong { color: var(--text); font-weight: 600; }
+
+    /* Days Strip */
+    .days-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .day-pill {
+      padding: 8px 4px;
+      border-radius: 10px;
+      background: transparent;
+      border: 1px solid transparent;
       color: var(--muted);
       position: relative;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 1px;
     }
-    .day-pill .d-name { font-size: 13px; font-weight: 800; }
-    .day-pill .d-num { font-size: 11px; opacity: .75; font-variant-numeric: tabular-nums; }
-    .day-pill.today::after {
-      content: "";
-      position: absolute;
-      bottom: 3px;
-      width: 5px;
-      height: 5px;
-      border-radius: 50%;
-      background: var(--green);
+    .day-pill .d-name { font-size: 12px; font-weight: 600; }
+    .day-pill .d-num { font-size: 11px; font-variant-numeric: tabular-nums; opacity: .75; }
+    .day-pill.today { border-color: var(--border); }
+    .day-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-inv);
     }
-    .day-pill.has-ovr::before {
+    .day-pill.has-ovr::after {
       content: "";
       position: absolute;
       top: 5px;
       right: 6px;
-      width: 6px;
-      height: 6px;
+      width: 4px;
+      height: 4px;
       border-radius: 50%;
-      background: var(--amber);
+      background: var(--warn);
     }
-    .day-pill.active { background: var(--blue); border-color: var(--blue); color: #fff; }
-    .day-pill.active.today::after { background: #fff; }
 
-    .day-toolbar { margin-bottom: 10px; flex-wrap: wrap; }
-    .day-toolbar-left { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 12px; color: var(--muted); }
-    .day-toolbar-actions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-
-    .tag {
-      display: inline-flex;
+    /* Subtle Day Action Row */
+    .day-bar {
+      display: flex;
       align-items: center;
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      padding: 2px 7px;
-      border-radius: 6px;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      padding: 2px 0;
     }
-    .tag-dop { background: var(--purple-soft); color: var(--purple-text); }
-    .tag-ovr { background: var(--amber-soft); color: var(--amber-text); }
-    .tag-cancel { background: var(--red-soft); color: var(--red-text); }
-    .tag-due { background: var(--blue-soft); color: var(--blue-text); }
+    .day-info {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .day-info strong { color: var(--text); font-weight: 600; }
+    .day-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-    /* Day Note Banner & Photo Strip */
-    .note-banner {
+    /* Banners (Note & Photo) */
+    .inline-banner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: var(--purple-soft);
-      border: 1px solid rgba(168, 85, 247, .35);
-      border-radius: 14px;
-      padding: 10px 12px;
-      margin-bottom: 10px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 8px;
+      font-size: 13px;
       cursor: pointer;
     }
-    .note-banner-text { font-size: 13px; line-height: 1.35; color: var(--text); flex: 1; word-break: break-word; }
-
-    .photo-strip {
+    .inline-banner-left {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--amber-soft);
-      border: 1px solid rgba(245, 158, 11, .35);
-      border-radius: 14px;
-      padding: 9px 12px;
-      margin-bottom: 10px;
+      gap: 9px;
+      min-width: 0;
+      flex: 1;
     }
-    .photo-strip-info { display: flex; align-items: center; gap: 10px; min-width: 0; cursor: pointer; flex: 1; }
-    .photo-thumb { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-strong); flex-shrink: 0; cursor: pointer; }
+    .inline-banner-text {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .thumb-sm {
+      width: 30px;
+      height: 30px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
 
-    /* Lessons */
-    .lesson-list { display: flex; flex-direction: column; gap: 9px; }
-    .lesson-card {
+    /* Lesson List (Clean Divided List) */
+    .lesson-list {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--r);
       overflow: hidden;
-      transition: border-color .2s;
     }
-    .lesson-card.current { border-color: rgba(239, 68, 68, .58); background: var(--current-bg); }
-    .lesson-card.is-ovr { border-color: rgba(245, 158, 11, .45); }
-    .lesson-card.is-dop { border-left: 3px solid var(--purple); }
-    .lesson-card.past { opacity: .58; }
-    .lesson-card.cancelled { opacity: .55; border-style: dashed; border-color: rgba(239, 68, 68, .38); }
-    .lesson-card.cancelled .lesson-name { text-decoration: line-through; color: var(--muted); }
+    .lesson-item {
+      border-bottom: 1px solid var(--border-soft);
+      position: relative;
+    }
+    .lesson-item:last-child { border-bottom: none; }
+    .lesson-item.current::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background: var(--lesson);
+    }
+    .lesson-item.past .lesson-row { opacity: .45; }
+    .lesson-item.cancelled .lesson-name {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
 
-    .lesson-head { display: flex; align-items: center; gap: 11px; padding: 12px 13px; cursor: pointer; }
-    .lesson-num {
-      width: 28px;
-      height: 28px;
-      border-radius: 9px;
-      background: var(--surface-2);
+    .lesson-row {
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+    .lesson-idx {
+      width: 18px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 600;
       color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      text-align: center;
       flex-shrink: 0;
     }
-    .lesson-card.current .lesson-num { background: var(--red); color: #fff; }
-    .lesson-card.is-ovr .lesson-num { background: var(--amber-soft); color: var(--amber-text); }
+    .lesson-item.current .lesson-idx { color: var(--lesson); font-weight: 700; }
 
-    .lesson-main { flex: 1; min-width: 0; }
-    .lesson-title-line { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .lesson-name { font-size: 15px; font-weight: 700; line-height: 1.25; }
-    .lesson-time { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .lesson-right { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0; }
-
-    .hw-count { font-size: 10px; font-weight: 800; padding: 2px 7px; border-radius: 99px; background: var(--blue-soft); color: var(--blue-text); }
-    .hw-count.due-now { background: var(--amber-soft); color: var(--amber-text); }
-    .hw-count.done { background: var(--green-soft); color: var(--green-text); }
-
-    .lesson-drawer { display: none; padding: 0 13px 13px; border-top: 1px solid var(--border); }
-    .lesson-card.expanded .lesson-drawer { display: block; }
-
-    /* Homework */
-    .hw-list { display: flex; flex-direction: column; gap: 8px; margin-top: 11px; }
-    .hw-item {
+    .lesson-body { flex: 1; min-width: 0; }
+    .lesson-top {
       display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 11px;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
     }
-    .hw-item.due-highlight { border-color: rgba(59, 130, 246, .42); }
-    .hw-check {
-      width: 20px;
-      height: 20px;
-      border-radius: 6px;
-      border: 2px solid #64748b;
-      background: transparent;
-      flex-shrink: 0;
+    .lesson-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: -.15px;
+    }
+    .lesson-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
       margin-top: 1px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 0;
-      font-size: 12px;
-      color: transparent;
-    }
-    .hw-item.completed .hw-check { background: var(--green); border-color: var(--green); color: #fff; }
-    .hw-body { flex: 1; min-width: 0; }
-    .hw-text { font-size: 14px; line-height: 1.35; word-break: break-word; }
-    .hw-item.completed .hw-text { text-decoration: line-through; color: var(--muted); }
-    .hw-meta { font-size: 11px; color: var(--muted); margin-top: 4px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .hw-thumb-wrap { margin-top: 7px; }
-    .hw-photo-preview { width: 72px; height: 54px; border-radius: 8px; object-fit: cover; border: 1px solid var(--border-strong); cursor: pointer; display: block; }
-    .hw-add-row { display: flex; gap: 6px; margin-top: 10px; align-items: center; }
-
-    /* Segmented Pills (Shortened Lessons, Themes, Threshold) */
-    .seg-group {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
       gap: 6px;
     }
-    .seg-group.two { grid-template-columns: repeat(2, 1fr); }
-    .seg-btn {
-      background: var(--bg);
-      border: 1px solid var(--border);
+
+    .mark-dot {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .3px;
       color: var(--muted);
-      padding: 9px 6px;
-      font-size: 12px;
-      font-weight: 700;
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 5px;
     }
-    .seg-btn.active {
-      background: var(--blue-soft);
-      border-color: var(--blue);
-      color: var(--blue-text);
+    .mark-dot.dop { color: var(--dop); border-color: transparent; background: var(--surface-2); }
+    .mark-dot.ovr { color: var(--warn); border-color: transparent; background: var(--surface-2); }
+    .mark-dot.cancel { color: var(--lesson); border-color: transparent; background: var(--surface-2); }
+
+    .lesson-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+    .lesson-room {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .lesson-item.current .lesson-room { color: var(--text); }
+    .hw-pip {
+      font-size: 11px;
+      color: var(--break);
+      font-weight: 600;
+    }
+    .hw-pip.due { color: var(--warn); }
+    .hw-pip.done { color: var(--ok); }
+
+    /* Inline Lesson Drawer (HW + 1-Tap Override) */
+    .lesson-drawer {
+      display: none;
+      padding: 2px 14px 14px 44px;
+      background: var(--bg);
+      border-top: 1px solid var(--border-soft);
+    }
+    .lesson-item.expanded .lesson-drawer { display: block; }
+
+    .drawer-section { margin-top: 10px; }
+    .drawer-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 6px;
     }
 
-    /* Grade Calculator */
-    .grade-hero {
+    .inline-ovr-grid {
+      display: grid;
+      grid-template-columns: 1fr 68px;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .inline-ovr-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Homework Items */
+    .hw-list { display: flex; flex-direction: column; gap: 6px; }
+    .hw-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .lesson-drawer .hw-card { background: var(--surface); }
+
+    .hw-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--muted);
+      padding: 0;
+      margin-top: 2px;
+      flex-shrink: 0;
+      color: transparent;
+    }
+    .hw-card.completed .hw-check {
+      background: var(--ok);
+      border-color: var(--ok);
+      color: #fff;
+    }
+    .hw-content { flex: 1; min-width: 0; }
+    .hw-text { font-size: 14px; word-break: break-word; }
+    .hw-card.completed .hw-text { text-decoration: line-through; color: var(--muted); }
+    .hw-sub {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hw-due-tag { color: var(--warn); font-weight: 600; }
+    .hw-photo {
+      margin-top: 6px;
+      width: 68px;
+      height: 48px;
+      border-radius: 6px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      display: block;
+    }
+
+    .hw-quick-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    /* Views */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 14px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin: 10px 0 12px;
+      margin: 16px 0 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: .5px;
     }
-    .grade-avg { font-size: 40px; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; }
-    .grade-avg.g5 { color: var(--green-text); }
-    .grade-avg.g4 { color: var(--blue-text); }
-    .grade-avg.g3 { color: var(--amber-text); }
-    .grade-avg.g2 { color: var(--red-text); }
+    .section-head:first-child { margin-top: 2px; }
 
-    .grade-pad {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-bottom: 10px;
+    .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r);
+      padding: 13px;
+      margin-bottom: 12px;
     }
-    .grade-key {
-      padding: 13px 0;
-      font-size: 19px;
-      font-weight: 800;
-      border-radius: 12px;
+
+    .empty {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 13px;
     }
-    .grade-key.k5 { background: var(--green-soft); color: var(--green-text); }
-    .grade-key.k4 { background: var(--blue-soft); color: var(--blue-text); }
-    .grade-key.k3 { background: var(--amber-soft); color: var(--amber-text); }
-    .grade-key.k2 { background: var(--red-soft); color: var(--red-text); }
+
+    /* Grades */
+    .grade-display {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding: 12px 2px 14px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 12px;
+    }
+    .grade-big {
+      font-size: 38px;
+      font-weight: 700;
+      letter-spacing: -1px;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .grade-big.g5 { color: var(--ok); }
+    .grade-big.g4 { color: var(--break); }
+    .grade-big.g3 { color: var(--warn); }
+    .grade-big.g2 { color: var(--lesson); }
 
     .grade-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      min-height: 36px;
-      padding: 8px;
-      background: var(--bg);
+      min-height: 34px;
+      margin-bottom: 12px;
+    }
+    .g-chip {
+      width: 30px;
+      height: 30px;
+      padding: 0;
+      border-radius: 8px;
+      background: var(--surface-2);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .g-chip.g5 { color: var(--ok); }
+    .g-chip.g4 { color: var(--break); }
+    .g-chip.g3 { color: var(--warn); }
+    .g-chip.g2 { color: var(--lesson); }
+
+    .grade-pad {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
       margin-bottom: 10px;
     }
-    .grade-chip {
-      width: 32px;
-      height: 32px;
-      border-radius: 9px;
-      font-size: 14px;
-      font-weight: 800;
-      padding: 0;
+    .g-key {
+      padding: 12px 0;
+      font-size: 17px;
+      font-weight: 700;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
     }
-    .grade-chip.g5 { background: var(--green-soft); color: var(--green-text); }
-    .grade-chip.g4 { background: var(--blue-soft); color: var(--blue-text); }
-    .grade-chip.g3 { background: var(--amber-soft); color: var(--amber-text); }
-    .grade-chip.g2 { background: var(--red-soft); color: var(--red-text); }
 
     .grade-advice {
+      font-size: 13px;
+      color: var(--muted);
       display: flex;
       flex-direction: column;
-      gap: 6px;
-      font-size: 13px;
-      line-height: 1.4;
-      color: var(--muted);
+      gap: 4px;
     }
-    .grade-advice strong { color: var(--text); }
+    .grade-advice strong { color: var(--text); font-weight: 600; }
 
-    .grade-summary-row {
+    .grade-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      margin-bottom: 7px;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border-soft);
       cursor: pointer;
     }
+    .grade-row:last-child { border-bottom: none; }
 
-    /* Views & Forms */
-    .view { display: none; }
-    .view.active { display: block; }
-    .section-title { font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .7px; margin: 16px 0 9px; }
-    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 14px; margin-bottom: 12px; }
+    /* Segmented */
+    .seg {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+    }
+    .seg.two { grid-template-columns: repeat(2, 1fr); }
+    .seg button {
+      padding: 6px 4px;
+      font-size: 12px;
+      color: var(--muted);
+      border-radius: 7px;
+    }
+    .seg button.active {
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 600;
+    }
 
-    .bell-row  { display: grid; grid-template-columns: 28px 1fr 1fr 32px; gap: 7px; align-items: center; margin-bottom: 8px; }
-    .sched-row { display: grid; grid-template-columns: 26px 1fr 72px 52px; gap: 6px; align-items: center; margin-bottom: 8px; }
-    .ovr-row   { display: grid; grid-template-columns: 26px 1fr 68px 34px; gap: 6px; align-items: center; margin-bottom: 8px; }
-    .ovr-row.is-cancelled input { opacity: .45; text-decoration: line-through; }
+    /* Settings Editors */
+    .edit-row-bell { display: grid; grid-template-columns: 22px 1fr 1fr 28px; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .edit-row-sched { display: grid; grid-template-columns: 22px 1fr 64px 46px; gap: 6px; align-items: center; margin-bottom: 6px; }
+    .dop-btn { padding: 8px 2px; font-size: 11px; border: 1px solid var(--border); color: var(--muted); }
+    .dop-btn.on { color: var(--dop); border-color: var(--dop); }
 
-    .dop-toggle, .cancel-toggle { background: var(--bg); border: 1px solid var(--border); color: var(--muted); }
-    .dop-toggle { padding: 9px 4px; font-size: 11px; font-weight: 800; text-align: center; }
-    .dop-toggle.on { background: var(--purple-soft); border-color: var(--purple); color: var(--purple-text); }
-    .cancel-toggle { padding: 9px 0; font-size: 13px; }
-    .cancel-toggle.on { background: var(--red-soft); border-color: var(--red); color: var(--red-text); }
-
-    .empty { text-align: center; padding: 24px 14px; color: var(--muted); font-size: 14px; }
-    .row-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
-    .hint-text { font-size: 12px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
-    .upload-btn { display: inline-flex; align-items: center; gap: 5px; background: var(--surface-2); border: 1px solid var(--border); padding: 9px 13px; border-radius: 11px; font-size: 13px; font-weight: 600; cursor: pointer; color: var(--text); }
-
-    /* Bottom Tab Bar (5 tabs) */
+    /* Bottom Navigation (3 minimal tabs) */
     .tabbar {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: var(--tabbar-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      background: var(--bar-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border);
-      padding: 7px 10px calc(7px + env(safe-area-inset-bottom));
+      padding: 6px 16px calc(6px + env(safe-area-inset-bottom));
       z-index: 20;
     }
-    .tabbar-inner { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
-    .tab-btn {
-      background: transparent;
-      color: var(--muted);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      padding: 6px 2px;
-      font-size: 10.5px;
-      font-weight: 700;
-      border-radius: 12px;
+    .tabbar-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
     }
-    .tab-btn .ico { font-size: 17px; line-height: 1; }
-    .tab-btn.active { color: var(--blue-text); background: var(--blue-soft); }
+    .tab-btn {
+      flex-direction: column;
+      gap: 3px;
+      padding: 6px 4px;
+      font-size: 11px;
+      color: var(--muted);
+      border-radius: 10px;
+    }
+    .tab-btn.active { color: var(--text); }
+
+    /* Bottom Sheet Modal (Replacements Paste / Settings) */
+    .sheet-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--sheet-backdrop);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .sheet-overlay.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-radius: 18px 18px 0 0;
+      padding: 14px 16px calc(20px + env(safe-area-inset-bottom));
+    }
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .sheet-title { font-size: 16px; font-weight: 700; }
 
     /* Zoomable Lightbox */
     .lightbox {
@@ -652,438 +776,297 @@
       z-index: 60;
       display: none;
       flex-direction: column;
-      padding: calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+      padding: calc(12px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
     }
     .lightbox.open { display: flex; }
-    .lightbox-bar { width: 100%; max-width: 560px; margin: 0 auto 10px; color: #fff; }
-    .lightbox-controls { display: flex; align-items: center; gap: 6px; }
-    .lightbox-controls button { background: rgba(255, 255, 255, .14); color: #fff; padding: 7px 11px; font-size: 13px; }
+    .lightbox-bar {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #fff;
+    }
+    .lightbox-bar button { color: #fff; background: rgba(255, 255, 255, .12); padding: 6px 10px; }
     .lightbox-stage {
       flex: 1;
-      width: 100%;
       overflow: hidden;
       display: flex;
       align-items: center;
       justify-content: center;
       touch-action: none;
-      position: relative;
     }
     .lightbox-stage img {
       max-width: 100%;
       max-height: 100%;
-      border-radius: 10px;
       object-fit: contain;
       transform-origin: center center;
       will-change: transform;
       user-select: none;
       -webkit-user-drag: none;
     }
-    .lightbox-hint {
-      text-align: center;
-      font-size: 11px;
-      color: rgba(255, 255, 255, .55);
-      margin-top: 8px;
-    }
 
     .toast {
       position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
+      top: calc(12px + env(safe-area-inset-top));
       left: 50%;
-      transform: translateX(-50%) translateY(-12px);
-      background: var(--toast-bg);
-      border: 1px solid var(--border-strong);
-      color: var(--toast-text);
-      padding: 8px 14px;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--text);
+      color: var(--bg);
+      padding: 7px 14px;
       border-radius: 99px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       opacity: 0;
       pointer-events: none;
-      transition: opacity .2s, transform .2s;
-      z-index: 70;
+      transition: opacity .18s, transform .18s;
+      z-index: 80;
       white-space: nowrap;
-      max-width: 92vw;
-      overflow: hidden;
-      text-overflow: ellipsis;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .hint { font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+    .row-gap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
   </style>
 </head>
 <body>
   <div id="toast" class="toast"></div>
 
+  <!-- Hidden file inputs -->
+  <input id="day-photo-input" type="file" accept="image/*" style="display:none;" />
+  <input id="hw-photo-input" type="file" accept="image/*" style="display:none;" />
+  <input id="backup-file-input" type="file" accept=".json,application/json" style="display:none;" />
+  <datalist id="subjects-datalist"></datalist>
+
   <!-- Zoomable Lightbox -->
   <div id="lightbox" class="lightbox">
     <div class="lightbox-bar">
-      <span id="lightbox-title" style="font-size:13px; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">Фото</span>
-      <div class="lightbox-controls">
-        <button id="btn-zoom-out" title="Уменьшить">−</button>
-        <button id="btn-zoom-reset" title="Сбросить масштаб">100%</button>
-        <button id="btn-zoom-in" title="Увеличить">+</button>
+      <span id="lightbox-title" style="font-size:13px; font-weight:600;">Фото</span>
+      <div class="row-gap">
+        <button id="btn-zoom-out">−</button>
+        <button id="btn-zoom-reset">100%</button>
+        <button id="btn-zoom-in">+</button>
         <button id="btn-close-lightbox">✕</button>
       </div>
     </div>
     <div id="lightbox-stage" class="lightbox-stage">
-      <img id="lightbox-img" alt="Просмотр" />
+      <img id="lightbox-img" alt="Фото" />
     </div>
-    <div class="lightbox-hint">Щипок двумя пальцами или двойной тап — приблизить</div>
   </div>
 
-  <!-- Hidden file inputs -->
-  <input id="hw-attach-photo-input" type="file" accept="image/*" style="display:none;" />
-  <input id="backup-file-input" type="file" accept=".json,application/json" style="display:none;" />
-  <datalist id="subjects-datalist"></datalist>
+  <!-- Quick Replacements Sheet -->
+  <div id="ovr-sheet" class="sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span id="ovr-sheet-title" class="sheet-title">Замены</span>
+        <button type="button" class="btn-icon" data-close-sheet="ovr-sheet">✕</button>
+      </div>
+      <div class="hint">Вставь или продиктуй список — применится и сохранится в 1 тап:</div>
+      <textarea id="ovr-paste-text" placeholder="1 литра 25&#10;2 геометрия 12&#10;4 отмена&#10;8 информатика 22"></textarea>
+      <div class="row-gap" style="margin-top:10px; justify-content:space-between;">
+        <button type="button" id="btn-apply-ovr-text" class="btn-solid" style="flex:1;">Применить замены</button>
+        <button type="button" id="btn-reset-day-ovr" class="btn-danger">Сбросить день</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Sheet -->
+  <div id="settings-sheet" class="sheet-overlay">
+    <div class="sheet">
+      <div class="sheet-head">
+        <span class="sheet-title">Настройки и база</span>
+        <button type="button" class="btn-icon" data-close-sheet="settings-sheet">✕</button>
+      </div>
+
+      <div class="section-head"><span>Тема</span></div>
+      <div id="theme-group" class="seg" style="margin-bottom:14px;">
+        <button type="button" data-set-theme="dark">Тёмная</button>
+        <button type="button" data-set-theme="amoled">Чёрная</button>
+        <button type="button" data-set-theme="light">Светлая</button>
+      </div>
+
+      <div class="section-head">
+        <span>Звонки (автосохранение)</span>
+        <button type="button" id="btn-add-bell" class="btn-xs btn-outline">+ Слот</button>
+      </div>
+      <div id="bells-editor" style="margin-bottom:14px;"></div>
+
+      <div class="section-head"><span>Основное расписание (автосохранение)</span></div>
+      <div id="edit-days-row" class="days-row"></div>
+      <div id="sched-editor" style="margin-bottom:14px;"></div>
+
+      <div class="section-head"><span>Данные и бэкап</span></div>
+      <div class="row-gap" style="margin-bottom:14px;">
+        <button type="button" id="btn-download-backup" class="btn-subtle btn-xs">Скачать .json</button>
+        <button type="button" id="btn-upload-backup" class="btn-subtle btn-xs">Загрузить .json</button>
+        <button type="button" id="btn-export-clip" class="btn-outline btn-xs">В буфер</button>
+        <button type="button" id="btn-reset-demo" class="btn-danger btn-xs">Сброс базы 9В</button>
+      </div>
+
+      <div class="section-head"><span>Автоматизация iOS (Команды)</span></div>
+      <div class="hint" style="margin-bottom:0;">
+        Ссылки для приложения «Команды» на iPhone:<br />
+        <code>?hw=физика §14</code> — добавить ДЗ<br />
+        <code>?ovr=1 литра 25; 4 отмена</code> — замены на день<br />
+        <code>?note=Паспорт</code> — заметка дня
+      </div>
+    </div>
+  </div>
 
   <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-title">9В</span>
+        <span id="top-date" class="brand-date"></span>
+      </div>
+      <div class="top-actions">
+        <a href="https://schools.dnevnik.ru/" target="_blank" rel="noopener" class="btn-link btn-xs btn-outline">Дневник</a>
+        <button type="button" id="btn-open-settings" class="btn-icon" aria-label="Настройки">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09c-.66 0-1.25.4-1.51 1z"/></svg>
+        </button>
+      </div>
+    </header>
+
     <!-- TAB 1: SCHEDULE -->
     <section id="view-schedule" class="view active">
-      <div id="hero" class="hero">
-        <div class="hero-top">
-          <div id="hero-badge" class="badge">Загрузка...</div>
-          <div id="clock-now" class="clock-now">00:00:00</div>
-        </div>
-        <div class="hero-title-row">
-          <div id="hero-title" class="hero-title">—</div>
-          <div id="hero-room" class="room-pill hero-room" style="display:none;"></div>
-        </div>
-        <div id="hero-sub" class="hero-sub">—</div>
-        <div class="timer-row">
-          <div id="countdown" class="countdown">--:--</div>
-          <div id="next-info" class="next-info"></div>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-          <div id="progress-meta" class="progress-meta" style="display:none;">
-            <span id="progress-start"></span>
-            <span id="progress-pct" class="progress-pct"></span>
-            <span id="progress-end"></span>
-          </div>
-        </div>
-        <form id="quick-hw-form" class="quick-hw-form" style="display:none;">
-          <input id="quick-hw-input" type="text" placeholder="Быстро записать ДЗ к этому уроку..." autocomplete="off" />
-          <button type="submit" class="btn-primary">+ ДЗ</button>
-        </form>
-      </div>
-
+      <div id="live-card" class="live-card"></div>
       <div id="days-row" class="days-row"></div>
 
-      <div class="day-toolbar">
-        <div class="day-toolbar-left" id="day-meta"></div>
-        <div class="day-toolbar-actions">
-          <button id="btn-day-note" class="btn-sm btn-purple" title="Заметка дня">📌</button>
-          <button id="btn-ovr-tomorrow" class="btn-sm" title="Замены на завтра">Завтра →</button>
-          <button id="btn-open-ovr" class="btn-sm btn-amber">⚡ Замены</button>
+      <div class="day-bar">
+        <div id="day-info" class="day-info"></div>
+        <div class="day-actions">
+          <button type="button" id="btn-short-cycle" class="btn-xs btn-outline" title="Длина уроков">40м</button>
+          <button type="button" id="btn-day-note" class="btn-xs btn-outline">Заметка</button>
+          <button type="button" id="btn-day-photo" class="btn-xs btn-outline">Фото</button>
+          <button type="button" id="btn-open-ovr" class="btn-xs btn-outline">Замены</button>
         </div>
       </div>
 
-      <div id="day-note-wrap"></div>
-      <div id="photo-strip-wrap"></div>
+      <div id="day-banners"></div>
       <div id="lesson-list" class="lesson-list"></div>
     </section>
 
-    <!-- TAB 2: REPLACEMENTS -->
-    <section id="view-overrides" class="view">
-      <div class="section-title" style="margin-top:0;">
-        <span>Замены и режим дня</span>
-        <button id="btn-ovr-jump-tomorrow" class="btn-sm btn-amber">На завтра →</button>
-      </div>
-
-      <div class="card">
-        <div id="ovr-days-row" class="days-row"></div>
-        <div id="ovr-date-label" style="font-size:14px; font-weight:700; margin-bottom:10px;"></div>
-
-        <!-- Shortened lessons preset -->
-        <div class="hint-text" style="margin-bottom:6px;">Режим звонков на этот день (основные звонки не ломает):</div>
-        <div id="short-mode-group" class="seg-group" style="margin-bottom:14px;">
-          <button type="button" class="seg-btn active" data-short="0">Обычные</button>
-          <button type="button" class="seg-btn" data-short="35">По 35 мин</button>
-          <button type="button" class="seg-btn" data-short="30">По 30 мин</button>
-        </div>
-
-        <!-- Day note -->
-        <div class="hint-text" style="margin-bottom:6px;">📌 Заметка дня (паспорт, форма, фотосессия, пробник):</div>
-        <div style="display:flex; gap:8px; margin-bottom:14px;">
-          <input id="ovr-note-input" type="text" placeholder="Например: Чёрные гелевые ручки и паспорт" autocomplete="off" />
-          <button type="button" id="btn-save-note" class="btn-purple">Ок</button>
-        </div>
-
-        <!-- Upload photo from MAX -->
-        <div class="hint-text">1. Закинь фото листка из Макса — оно прикрепится к дню и откроется с зумом в 1 тап.</div>
-        <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-          <label for="ovr-photo-input"><span class="upload-btn">📷 Фото из Макса</span></label>
-          <input id="ovr-photo-input" type="file" accept="image/*" style="display:none;" />
-          <button id="btn-view-ovr-photo" style="display:none;">Открыть фото</button>
-          <button id="btn-del-ovr-photo" class="btn-danger" style="display:none;">Удалить</button>
-        </div>
-
-        <!-- Fast text / voice parse -->
-        <div class="hint-text">2. Или надиктуй голосом / вставь список (кабинет подставится сам):</div>
-        <textarea id="ovr-paste-text" placeholder="Пример:&#10;1 литра 25&#10;2 геометрия 12&#10;3 англ 11&#10;4 отмена"></textarea>
-        <div class="row-actions">
-          <button id="btn-parse-ovr" class="btn-amber">Разобрать текст</button>
-          <button id="btn-clear-ovr" class="btn-danger">Сбросить день</button>
-        </div>
-      </div>
-
-      <div class="section-title"><span>Уроки на выбранную дату (тап ✕ — отмена)</span></div>
-      <div class="card">
-        <div id="ovr-slots-editor"></div>
-        <div class="row-actions">
-          <button id="btn-save-ovr" class="btn-primary" style="width:100%;">Сохранить замены на этот день</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 3: HOMEWORK -->
+    <!-- TAB 2: HOMEWORK -->
     <section id="view-homework" class="view">
-      <div class="section-title" style="margin-top:0;">
-        <span>Дневник домашки</span>
-        <div style="display:flex; gap:6px;">
-          <button id="btn-toggle-hw-bulk" class="btn-sm btn-amber">📥 Списком</button>
-          <a href="https://schools.dnevnik.ru/" target="_blank" rel="noopener" class="btn-link btn-sm btn-primary">🌐 Дневник.ру</a>
-        </div>
-      </div>
-
-      <!-- Bulk HW import -->
-      <div id="hw-bulk-card" class="card" style="display:none;">
-        <div class="hint-text">Вставь или продиктуй сразу несколько заданий — предмет и дата следующего урока определятся сами:</div>
-        <textarea id="hw-bulk-text" placeholder="Пример:&#10;физика §14, упр 5&#10;алгебра №245, 248&#10;русский упр 112"></textarea>
-        <div class="row-actions">
-          <button id="btn-parse-hw-bulk" class="btn-primary">Добавить список ДЗ</button>
-          <button id="btn-close-hw-bulk" class="btn-ghost">Скрыть</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="section-title" style="margin-top:0;"><span>Новое задание (дата сдачи подставится сама)</span></div>
-        <form id="global-hw-form" style="display:flex; flex-direction:column; gap:8px;">
-          <select id="global-hw-subject"></select>
-          <div style="display:flex; gap:6px; align-items:center;">
-            <input id="global-hw-input" type="text" placeholder="Что задали? (например: §14, №245)" autocomplete="off" />
-            <button type="button" id="btn-global-hw-photo" title="Прикрепить фото доски/учебника" style="padding:10px 11px;">📷</button>
-            <button type="submit" class="btn-primary">+</button>
+      <div class="box">
+        <form id="smart-hw-form">
+          <div style="display:flex; gap:6px; align-items:flex-start;">
+            <textarea id="smart-hw-input" rows="1" style="min-height:40px; max-height:140px; resize:none;" placeholder="физика §14, упр 5 (можно сразу списком)"></textarea>
+            <button type="button" id="btn-hw-new-photo" class="btn-icon btn-outline" style="height:40px; width:40px;" title="Фото">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            </button>
+            <button type="submit" class="btn-solid" style="height:40px; padding:0 14px;">+</button>
           </div>
-          <div id="global-hw-photo-preview" style="display:none; align-items:center; gap:8px;">
-            <img id="global-hw-photo-img" class="photo-thumb" alt="Фото ДЗ" />
-            <span style="font-size:12px; color:var(--muted); flex:1;">Фото прикреплено к ДЗ</span>
-            <button type="button" id="btn-clear-global-hw-photo" class="btn-ghost">✕</button>
+          <div id="hw-new-photo-bar" style="display:none; align-items:center; gap:8px; margin-top:8px;">
+            <img id="hw-new-photo-img" class="thumb-sm" alt="" />
+            <span style="font-size:12px; color:var(--muted); flex:1;">Фото прикреплено</span>
+            <button type="button" id="btn-clear-hw-photo" class="btn-xs btn-outline">Убрать</button>
           </div>
         </form>
+        <div class="hint" style="margin:7px 0 0;">Предмет и дата ближайшего урока определяются автоматически.</div>
       </div>
 
-      <div class="section-title">
-        <span>Активные задания (<span id="hw-active-count">0</span>)</span>
-        <button id="btn-clear-done" class="btn-ghost" style="font-size:12px;">Очистить готовые</button>
+      <div class="section-head">
+        <span>Задания (<span id="hw-count">0</span>)</span>
+        <button type="button" id="btn-clear-done" class="btn-xs btn-outline">Убрать готовые</button>
       </div>
       <div id="all-hw-list" class="hw-list"></div>
     </section>
 
-    <!-- TAB 4: GRADE CALCULATOR -->
+    <!-- TAB 3: GRADES -->
     <section id="view-grades" class="view">
-      <div class="section-title" style="margin-top:0;">
-        <span>Калькулятор среднего балла</span>
-      </div>
-
-      <div class="card">
+      <div class="box">
         <div style="display:flex; gap:8px; margin-bottom:10px;">
-          <select id="grade-subject"></select>
+          <select id="grade-subject" style="flex:1;"></select>
+          <div id="grade-thr-group" class="seg two" style="width:128px; flex-shrink:0;">
+            <button type="button" data-thr="4.5">4.5</button>
+            <button type="button" data-thr="4.6">4.6</button>
+          </div>
         </div>
 
-        <div class="hint-text" style="margin-bottom:6px;">Порог округления в школе:</div>
-        <div id="grade-threshold-group" class="seg-group two">
-          <button type="button" class="seg-btn active" data-thr="4.5">Обычный (от 4.50)</button>
-          <button type="button" class="seg-btn" data-thr="4.6">Строгий (от 4.60)</button>
-        </div>
-
-        <div class="grade-hero">
+        <div class="grade-display">
           <div>
-            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Средний балл</div>
-            <div id="grade-avg" class="grade-avg">—</div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:2px;">Средний балл</div>
+            <div id="grade-avg" class="grade-big">—</div>
           </div>
           <div style="text-align:right;">
-            <div style="font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:700;">Выходит за четверть</div>
-            <div id="grade-final" style="font-size:32px; font-weight:800; line-height:1.1;">—</div>
+            <div style="font-size:11px; color:var(--muted); margin-bottom:2px;">Четверть</div>
+            <div id="grade-final" style="font-size:28px; font-weight:700; line-height:1;">—</div>
           </div>
         </div>
 
         <div id="grade-chips" class="grade-chips"></div>
 
         <div class="grade-pad">
-          <button type="button" class="grade-key k5" data-add-grade="5">5</button>
-          <button type="button" class="grade-key k4" data-add-grade="4">4</button>
-          <button type="button" class="grade-key k3" data-add-grade="3">3</button>
-          <button type="button" class="grade-key k2" data-add-grade="2">2</button>
+          <button type="button" class="g-key" data-add-grade="5">5</button>
+          <button type="button" class="g-key" data-add-grade="4">4</button>
+          <button type="button" class="g-key" data-add-grade="3">3</button>
+          <button type="button" class="g-key" data-add-grade="2">2</button>
         </div>
 
-        <div class="row-actions" style="margin-top:0; margin-bottom:12px;">
-          <button type="button" id="btn-grade-back" style="flex:1;">⌫ Убрать последнюю</button>
-          <button type="button" id="btn-grade-clear" class="btn-danger">Очистить</button>
+        <div class="row-gap" style="margin-bottom:10px;">
+          <button type="button" id="btn-grade-back" class="btn-outline btn-xs" style="flex:1;">Убрать последнюю</button>
+          <button type="button" id="btn-grade-clear" class="btn-danger btn-xs">Очистить</button>
         </div>
 
         <div id="grade-advice" class="grade-advice"></div>
       </div>
 
-      <div class="section-title"><span>Сохранённые предметы</span></div>
-      <div id="grade-overview-list"></div>
-    </section>
-
-    <!-- TAB 5: SETTINGS -->
-    <section id="view-settings" class="view">
-      <div class="section-title" style="margin-top:0;"><span>Оформление</span></div>
-      <div class="card">
-        <div id="theme-group" class="seg-group">
-          <button type="button" class="seg-btn active" data-set-theme="dark">🌙 Тёмная</button>
-          <button type="button" class="seg-btn" data-set-theme="amoled">🖤 AMOLED</button>
-          <button type="button" class="seg-btn" data-set-theme="light">☀️ Светлая</button>
-        </div>
-      </div>
-
-      <div class="section-title"><span>Сетка звонков (9В)</span></div>
-      <div class="card">
-        <div id="bells-editor"></div>
-        <div class="row-actions">
-          <button id="btn-add-bell">+ Добавить слот</button>
-          <button id="btn-save-bells" class="btn-primary">Сохранить звонки</button>
-        </div>
-      </div>
-
-      <div class="section-title"><span>Основное расписание (Пн–Пт)</span></div>
-      <div class="card">
-        <div id="edit-days-row" class="days-row"></div>
-        <div class="hint-text">Формат: Предмет | Кабинет | Кнопка «ДОП» для доп. занятий.</div>
-        <div id="sched-editor"></div>
-        <div class="row-actions">
-          <button id="btn-save-sched" class="btn-primary" style="width:100%;">Сохранить день</button>
-        </div>
-      </div>
-
-      <div class="section-title"><span>Резервная копия (.json)</span></div>
-      <div class="card">
-        <div class="hint-text">Сохрани файл в «Файлы» iPhone — если Safari очистит кэш, всё восстановится за секунду.</div>
-        <div class="row-actions" style="margin-top:0;">
-          <button id="btn-download-backup" class="btn-primary">💾 Скачать .json</button>
-          <button id="btn-upload-backup">📂 Загрузить .json</button>
-          <button id="btn-export">📋 В буфер</button>
-          <button id="btn-reset-demo" class="btn-danger">Сбросить к базе 9В</button>
-        </div>
-      </div>
+      <div class="section-head"><span>Предметы</span></div>
+      <div id="grade-overview" class="lesson-list"></div>
     </section>
   </main>
 
   <nav class="tabbar">
     <div id="tabbar" class="tabbar-inner">
-      <button class="tab-btn active" data-tab="schedule"><span class="ico">⏱</span><span>Уроки</span></button>
-      <button class="tab-btn" data-tab="overrides"><span class="ico">⚡</span><span>Замены</span></button>
-      <button class="tab-btn" data-tab="homework"><span class="ico">📘</span><span>ДЗ</span></button>
-      <button class="tab-btn" data-tab="grades"><span class="ico">📊</span><span>Оценки</span></button>
-      <button class="tab-btn" data-tab="settings"><span class="ico">⚙️</span><span>База</span></button>
+      <button class="tab-btn active" data-tab="schedule">
+        <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        <span>Уроки</span>
+      </button>
+      <button class="tab-btn" data-tab="homework">
+        <svg class="ico" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+        <span>ДЗ</span>
+      </button>
+      <button class="tab-btn" data-tab="grades">
+        <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>Оценки</span>
+      </button>
     </div>
   </nav>
 
   <script>
     (() => {
       'use strict';
-
       const $ = (id) => document.getElementById(id);
 
-      // Регистрация Service Worker для работы в школе без интернета
       if ('serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
-        });
+        window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));
       }
 
-      // Генерация иконки 180x180 для рабочего стола iPhone
+      // Минималистичная монохромная иконка 9В для экрана «Домой» iOS
       (() => {
         const c = document.createElement('canvas');
         c.width = c.height = 180;
         const ctx = c.getContext('2d');
-        const g = ctx.createLinearGradient(0, 0, 180, 180);
-        g.addColorStop(0, '#1d4ed8');
-        g.addColorStop(1, '#090b11');
-        ctx.fillStyle = g;
+        ctx.fillStyle = '#0b0b0d';
         ctx.fillRect(0, 0, 180, 180);
-        ctx.fillStyle = '#fff';
-        ctx.font = '800 72px -apple-system, BlinkMacSystemFont, sans-serif';
+        ctx.fillStyle = '#f4f4f6';
+        ctx.font = '700 68px -apple-system, BlinkMacSystemFont, sans-serif';
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
-        ctx.fillText('9В', 90, 94);
+        ctx.fillText('9В', 90, 93);
         $('apple-icon').href = c.toDataURL('image/png');
       })();
-
-      const DOM = {
-        themeColorMeta: $('theme-color-meta'),
-        toast: $('toast'),
-        lightbox: $('lightbox'),
-        lightboxTitle: $('lightbox-title'),
-        lightboxStage: $('lightbox-stage'),
-        lightboxImg: $('lightbox-img'),
-        btnZoomReset: $('btn-zoom-reset'),
-        datalist: $('subjects-datalist'),
-        hwAttachPhotoInput: $('hw-attach-photo-input'),
-        backupFileInput: $('backup-file-input'),
-        viewSchedule: $('view-schedule'),
-        hero: $('hero'),
-        heroBadge: $('hero-badge'),
-        clockNow: $('clock-now'),
-        heroTitle: $('hero-title'),
-        heroRoom: $('hero-room'),
-        heroSub: $('hero-sub'),
-        countdown: $('countdown'),
-        nextInfo: $('next-info'),
-        progressFill: $('progress-fill'),
-        progressMeta: $('progress-meta'),
-        progressStart: $('progress-start'),
-        progressPct: $('progress-pct'),
-        progressEnd: $('progress-end'),
-        quickHwForm: $('quick-hw-form'),
-        quickHwInput: $('quick-hw-input'),
-        daysRow: $('days-row'),
-        dayMeta: $('day-meta'),
-        dayNoteWrap: $('day-note-wrap'),
-        photoStripWrap: $('photo-strip-wrap'),
-        lessonList: $('lesson-list'),
-        ovrDaysRow: $('ovr-days-row'),
-        ovrDateLabel: $('ovr-date-label'),
-        shortModeGroup: $('short-mode-group'),
-        ovrNoteInput: $('ovr-note-input'),
-        ovrPhotoInput: $('ovr-photo-input'),
-        btnViewPhoto: $('btn-view-ovr-photo'),
-        btnDelPhoto: $('btn-del-ovr-photo'),
-        ovrPasteText: $('ovr-paste-text'),
-        ovrSlotsEditor: $('ovr-slots-editor'),
-        hwBulkCard: $('hw-bulk-card'),
-        hwBulkText: $('hw-bulk-text'),
-        globalHwSubject: $('global-hw-subject'),
-        globalHwInput: $('global-hw-input'),
-        globalHwPhotoPreview: $('global-hw-photo-preview'),
-        globalHwPhotoImg: $('global-hw-photo-img'),
-        hwActiveCount: $('hw-active-count'),
-        allHwList: $('all-hw-list'),
-        gradeSubject: $('grade-subject'),
-        gradeThresholdGroup: $('grade-threshold-group'),
-        gradeAvg: $('grade-avg'),
-        gradeFinal: $('grade-final'),
-        gradeChips: $('grade-chips'),
-        gradeAdvice: $('grade-advice'),
-        gradeOverviewList: $('grade-overview-list'),
-        themeGroup: $('theme-group'),
-        bellsEditor: $('bells-editor'),
-        editDaysRow: $('edit-days-row'),
-        schedEditor: $('sched-editor'),
-        tabbar: $('tabbar')
-      };
 
       const STORAGE_KEY = 'school_9v_pwa_v2';
       const DAYS_SHORT = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт'];
       const DAYS_FULL = ['Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница'];
-      const MONTHS_GEN = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
-      const THEME_COLORS = { dark: '#090b11', amoled: '#000000', light: '#f3f5fa' };
+      const MONTHS = ['янв', 'фев', 'мар', 'апр', 'мая', 'июн', 'июл', 'авг', 'сен', 'окт', 'ноя', 'дек'];
+      const THEME_COLORS = { dark: '#0b0b0d', amoled: '#000000', light: '#f6f6f7' };
       const ESC_MAP = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
 
-      const SUBJECT_DEFAULTS = [
+      const SUBJECTS = [
         { keys: ['разг', 'ров'], name: 'Разговоры о важном', room: '24' },
         { keys: ['физк', 'фк', 'спорт'], name: 'Физкультура', room: 'СЗ' },
         { keys: ['физ'], name: 'Физика', room: '32' },
@@ -1095,7 +1078,7 @@
         { keys: ['ист'], name: 'История', room: '24' },
         { keys: ['инф'], name: 'Информатика', room: '22' },
         { keys: ['лит'], name: 'Литература', room: '25' },
-        { keys: ['англ', 'иностр', 'ин яз', 'иняз'], name: 'Английский язык', room: '11' },
+        { keys: ['англ', 'иностр', 'иняз'], name: 'Английский язык', room: '11' },
         { keys: ['труд', 'техн'], name: 'Труд', room: '21' },
         { keys: ['хим'], name: 'Химия', room: '20' },
         { keys: ['рус'], name: 'Русский язык', room: '25' },
@@ -1130,9 +1113,52 @@
           [L('Химия', '20'), L('Алгебра', '12'), L('Английский / Информатика', '11 / 22'), L('ОБЗР', '20'), L('Физкультура', 'СЗ'), L('Английский / Информатика', '11 / 22'), L('Литература', '25'), EMPTY(), EMPTY()],
           [L('Литература', '25'), L('Русский язык', '25'), L('География', '10'), L('Алгебра', '12'), L('Биология', '10'), L('Английский / Труд', '11 / 17'), L('Обществознание', '12'), L('Английский язык', '11'), L('Обществознание', '12', true)]
         ],
-        overrides: {}, // { 'YYYY-MM-DD': { slots, photo, note, shortMode } }
-        homework: [],  // [{ id, subject, text, done, createdAt, dueDate, dueLabel, photo }]
-        grades: {}     // { 'Физика': [5, 4, 5] }
+        overrides: {},
+        homework: [],
+        grades: {}
+      };
+
+      const DOM = {
+        themeMeta: $('theme-color-meta'),
+        toast: $('toast'),
+        topDate: $('top-date'),
+        liveCard: $('live-card'),
+        daysRow: $('days-row'),
+        dayInfo: $('day-info'),
+        btnShortCycle: $('btn-short-cycle'),
+        dayBanners: $('day-banners'),
+        lessonList: $('lesson-list'),
+        viewSchedule: $('view-schedule'),
+        smartHwInput: $('smart-hw-input'),
+        hwNewPhotoBar: $('hw-new-photo-bar'),
+        hwNewPhotoImg: $('hw-new-photo-img'),
+        hwCount: $('hw-count'),
+        allHwList: $('all-hw-list'),
+        gradeSubject: $('grade-subject'),
+        gradeThrGroup: $('grade-thr-group'),
+        gradeAvg: $('grade-avg'),
+        gradeFinal: $('grade-final'),
+        gradeChips: $('grade-chips'),
+        gradeAdvice: $('grade-advice'),
+        gradeOverview: $('grade-overview'),
+        ovrSheet: $('ovr-sheet'),
+        ovrSheetTitle: $('ovr-sheet-title'),
+        ovrPasteText: $('ovr-paste-text'),
+        settingsSheet: $('settings-sheet'),
+        themeGroup: $('theme-group'),
+        bellsEditor: $('bells-editor'),
+        editDaysRow: $('edit-days-row'),
+        schedEditor: $('sched-editor'),
+        dayPhotoInput: $('day-photo-input'),
+        hwPhotoInput: $('hw-photo-input'),
+        backupFileInput: $('backup-file-input'),
+        datalist: $('subjects-datalist'),
+        tabbar: $('tabbar'),
+        lightbox: $('lightbox'),
+        lightboxTitle: $('lightbox-title'),
+        lightboxStage: $('lightbox-stage'),
+        lightboxImg: $('lightbox-img'),
+        btnZoomReset: $('btn-zoom-reset')
       };
 
       const clone = (v) => JSON.parse(JSON.stringify(v));
@@ -1142,7 +1168,6 @@
         const [h = 0, m = 0] = String(hhmm || '00:00').split(':').map(Number);
         return h * 60 + m;
       };
-      const toSec = (hhmm) => toMin(hhmm) * 60;
       const fmtMin = (m) => `${pad2(Math.floor(m / 60) % 24)}:${pad2(m % 60)}`;
       const fmtCountdown = (sec) => {
         sec = Math.max(0, Math.floor(sec));
@@ -1151,14 +1176,14 @@
         const s = sec % 60;
         return h > 0 ? `${h}:${pad2(m)}:${pad2(s)}` : `${pad2(m)}:${pad2(s)}`;
       };
-      const formatDateKey = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      const dateKeyOf = (d) => `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
 
       let toastTimer = null;
-      const showToast = (msg) => {
+      const toast = (msg) => {
         DOM.toast.textContent = msg;
         DOM.toast.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => DOM.toast.classList.remove('show'), 2100);
+        toastTimer = setTimeout(() => DOM.toast.classList.remove('show'), 2000);
       };
 
       const loadState = () => {
@@ -1183,35 +1208,32 @@
 
       let state = loadState();
 
-      // Удаляем старые замены старше 14 дней
+      // Автоочистка старых замен (>14 дней) и старых выполненных ДЗ (>3 дня)
       (() => {
-        const cutoff = Date.now() - 14 * 86400000;
+        const now = Date.now();
         for (const k of Object.keys(state.overrides)) {
           const ts = Date.parse(k + 'T12:00:00');
-          if (!isNaN(ts) && ts < cutoff) delete state.overrides[k];
+          if (!isNaN(ts) && ts < now - 14 * 86400000) delete state.overrides[k];
         }
+        state.homework = state.homework.filter((h) => !h.done || !h.doneAt || now - h.doneAt < 3 * 86400000);
       })();
 
       const saveState = () => {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        } catch {
-          showToast('Память заполнена — удали старые фото');
-        }
+        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+        catch { toast('Память заполнена — удали старые фото'); }
       };
 
-      const applyTheme = (theme) => {
-        const t = THEME_COLORS[theme] ? theme : 'dark';
-        state.theme = t;
-        document.documentElement.setAttribute('data-theme', t);
-        DOM.themeColorMeta.setAttribute('content', THEME_COLORS[t]);
-        DOM.themeGroup.querySelectorAll('[data-set-theme]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.setTheme === t);
-        });
+      const applyTheme = (t) => {
+        const theme = THEME_COLORS[t] ? t : 'dark';
+        state.theme = theme;
+        document.documentElement.setAttribute('data-theme', theme);
+        DOM.themeMeta.setAttribute('content', THEME_COLORS[theme]);
+        DOM.themeGroup.querySelectorAll('[data-set-theme]').forEach((b) =>
+          b.classList.toggle('active', b.dataset.setTheme === theme)
+        );
       };
 
-      // Сжатие изображений до комфортного размера для localStorage
-      const compressImageFile = (file, maxW, quality, cb) => {
+      const compressImage = (file, maxW, quality, cb) => {
         const reader = new FileReader();
         reader.onload = () => {
           const img = new Image();
@@ -1228,88 +1250,56 @@
         reader.readAsDataURL(file);
       };
 
-      // Сетка звонков на дату с учётом пресета «Сокращённые уроки» (35 / 30 мин)
       const getBellsForDate = (dateKey) => {
         const shortMin = Number(state.overrides[dateKey]?.shortMode) || 0;
         if (!shortMin) {
           return state.bells.map((b) => ({
             start: b.start,
             end: b.end,
-            startSec: toSec(b.start),
-            endSec: toSec(b.end)
+            startSec: toMin(b.start) * 60,
+            endSec: toMin(b.end) * 60
           }));
         }
-        const res = [];
-        let cursor = toMin(state.bells[0]?.start || '08:15');
+        const out = [];
+        let cur = toMin(state.bells[0]?.start || '08:15');
         for (let i = 0; i < state.bells.length; i++) {
-          const start = fmtMin(cursor);
-          const endMin = cursor + shortMin;
-          const end = fmtMin(endMin);
-          res.push({ start, end, startSec: cursor * 60, endSec: endMin * 60 });
-          const origBreak = i + 1 < state.bells.length
-            ? Math.max(5, toMin(state.bells[i + 1].start) - toMin(state.bells[i].end))
-            : 10;
-          cursor = endMin + origBreak;
+          const endM = cur + shortMin;
+          out.push({ start: fmtMin(cur), end: fmtMin(endM), startSec: cur * 60, endSec: endM * 60 });
+          const gap = i + 1 < state.bells.length ? Math.max(5, toMin(state.bells[i + 1].start) - toMin(state.bells[i].end)) : 10;
+          cur = endM + gap;
         }
-        return res;
+        return out;
       };
 
+      // Если сегодня пятница после уроков или выходной — показываем уже следующую учебную неделю
       const buildWeekDates = (now) => {
         const dow = now.getDay();
         const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-        mon.setDate(mon.getDate() + (dow === 0 ? 1 : dow === 6 ? 2 : 1 - dow));
+        if (dow === 0) mon.setDate(mon.getDate() + 1);
+        else if (dow === 6) mon.setDate(mon.getDate() + 2);
+        else mon.setDate(mon.getDate() - (dow - 1));
         return Array.from({ length: 5 }, (_, i) => {
           const dt = new Date(mon);
           dt.setDate(mon.getDate() + i);
           return {
             idx: i,
-            key: formatDateKey(dt),
+            key: dateKeyOf(dt),
             dayNum: dt.getDate(),
-            label: `${DAYS_FULL[i]}, ${dt.getDate()} ${MONTHS_GEN[dt.getMonth()]}`
+            label: `${DAYS_FULL[i]}, ${dt.getDate()} ${MONTHS[dt.getMonth()]}`,
+            shortLabel: `${DAYS_SHORT[i]}, ${dt.getDate()} ${MONTHS[dt.getMonth()]}`
           };
         });
       };
 
-      let currentDateKey = formatDateKey(new Date());
-      let weekDates = buildWeekDates(new Date());
       const getTodayIdx = (now = new Date()) => {
         const d = now.getDay();
         return d >= 1 && d <= 5 ? d - 1 : -1;
-      };
-      const getTomorrowWeekdayIdx = (now = new Date()) => {
-        const d = now.getDay(); // 0 Sun, 1 Mon..4 Thu, 5 Fri, 6 Sat
-        return d >= 1 && d <= 4 ? d : 0; // Пн->Вт(1), ..., Чт->Пт(4), Пт/Сб/Вс->Пн(0)
-      };
-
-      let selectedDay = getTodayIdx() === -1 ? 0 : getTodayIdx();
-      let ovrDay = selectedDay;
-      let editDay = selectedDay;
-      let expandedSlot = null;
-      let activeLiveSubject = null;
-      let pendingGlobalHwPhoto = null;
-      let pendingHwPhotoTargetId = null;
-      let selectedGradeSubject = 'Физика';
-
-      const heroCache = { mode: null, soon: null, title: null, room: null, sub: null, nextHtml: null, slotIdx: -99, start: null, end: null, metaVis: null };
-
-      const hasOverride = (dateKey) => {
-        const o = state.overrides[dateKey];
-        return Boolean(o && (o.photo || o.note || o.shortMode || (Array.isArray(o.slots) && o.slots.length)));
-      };
-
-      const cleanOverrideIfEmpty = (dateKey) => {
-        const o = state.overrides[dateKey];
-        if (!o) return;
-        if (!o.photo && !o.note && !o.shortMode && (!Array.isArray(o.slots) || !o.slots.length)) {
-          delete state.overrides[dateKey];
-        }
       };
 
       const getResolvedSlots = (dayIdx, dateKey) => {
         const baseRow = state.schedule[dayIdx] || [];
         const ovrSlots = state.overrides[dateKey]?.slots;
-        const bells = getBellsForDate(dateKey);
-        return bells.map((bell, idx) => {
+        return getBellsForDate(dateKey).map((bell, idx) => {
           const base = baseRow[idx] || EMPTY();
           const ovr = Array.isArray(ovrSlots) ? ovrSlots[idx] : null;
           const name = (ovr ? ovr.name : base.name || '').trim();
@@ -1321,26 +1311,73 @@
             (ovr.name || '').trim() !== (base.name || '').trim() ||
             (ovr.room || '').trim() !== (base.room || '').trim()
           ));
-          return {
-            idx, name, room, dop, cancelled, isChanged,
-            start: bell.start, end: bell.end,
-            startSec: bell.startSec, endSec: bell.endSec
-          };
+          return { idx, name, room, dop, cancelled, isChanged, ...bell };
         });
       };
 
       const getLessons = (dayIdx, dateKey, includeCancelled = false) =>
         getResolvedSlots(dayIdx, dateKey).filter((s) => s.name && (includeCancelled || !s.cancelled));
 
-      // Автопоиск даты следующего урока по предмету
-      const subjectMatches = (lessonName, subjectName) => {
-        const a = lessonName.toLowerCase();
-        const b = subjectName.toLowerCase();
-        if (a === b) return true;
-        if (a.includes(b) || b.includes(a)) return true;
-        const aWord = a.split(/[\s/—-]+/)[0];
-        const bWord = b.split(/[\s/—-]+/)[0];
-        return aWord.length >= 4 && bWord.length >= 4 && (a.includes(bWord) || b.includes(aWord));
+      // Автоматический выбор дня: вечером после последнего урока сразу показываем завтрашний день
+      const pickSmartDay = (now = new Date()) => {
+        const todayIdx = getTodayIdx(now);
+        if (todayIdx === -1) return { day: 0, autoNext: true };
+        const todayKey = dateKeyOf(now);
+        const lessons = getLessons(todayIdx, todayKey, false);
+        const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
+        if (lessons.length && nowSec >= lessons[lessons.length - 1].endSec) {
+          return { day: todayIdx < 4 ? todayIdx + 1 : 0, autoNext: true };
+        }
+        return { day: todayIdx, autoNext: false };
+      };
+
+      let currentDateKey = dateKeyOf(new Date());
+      let weekDates = buildWeekDates(new Date());
+      const smartInit = pickSmartDay(new Date());
+      let selectedDay = smartInit.day;
+      let userManuallyPickedDay = false;
+      let editDay = selectedDay;
+      let expandedSlot = null;
+      let pendingNewHwPhoto = null;
+      let pendingHwPhotoTargetId = null;
+      let selectedGradeSubject = 'Физика';
+      let lastLiveSlot = -99;
+
+      const hasOverride = (dateKey) => {
+        const o = state.overrides[dateKey];
+        return Boolean(o && (o.photo || o.note || o.shortMode || (Array.isArray(o.slots) && o.slots.length)));
+      };
+
+      const cleanOverride = (dateKey) => {
+        const o = state.overrides[dateKey];
+        if (!o) return;
+        const dayIdx = weekDates.find((d) => d.key === dateKey)?.idx;
+        if (Array.isArray(o.slots) && dayIdx !== undefined) {
+          const base = state.schedule[dayIdx] || [];
+          const anyDiff = o.slots.some((s, i) => {
+            const b = base[i] || EMPTY();
+            return s.cancelled || (s.name || '').trim() !== (b.name || '').trim() || (s.room || '').trim() !== (b.room || '').trim();
+          });
+          if (!anyDiff) o.slots = null;
+        }
+        if (!o.photo && !o.note && !o.shortMode && !o.slots) delete state.overrides[dateKey];
+      };
+
+      const subjectMatches = (a, b) => {
+        const la = String(a || '').toLowerCase();
+        const lb = String(b || '').toLowerCase();
+        if (!la || !lb) return false;
+        if (la === lb || la.includes(lb) || lb.includes(la)) return true;
+        const wa = la.split(/[\s/—-]+/)[0];
+        const wb = lb.split(/[\s/—-]+/)[0];
+        return wa.length >= 4 && wb.length >= 4 && (la.includes(wb) || lb.includes(wa));
+      };
+
+      const resolveSubject = (raw) => {
+        const cleaned = raw.trim();
+        const lower = cleaned.toLowerCase();
+        const m = SUBJECTS.find((s) => s.keys.some((k) => lower.includes(k)));
+        return m ? { name: m.name, room: m.room } : { name: cleaned, room: '' };
       };
 
       const findNextLessonDate = (subject) => {
@@ -1350,51 +1387,49 @@
           const dt = new Date(base.getFullYear(), base.getMonth(), base.getDate() + offset);
           const dow = dt.getDay();
           if (dow === 0 || dow === 6) continue;
-          const dayIdx = dow - 1;
-          const dKey = formatDateKey(dt);
-          const lessons = getLessons(dayIdx, dKey, false);
-          if (lessons.some((l) => subjectMatches(l.name, subject))) {
-            return {
-              dueDate: dKey,
-              dueLabel: `${DAYS_SHORT[dayIdx]}, ${dt.getDate()} ${MONTHS_GEN[dt.getMonth()]}`
-            };
+          const idx = dow - 1;
+          const k = dateKeyOf(dt);
+          if (getLessons(idx, k, false).some((l) => subjectMatches(l.name, subject))) {
+            return { dueDate: k, dueLabel: `${DAYS_SHORT[idx]}, ${dt.getDate()} ${MONTHS[dt.getMonth()]}` };
           }
         }
         return { dueDate: '', dueLabel: '' };
       };
 
+      const getAllSubjects = () => {
+        const set = new Set(SUBJECTS.map((s) => s.name));
+        for (const day of state.schedule) for (const s of day) if (s?.name?.trim()) set.add(s.name.trim());
+        return Array.from(set).sort((a, b) => a.localeCompare(b, 'ru'));
+      };
+
+      // ==========================================
+      // LIVE STATUS STRIP
+      // ==========================================
       const getLiveStatus = (now) => {
         const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
         const todayIdx = getTodayIdx(now);
-        const todayKey = formatDateKey(now);
-        const shortMin = Number(state.overrides[todayKey]?.shortMode) || 0;
-        const shortTag = shortMin ? ` • по ${shortMin} мин` : '';
+        const todayKey = dateKeyOf(now);
 
         if (todayIdx === -1) {
-          return { mode: 'off', soon: false, title: 'Выходной', room: '', sub: 'Суббота/Воскресенье — отдыхаем', countdown: '—', progress: 0, startLabel: '', endLabel: '', pctLabel: '', next: null, currentIdx: -1 };
+          const mon = getLessons(0, weekDates[0].key, false);
+          return { mode: 'quiet', text: mon.length ? `Выходной · Пн с ${mon[0].start}, каб. ${mon[0].room}` : 'Выходной', currentIdx: -1 };
         }
 
         const lessons = getLessons(todayIdx, todayKey, false);
-        if (!lessons.length) {
-          return { mode: 'off', soon: false, title: 'Уроков нет', room: '', sub: `${DAYS_FULL[todayIdx]} — свободно`, countdown: '—', progress: 0, startLabel: '', endLabel: '', pctLabel: '', next: null, currentIdx: -1 };
-        }
+        if (!lessons.length) return { mode: 'quiet', text: 'Сегодня уроков нет', currentIdx: -1 };
 
         if (nowSec < lessons[0].startSec) {
           const left = lessons[0].startSec - nowSec;
-          const windowSec = 3600;
-          const pct = left < windowSec ? Math.min(100, ((windowSec - left) / windowSec) * 100) : 0;
+          const pct = left < 3600 ? Math.min(100, ((3600 - left) / 3600) * 100) : 0;
           return {
             mode: 'before',
-            soon: false,
-            title: 'До начала уроков',
+            status: 'До уроков',
+            title: lessons[0].name,
             room: lessons[0].room,
-            sub: `${DAYS_FULL[todayIdx]}${shortTag} • 1-й урок в ${lessons[0].start}`,
-            countdown: fmtCountdown(left),
+            timer: fmtCountdown(left),
+            subLeft: `1-й урок в ${lessons[0].start}`,
+            subRight: lessons[0].room ? `каб. ${lessons[0].room}` : '',
             progress: pct,
-            startLabel: left < windowSec ? 'Скоро звонок' : '',
-            endLabel: lessons[0].start,
-            pctLabel: left < windowSec ? `Ожидание • ${Math.round(pct)}%` : `Начало в ${lessons[0].start}`,
-            next: lessons[0],
             currentIdx: -1
           };
         }
@@ -1402,153 +1437,122 @@
         for (let i = 0; i < lessons.length; i++) {
           const cur = lessons[i];
           const next = lessons[i + 1] || null;
-
           if (nowSec >= cur.startSec && nowSec < cur.endSec) {
             const left = cur.endSec - nowSec;
-            const soon = left <= 300; // <= 5 минут до звонка
             const pct = Math.min(100, ((nowSec - cur.startSec) / Math.max(1, cur.endSec - cur.startSec)) * 100);
             return {
               mode: 'lesson',
-              soon,
-              title: cur.name + (cur.dop ? ' (доп)' : ''),
+              soon: left <= 300,
+              status: left <= 300 ? 'Скоро звонок' : `Урок ${cur.idx + 1}`,
+              title: cur.name,
               room: cur.room,
-              sub: `${cur.idx + 1}-й урок • ${cur.start}–${cur.end}${cur.isChanged ? ' • Замена' : ''}${shortTag}`,
-              countdown: fmtCountdown(left),
+              timer: fmtCountdown(left),
+              subLeft: `${cur.start}–${cur.end}${cur.room ? ` · каб. ${cur.room}` : ''}`,
+              subRight: next ? `Далее: ${next.name}${next.room ? ` (${next.room})` : ''}` : 'Последний урок',
               progress: pct,
-              startLabel: cur.start,
-              endLabel: cur.end,
-              pctLabel: (soon ? 'Скоро звонок • ' : 'Урок • ') + `${Math.round(pct)}%`,
-              next,
-              currentIdx: cur.idx,
-              subject: cur.name
+              currentIdx: cur.idx
             };
           }
-
           if (next && nowSec >= cur.endSec && nowSec < next.startSec) {
+            const left = next.startSec - nowSec;
             const pct = Math.min(100, ((nowSec - cur.endSec) / Math.max(1, next.startSec - cur.endSec)) * 100);
             return {
               mode: 'break',
-              soon: false,
-              title: 'Перемена',
+              status: 'Перемена',
+              title: next.name,
               room: next.room,
-              sub: `Далее ${next.idx + 1}-й урок в ${next.start}: ${next.name}${shortTag}`,
-              countdown: fmtCountdown(next.startSec - nowSec),
+              timer: fmtCountdown(left),
+              subLeft: `Начало в ${next.start}`,
+              subRight: next.room ? `каб. ${next.room}` : '',
               progress: pct,
-              startLabel: cur.end,
-              endLabel: next.start,
-              pctLabel: `Перемена • ${Math.round(pct)}%`,
-              next,
               currentIdx: -1
             };
           }
         }
 
-        return {
-          mode: 'done',
-          soon: false,
-          title: 'Уроки закончились',
-          room: '',
-          sub: `${DAYS_FULL[todayIdx]} • Все ${lessons.length} уроков позади`,
-          countdown: '00:00',
-          progress: 100,
-          startLabel: lessons[0].start,
-          endLabel: lessons[lessons.length - 1].end,
-          pctLabel: 'День завершён • 100%',
-          next: null,
-          currentIdx: -1
-        };
+        const nextDayIdx = todayIdx < 4 ? todayIdx + 1 : 0;
+        const nextLessons = getLessons(nextDayIdx, weekDates[nextDayIdx].key, false);
+        const hint = nextLessons.length
+          ? `${todayIdx < 4 ? 'Завтра' : 'В Пн'} с ${nextLessons[0].start} · ${nextLessons[0].name}${nextLessons[0].room ? ` (${nextLessons[0].room})` : ''}`
+          : 'На следующий день уроков нет';
+        return { mode: 'quiet', text: `Уроки закончились · ${hint}`, currentIdx: -1 };
       };
 
-      const renderHero = (force = false) => {
+      let liveSig = '';
+      let liveEls = {};
+
+      const renderLive = (force = false) => {
         const now = new Date();
-        const todayKey = formatDateKey(now);
+        const todayKey = dateKeyOf(now);
 
         if (todayKey !== currentDateKey) {
           currentDateKey = todayKey;
           weekDates = buildWeekDates(now);
-          const idx = getTodayIdx(now);
-          if (idx !== -1) selectedDay = idx;
-          renderDayPills();
+          if (!userManuallyPickedDay) selectedDay = pickSmartDay(now).day;
+          renderDays();
           renderLessons();
         }
 
-        DOM.clockNow.textContent = now.toTimeString().slice(0, 8);
+        const topStr = `${DAYS_SHORT[getTodayIdx(now)] || (now.getDay() === 6 ? 'Сб' : 'Вс')}, ${now.getDate()} ${MONTHS[now.getMonth()]}`;
+        if (DOM.topDate.textContent !== topStr) DOM.topDate.textContent = topStr;
+
         const st = getLiveStatus(now);
+        const clock = now.toTimeString().slice(0, 5);
+        const sig = st.mode === 'quiet'
+          ? `q|${st.text}`
+          : `${st.mode}|${Boolean(st.soon)}|${st.status}|${st.title}|${st.subLeft}|${st.subRight}`;
 
-        if (force || heroCache.mode !== st.mode || heroCache.soon !== st.soon) {
-          heroCache.mode = st.mode;
-          heroCache.soon = st.soon;
-          DOM.hero.className = 'hero' + (st.mode !== 'off' ? ' is-' + st.mode : '') + (st.soon ? ' is-soon' : '');
-
-          if (st.mode === 'lesson') {
-            DOM.heroBadge.className = st.soon ? 'badge soon' : 'badge live';
-            DOM.heroBadge.innerHTML = st.soon
-              ? '<span class="dot"></span>Скоро звонок!'
-              : '<span class="dot"></span>Идёт урок';
-          } else if (st.mode === 'break') {
-            DOM.heroBadge.className = 'badge break';
-            DOM.heroBadge.innerHTML = '<span class="dot"></span>Перемена';
+        if (force || sig !== liveSig) {
+          liveSig = sig;
+          if (st.mode === 'quiet') {
+            DOM.liveCard.className = 'live-card';
+            DOM.liveCard.innerHTML = `<div class="live-quiet"><span>${esc(st.text)}</span><span class="live-clock">${clock}</span></div>`;
+            liveEls = { clock: DOM.liveCard.querySelector('.live-clock') };
           } else {
-            DOM.heroBadge.className = 'badge';
-            DOM.heroBadge.textContent = st.mode === 'before' ? 'Скоро уроки' : 'Свободно';
+            DOM.liveCard.className = `live-card is-${st.mode}${st.soon ? ' is-soon' : ''}`;
+            DOM.liveCard.innerHTML = `
+              <div class="live-top">
+                <span class="live-status"><span class="status-dot"></span>${esc(st.status)}</span>
+                <span class="live-clock">${clock}</span>
+              </div>
+              <div class="live-main">
+                <div class="live-subject">${esc(st.title)}</div>
+                <div class="live-timer">${st.timer}</div>
+              </div>
+              <div class="live-sub">
+                <span>${esc(st.subLeft)}</span>
+                <span class="live-room">${esc(st.subRight)}</span>
+              </div>
+              <div class="progress-track"><div class="progress-fill" style="width:${st.progress.toFixed(2)}%"></div></div>
+            `;
+            liveEls = {
+              clock: DOM.liveCard.querySelector('.live-clock'),
+              timer: DOM.liveCard.querySelector('.live-timer'),
+              fill: DOM.liveCard.querySelector('.progress-fill')
+            };
           }
+        } else {
+          if (liveEls.clock && liveEls.clock.textContent !== clock) liveEls.clock.textContent = clock;
+          if (liveEls.timer) liveEls.timer.textContent = st.timer;
+          if (liveEls.fill) liveEls.fill.style.width = st.progress.toFixed(2) + '%';
         }
 
-        activeLiveSubject = st.mode === 'lesson' ? st.subject : (st.mode === 'break' && st.next ? st.next.name : null);
-        DOM.quickHwForm.style.display = activeLiveSubject ? 'flex' : 'none';
-
-        if (force || heroCache.title !== st.title) {
-          heroCache.title = st.title;
-          DOM.heroTitle.textContent = st.title;
-        }
-        if (force || heroCache.room !== st.room) {
-          heroCache.room = st.room;
-          DOM.heroRoom.style.display = st.room ? 'inline-flex' : 'none';
-          if (st.room) DOM.heroRoom.textContent = `каб. ${st.room}`;
-        }
-        if (force || heroCache.sub !== st.sub) {
-          heroCache.sub = st.sub;
-          DOM.heroSub.textContent = st.sub;
-        }
-
-        DOM.countdown.textContent = st.countdown;
-        DOM.progressFill.style.width = st.progress.toFixed(2) + '%';
-
-        const showMeta = Boolean(st.pctLabel);
-        if (force || heroCache.metaVis !== showMeta) {
-          heroCache.metaVis = showMeta;
-          DOM.progressMeta.style.display = showMeta ? 'flex' : 'none';
-        }
-        if (showMeta) {
-          if (force || heroCache.start !== st.startLabel) {
-            heroCache.start = st.startLabel;
-            DOM.progressStart.textContent = st.startLabel;
+        if (lastLiveSlot !== st.currentIdx) {
+          lastLiveSlot = st.currentIdx;
+          if (!userManuallyPickedDay) {
+            const autoDay = pickSmartDay(now).day;
+            if (autoDay !== selectedDay) { selectedDay = autoDay; renderDays(); }
           }
-          DOM.progressPct.textContent = st.pctLabel;
-          if (force || heroCache.end !== st.endLabel) {
-            heroCache.end = st.endLabel;
-            DOM.progressEnd.textContent = st.endLabel;
-          }
-        }
-
-        const nextHtml = st.next
-          ? `Далее в ${esc(st.next.start)}${st.next.room ? ` • каб. ${esc(st.next.room)}` : ''}<strong>${esc(st.next.name)}</strong>`
-          : (st.mode === 'lesson' ? 'Последний урок<strong>на сегодня</strong>' : '');
-
-        if (force || heroCache.nextHtml !== nextHtml) {
-          heroCache.nextHtml = nextHtml;
-          DOM.nextInfo.innerHTML = nextHtml;
-        }
-
-        if (heroCache.slotIdx !== st.currentIdx) {
-          heroCache.slotIdx = st.currentIdx;
-          if (!force) renderLessons();
+          renderLessons();
         }
       };
 
-      const renderDayPills = () => {
+      // ==========================================
+      // SCHEDULE VIEW + INLINE REPLACEMENTS & HW
+      // ==========================================
+      const renderDays = () => {
         DOM.daysRow.innerHTML = weekDates.map((d, i) => `
-          <button class="day-pill ${i === selectedDay ? 'active' : ''} ${d.key === currentDateKey ? 'today' : ''} ${hasOverride(d.key) ? 'has-ovr' : ''}" data-day="${i}">
+          <button type="button" class="day-pill ${i === selectedDay ? 'active' : ''} ${d.key === currentDateKey ? 'today' : ''} ${hasOverride(d.key) ? 'has-ovr' : ''}" data-day="${i}">
             <span class="d-name">${DAYS_SHORT[i]}</span>
             <span class="d-num">${d.dayNum}</span>
           </button>
@@ -1556,40 +1560,48 @@
       };
 
       const renderLessons = () => {
-        const dayInfo = weekDates[selectedDay];
-        const dateKey = dayInfo.key;
+        const dInfo = weekDates[selectedDay];
+        const dateKey = dInfo.key;
         const isToday = dateKey === currentDateKey;
         const ovr = state.overrides[dateKey];
         const lessons = getLessons(selectedDay, dateKey, true);
-
         const activeCount = lessons.reduce((n, l) => n + (l.cancelled ? 0 : 1), 0);
-        const shortTag = ovr?.shortMode ? `<span class="tag tag-ovr">по ${ovr.shortMode}м</span>` : '';
-        const ovrTag = ovr?.slots?.length ? '<span class="tag tag-ovr">Замены</span>' : '';
-        DOM.dayMeta.innerHTML = `<span>${dayInfo.label} • ${activeCount} ур.</span>${shortTag}${ovrTag}`;
 
-        // Заметка дня
-        DOM.dayNoteWrap.innerHTML = ovr?.note ? `
-          <div class="note-banner" data-action="edit-note">
-            <span style="font-size:16px;">📌</span>
-            <div class="note-banner-text">${esc(ovr.note)}</div>
-            <button type="button" class="btn-ghost" data-action="del-note" title="Удалить заметку">✕</button>
-          </div>` : '';
+        const todayIdx = getTodayIdx();
+        const isTomorrow = todayIdx >= 0 && todayIdx < 4 && selectedDay === todayIdx + 1;
+        const relLabel = isToday ? 'Сегодня' : (isTomorrow ? 'Завтра' : dInfo.shortLabel);
+        DOM.dayInfo.innerHTML = `<strong>${esc(relLabel)}</strong><span>· ${activeCount} ур.</span>`;
 
-        // Фото замен из Макса
-        DOM.photoStripWrap.innerHTML = ovr?.photo ? `
-          <div class="photo-strip">
-            <div class="photo-strip-info" data-action="open-photo">
-              <img class="photo-thumb" src="${ovr.photo}" alt="Замены" />
-              <div>
-                <div style="font-size:13px; font-weight:700; color:var(--amber-text);">Фото замен из Макса</div>
-                <div style="font-size:11px; color:var(--muted);">Тап — открыть с зумом</div>
+        const sm = Number(ovr?.shortMode) || 0;
+        DOM.btnShortCycle.textContent = sm ? `${sm}м` : '40м';
+        DOM.btnShortCycle.classList.toggle('active', Boolean(sm));
+
+        // Banners: Note + Photo
+        let banners = '';
+        if (ovr?.note) {
+          banners += `
+            <div class="inline-banner" data-action="edit-note">
+              <div class="inline-banner-left">
+                <svg class="ico ico-sm" style="color:var(--warn)" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg>
+                <span class="inline-banner-text">${esc(ovr.note)}</span>
               </div>
-            </div>
-            <button class="btn-ghost" data-action="edit-ovr" style="font-size:12px;">Править</button>
-          </div>` : '';
+              <button type="button" class="btn-xs" data-action="del-note" style="color:var(--muted)">✕</button>
+            </div>`;
+        }
+        if (ovr?.photo) {
+          banners += `
+            <div class="inline-banner" data-action="open-photo">
+              <div class="inline-banner-left">
+                <img class="thumb-sm" src="${ovr.photo}" alt="" />
+                <span class="inline-banner-text">Фото замен · открыть</span>
+              </div>
+              <button type="button" class="btn-xs" data-action="del-photo" style="color:var(--muted)">✕</button>
+            </div>`;
+        }
+        DOM.dayBanners.innerHTML = banners;
 
         if (!lessons.length) {
-          DOM.lessonList.innerHTML = '<div class="empty">На этот день уроков нет.</div>';
+          DOM.lessonList.innerHTML = '<div class="empty">Уроков нет</div>';
           return;
         }
 
@@ -1599,158 +1611,91 @@
         DOM.lessonList.innerHTML = lessons.map((l) => {
           const isCurrent = isToday && !l.cancelled && nowSec >= l.startSec && nowSec < l.endSec;
           const isPast = isToday && !l.cancelled && nowSec >= l.endSec;
-          const isExpanded = expandedSlot === l.idx;
+          const isExp = expandedSlot === l.idx;
           const hws = state.homework.filter((h) => subjectMatches(l.name, h.subject));
           const todo = hws.filter((h) => !h.done);
           const dueHere = todo.some((h) => h.dueDate === dateKey);
 
-          let hwBadge = '';
-          if (todo.length > 0) {
-            hwBadge = `<span class="hw-count ${dueHere ? 'due-now' : ''}">${dueHere ? 'На урок: ' : 'ДЗ: '}${todo.length}</span>`;
-          } else if (hws.length) {
-            hwBadge = '<span class="hw-count done">✓ ДЗ</span>';
-          }
+          const hwPip = todo.length
+            ? `<span class="hw-pip ${dueHere ? 'due' : ''}">${dueHere ? 'ДЗ сегодня' : `ДЗ · ${todo.length}`}</span>`
+            : (hws.length ? '<span class="hw-pip done">ДЗ ✓</span>' : '');
 
-          const hwItems = hws.length
+          const hwHtml = hws.length
             ? hws.map((h) => `
-                <div class="hw-item ${h.done ? 'completed' : ''} ${h.dueDate === dateKey && !h.done ? 'due-highlight' : ''}">
+                <div class="hw-card ${h.done ? 'completed' : ''}">
                   <button type="button" class="hw-check" data-toggle="${h.id}">✓</button>
-                  <div class="hw-body">
+                  <div class="hw-content">
                     <div class="hw-text">${esc(h.text)}</div>
-                    ${h.dueLabel ? `<div class="hw-meta">${h.dueDate === dateKey ? '<span class="tag tag-due">На этот урок</span>' : `<span>к ${esc(h.dueLabel)}</span>`}</div>` : ''}
-                    ${h.photo ? `<div class="hw-thumb-wrap"><img class="hw-photo-preview" src="${h.photo}" data-view-hw-photo="${h.id}" alt="Фото ДЗ" /></div>` : ''}
+                    ${h.dueLabel ? `<div class="hw-sub"><span class="${h.dueDate === dateKey && !h.done ? 'hw-due-tag' : ''}">${h.dueDate === dateKey ? 'На этот урок' : `к ${esc(h.dueLabel)}`}</span></div>` : ''}
+                    ${h.photo ? `<img class="hw-photo" src="${h.photo}" data-view-hw-photo="${h.id}" alt="" />` : ''}
                   </div>
-                  <button type="button" class="btn-ghost" data-attach-hw="${h.id}" title="Фото к ДЗ">📷</button>
-                  <button type="button" class="btn-ghost" data-del="${h.id}">✕</button>
+                  <button type="button" class="btn-xs" data-attach-hw="${h.id}" style="color:var(--muted)" title="Фото">
+                    <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </button>
+                  <button type="button" class="btn-xs" data-del-hw="${h.id}" style="color:var(--muted)">✕</button>
                 </div>`).join('')
-            : '<div style="font-size:12px; color:var(--muted); margin-top:10px;">Домашки по предмету пока нет</div>';
+            : '';
 
           return `
-            <div class="lesson-card ${isCurrent ? 'current' : ''} ${isPast ? 'past' : ''} ${l.isChanged ? 'is-ovr' : ''} ${l.dop ? 'is-dop' : ''} ${l.cancelled ? 'cancelled' : ''} ${isExpanded ? 'expanded' : ''}">
-              <div class="lesson-head" data-slot="${l.idx}">
-                <div class="lesson-num">${l.idx + 1}</div>
-                <div class="lesson-main">
-                  <div class="lesson-title-line">
+            <div class="lesson-item ${isCurrent ? 'current' : ''} ${isPast ? 'past' : ''} ${l.cancelled ? 'cancelled' : ''} ${isExp ? 'expanded' : ''}">
+              <div class="lesson-row" data-slot="${l.idx}">
+                <span class="lesson-idx">${l.idx + 1}</span>
+                <div class="lesson-body">
+                  <div class="lesson-top">
                     <span class="lesson-name">${esc(l.name)}</span>
-                    ${l.dop ? '<span class="tag tag-dop">ДОП</span>' : ''}
-                    ${l.cancelled ? '<span class="tag tag-cancel">Отмена</span>' : (l.isChanged ? '<span class="tag tag-ovr">Замена</span>' : '')}
+                    ${l.dop ? '<span class="mark-dot dop">доп</span>' : ''}
+                    ${l.cancelled ? '<span class="mark-dot cancel">отмена</span>' : (l.isChanged ? '<span class="mark-dot ovr">замена</span>' : '')}
                   </div>
-                  <div class="lesson-time">${l.start} – ${l.end}</div>
+                  <div class="lesson-meta">
+                    <span>${l.start}–${l.end}</span>
+                  </div>
                 </div>
                 <div class="lesson-right">
-                  ${l.room ? `<span class="room-pill">каб. ${esc(l.room)}</span>` : ''}
-                  ${hwBadge}
+                  ${l.room ? `<span class="lesson-room">${esc(l.room)}</span>` : ''}
+                  ${hwPip}
                 </div>
               </div>
+
               <div class="lesson-drawer">
-                <div class="hw-list">${hwItems}</div>
-                <form class="hw-add-row" data-subject="${esc(l.name)}">
-                  <input type="text" placeholder="Записать ДЗ по «${esc(l.name)}»..." autocomplete="off" />
-                  <button type="submit" class="btn-primary">+</button>
-                </form>
+                <div class="drawer-section">
+                  <div class="hw-list">${hwHtml}</div>
+                  <form class="hw-quick-row" data-add-hw-subj="${esc(l.name)}">
+                    <input type="text" placeholder="Записать ДЗ..." autocomplete="off" />
+                    <button type="submit" class="btn-solid btn-xs">+</button>
+                  </form>
+                </div>
+
+                <div class="drawer-section">
+                  <div class="drawer-label">Замена только на ${esc(dInfo.shortLabel)}</div>
+                  <div class="inline-ovr-grid">
+                    <input type="text" list="subjects-datalist" value="${esc(l.name)}" data-inline-name="${l.idx}" placeholder="Предмет" />
+                    <input type="text" value="${esc(l.room)}" data-inline-room="${l.idx}" placeholder="Каб." />
+                  </div>
+                  <div class="inline-ovr-actions">
+                    <button type="button" class="btn-xs ${l.cancelled ? 'btn-solid' : 'btn-danger'}" data-toggle-cancel="${l.idx}">
+                      ${l.cancelled ? 'Вернуть урок' : 'Отменить урок'}
+                    </button>
+                    ${l.isChanged ? `<button type="button" class="btn-xs btn-outline" data-reset-slot="${l.idx}">Сбросить</button>` : ''}
+                  </div>
+                </div>
               </div>
             </div>`;
         }).join('');
       };
 
-      // ЗАМЕНЫ, СОКРАЩЁННЫЕ УРОКИ, ЗАМЕТКА
-      const renderOverridesEditor = () => {
-        const dInfo = weekDates[ovrDay];
-        const dateKey = dInfo.key;
-        const ovr = state.overrides[dateKey];
-
-        DOM.ovrDaysRow.innerHTML = weekDates.map((d, i) => `
-          <button class="day-pill ${i === ovrDay ? 'active' : ''} ${d.key === currentDateKey ? 'today' : ''} ${hasOverride(d.key) ? 'has-ovr' : ''}" data-oday="${i}">
-            <span class="d-name">${DAYS_SHORT[i]}</span>
-            <span class="d-num">${d.dayNum}</span>
-          </button>
-        `).join('');
-
-        DOM.ovrDateLabel.textContent = `Выбран день: ${dInfo.label}`;
-
-        const shortMode = String(ovr?.shortMode || 0);
-        DOM.shortModeGroup.querySelectorAll('[data-short]').forEach((b) => {
-          b.classList.toggle('active', b.dataset.short === shortMode);
-        });
-
-        DOM.ovrNoteInput.value = ovr?.note || '';
-
-        const hasPhoto = Boolean(ovr?.photo);
-        DOM.btnViewPhoto.style.display = hasPhoto ? 'inline-flex' : 'none';
-        DOM.btnDelPhoto.style.display = hasPhoto ? 'inline-flex' : 'none';
-
-        DOM.ovrSlotsEditor.innerHTML = getResolvedSlots(ovrDay, dateKey).map((s, i) => `
-          <div class="ovr-row ${s.cancelled ? 'is-cancelled' : ''}" data-ovr-row="${i}">
-            <div class="lesson-num">${i + 1}</div>
-            <input type="text" list="subjects-datalist" value="${esc(s.name)}" placeholder="Нет урока (${s.start})" data-ovr-name="${i}" />
-            <input type="text" value="${esc(s.room)}" placeholder="Каб." data-ovr-room="${i}" />
-            <button type="button" class="cancel-toggle ${s.cancelled ? 'on' : ''}" data-ovr-cancel="${i}" title="Отмена урока">✕</button>
-          </div>
-        `).join('');
-      };
-
-      const resolveSubject = (raw) => {
-        const lower = raw.trim().toLowerCase();
-        const match = SUBJECT_DEFAULTS.find((it) => it.keys.some((k) => lower.includes(k)));
-        return match ? { name: match.name, room: match.room } : { name: raw.trim(), room: '' };
-      };
-
-      const parseOvrText = () => {
-        const raw = DOM.ovrPasteText.value.trim();
-        if (!raw) return showToast('Вставь или продиктуй список уроков');
-
-        let applied = 0;
-        raw.split(/\n|;/).map((s) => s.trim()).filter(Boolean).forEach((line, lineIdx) => {
-          let slotIdx = lineIdx;
-          let rest = line;
-          const m = line.match(/^(\d{1,2})\s*[.)\-:\s]\s*(.+)$/);
-          if (m) { slotIdx = Number(m[1]) - 1; rest = m[2].trim(); }
-          if (slotIdx < 0 || slotIdx >= state.bells.length) return;
-
-          const nameInp = DOM.ovrSlotsEditor.querySelector(`[data-ovr-name="${slotIdx}"]`);
-          const roomInp = DOM.ovrSlotsEditor.querySelector(`[data-ovr-room="${slotIdx}"]`);
-          const cancelBtn = DOM.ovrSlotsEditor.querySelector(`[data-ovr-cancel="${slotIdx}"]`);
-          const rowEl = DOM.ovrSlotsEditor.querySelector(`[data-ovr-row="${slotIdx}"]`);
-          if (!nameInp) return;
-
-          if (/^(отмен|нет|пуст|-|—)/i.test(rest)) {
-            cancelBtn.classList.add('on');
-            rowEl.classList.add('is-cancelled');
-            applied++;
-            return;
-          }
-
-          let explicitRoom = '';
-          const rm = rest.match(/[\s\-–каб.]*(\d{1,3}|сз)\s*$/i);
-          if (rm) {
-            explicitRoom = rm[1].toUpperCase();
-            rest = rest.slice(0, rm.index).replace(/[\-–,.\s]+$/, '').trim();
-          }
-
-          const res = resolveSubject(rest);
-          nameInp.value = res.name;
-          roomInp.value = explicitRoom || res.room || roomInp.value;
-          cancelBtn.classList.remove('on');
-          rowEl.classList.remove('is-cancelled');
-          applied++;
-        });
-
-        showToast(applied ? `Разобрано строк: ${applied}. Нажми «Сохранить»` : 'Не удалось распознать строки');
-      };
-
-      // ДОМАШКА + ФОТО + АВТО-ДАТА + ИМПОРТ СПИСКОМ
-      const getAllSubjects = () => {
-        const set = new Set(SUBJECT_DEFAULTS.map((s) => s.name));
-        for (const day of state.schedule) {
-          for (const s of day) if (s?.name?.trim()) set.add(s.name.trim());
+      const ensureDayOverrideSlots = (dayIdx, dateKey) => {
+        if (!state.overrides[dateKey]) state.overrides[dateKey] = {};
+        if (!Array.isArray(state.overrides[dateKey].slots)) {
+          state.overrides[dateKey].slots = getResolvedSlots(dayIdx, dateKey).map((s) => ({
+            name: s.name, room: s.room, dop: s.dop, cancelled: s.cancelled
+          }));
         }
-        return Array.from(set).sort((a, b) => a.localeCompare(b, 'ru'));
+        return state.overrides[dateKey].slots;
       };
 
-      const renderDatalist = () => {
-        DOM.datalist.innerHTML = getAllSubjects().map((s) => `<option value="${esc(s)}"></option>`).join('');
-      };
-
+      // ==========================================
+      // HOMEWORK VIEW (SMART AUTO-PARSE)
+      // ==========================================
       const addHomework = (subject, text, photo = null, silent = false) => {
         const cleanSubj = (subject || '').trim() || 'Общее';
         const { dueDate, dueLabel } = findNextLessonDate(cleanSubj);
@@ -1759,6 +1704,7 @@
           subject: cleanSubj,
           text: text.trim(),
           done: false,
+          doneAt: null,
           createdAt: Date.now(),
           dueDate,
           dueLabel,
@@ -1767,789 +1713,701 @@
         saveState();
         if (!silent) {
           renderLessons();
-          renderAllHomework();
-          showToast(dueLabel ? `ДЗ сохранено (к ${dueLabel})` : 'ДЗ сохранено');
+          renderHomework();
+          toast(dueLabel ? `${cleanSubj} · к ${dueLabel}` : 'ДЗ добавлено');
         }
       };
 
-      const parseBulkHomework = () => {
-        const raw = DOM.hwBulkText.value.trim();
-        if (!raw) return showToast('Вставь список заданий');
+      const parseAndAddSmartHw = (raw, photo = null) => {
         const lines = raw.split(/\n|;/).map((s) => s.trim()).filter(Boolean);
+        if (!lines.length && !photo) return;
+        if (!lines.length && photo) { addHomework('Общее', 'Фото задания', photo); return; }
+
         let added = 0;
-
-        for (const line of lines) {
-          // Ищем предмет в начале строки (разделитель: тире, двоеточие или пробел)
+        lines.forEach((line, idx) => {
           let matchedSubj = null;
-          let taskText = line;
-          const lower = line.toLowerCase();
+          let task = line;
 
-          for (const item of SUBJECT_DEFAULTS) {
+          for (const item of SUBJECTS) {
             for (const key of item.keys) {
-              const re = new RegExp(`^(${key}[а-яё.\\s]*)[:\\-–—\\s]+(.+)$`, 'i');
-              const m = line.match(re);
-              if (m && m[2].trim()) {
-                matchedSubj = item.name;
-                taskText = m[2].trim();
-                break;
-              }
+              const m = line.match(new RegExp(`^(${key}[а-яё.\\s]*)[:\\-–—\\s]+(.+)$`, 'i'));
+              if (m && m[2].trim()) { matchedSubj = item.name; task = m[2].trim(); break; }
             }
             if (matchedSubj) break;
           }
 
           if (!matchedSubj) {
-            const sep = line.match(/^([^:\-–—]{2,28})[:\-–—]\s*(.+)$/);
-            if (sep) {
-              matchedSubj = resolveSubject(sep[1]).name;
-              taskText = sep[2].trim();
-            } else {
-              matchedSubj = DOM.globalHwSubject.value || 'Общее';
-            }
+            const sep = line.match(/^([^:\-–—]{2,26})[:\-–—]\s*(.+)$/);
+            if (sep) { matchedSubj = resolveSubject(sep[1]).name; task = sep[2].trim(); }
+            else matchedSubj = 'Общее';
           }
 
-          if (taskText) {
-            addHomework(matchedSubj, taskText, null, true);
-            added++;
-          }
-        }
+          addHomework(matchedSubj, task, idx === 0 ? photo : null, true);
+          added++;
+        });
 
-        if (added) {
-          DOM.hwBulkText.value = '';
-          DOM.hwBulkCard.style.display = 'none';
-          renderLessons();
-          renderAllHomework();
-          showToast(`Добавлено заданий: ${added}`);
-        } else {
-          showToast('Не удалось разобрать задания');
-        }
+        renderLessons();
+        renderHomework();
+        toast(added === 1 ? 'ДЗ сохранено' : `Добавлено заданий: ${added}`);
+      };
+
+      const renderHomework = () => {
+        const sorted = [...state.homework].sort((a, b) => Number(a.done) - Number(b.done) || b.createdAt - a.createdAt);
+        DOM.hwCount.textContent = sorted.reduce((n, h) => n + (h.done ? 0 : 1), 0);
+
+        DOM.allHwList.innerHTML = sorted.length
+          ? sorted.map((h) => `
+              <div class="hw-card ${h.done ? 'completed' : ''}">
+                <button type="button" class="hw-check" data-toggle="${h.id}">✓</button>
+                <div class="hw-content">
+                  <div class="hw-text">${esc(h.text)}</div>
+                  <div class="hw-sub">
+                    <span>${esc(h.subject)}</span>
+                    ${h.dueLabel ? `<span class="${h.dueDate === currentDateKey && !h.done ? 'hw-due-tag' : ''}">к ${esc(h.dueLabel)}</span>` : ''}
+                  </div>
+                  ${h.photo ? `<img class="hw-photo" src="${h.photo}" data-view-hw-photo="${h.id}" alt="" />` : ''}
+                </div>
+                <button type="button" class="btn-xs" data-attach-hw="${h.id}" style="color:var(--muted)" title="Фото">
+                  <svg class="ico ico-sm" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </button>
+                <button type="button" class="btn-xs" data-del-hw="${h.id}" style="color:var(--muted)">✕</button>
+              </div>`).join('')
+          : '<div class="empty">Заданий нет</div>';
       };
 
       const handleHwClick = (e) => {
-        const viewImg = e.target.closest('[data-view-hw-photo]');
-        if (viewImg) {
-          const item = state.homework.find((h) => h.id === viewImg.dataset.viewHwPhoto);
-          if (item?.photo) openLightbox(item.photo, `ДЗ • ${item.subject}`);
+        const img = e.target.closest('[data-view-hw-photo]');
+        if (img) {
+          const item = state.homework.find((h) => h.id === img.dataset.viewHwPhoto);
+          if (item?.photo) openLightbox(item.photo, item.subject);
           return true;
         }
-        const attachBtn = e.target.closest('[data-attach-hw]');
-        if (attachBtn) {
-          pendingHwPhotoTargetId = attachBtn.dataset.attachHw;
-          DOM.hwAttachPhotoInput.click();
+        const attach = e.target.closest('[data-attach-hw]');
+        if (attach) {
+          pendingHwPhotoTargetId = attach.dataset.attachHw;
+          DOM.hwPhotoInput.click();
           return true;
         }
-        const toggleBtn = e.target.closest('[data-toggle]');
-        if (toggleBtn) {
-          const item = state.homework.find((h) => h.id === toggleBtn.dataset.toggle);
+        const toggle = e.target.closest('[data-toggle]');
+        if (toggle) {
+          const item = state.homework.find((h) => h.id === toggle.dataset.toggle);
           if (item) {
             item.done = !item.done;
+            item.doneAt = item.done ? Date.now() : null;
             saveState();
             renderLessons();
-            renderAllHomework();
+            renderHomework();
           }
           return true;
         }
-        const delBtn = e.target.closest('[data-del]');
-        if (delBtn) {
-          state.homework = state.homework.filter((h) => h.id !== delBtn.dataset.del);
+        const del = e.target.closest('[data-del-hw]');
+        if (del) {
+          state.homework = state.homework.filter((h) => h.id !== del.dataset.delHw);
           saveState();
           renderLessons();
-          renderAllHomework();
+          renderHomework();
           return true;
         }
         return false;
       };
 
-      const renderAllHomework = () => {
-        const prev = DOM.globalHwSubject.value;
-        const subjects = getAllSubjects();
-        DOM.globalHwSubject.innerHTML = subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
-        if (subjects.includes(prev)) DOM.globalHwSubject.value = prev;
-
-        const sorted = [...state.homework].sort((a, b) => Number(a.done) - Number(b.done) || b.createdAt - a.createdAt);
-        DOM.hwActiveCount.textContent = sorted.reduce((n, h) => n + (h.done ? 0 : 1), 0);
-
-        DOM.allHwList.innerHTML = sorted.length
-          ? sorted.map((h) => `
-              <div class="hw-item ${h.done ? 'completed' : ''} ${h.dueDate === currentDateKey && !h.done ? 'due-highlight' : ''}">
-                <button type="button" class="hw-check" data-toggle="${h.id}">✓</button>
-                <div class="hw-body">
-                  <div class="hw-text">${esc(h.text)}</div>
-                  <div class="hw-meta">
-                    <span>${esc(h.subject)}</span>
-                    ${h.dueLabel ? `<span class="tag tag-due">к ${esc(h.dueLabel)}</span>` : ''}
-                  </div>
-                  ${h.photo ? `<div class="hw-thumb-wrap"><img class="hw-photo-preview" src="${h.photo}" data-view-hw-photo="${h.id}" alt="Фото ДЗ" /></div>` : ''}
-                </div>
-                <button type="button" class="btn-ghost" data-attach-hw="${h.id}" title="Фото к ДЗ">📷</button>
-                <button type="button" class="btn-ghost" data-del="${h.id}">✕</button>
-              </div>`).join('')
-          : '<div class="empty">Список домашки пуст 🎉</div>';
-      };
-
-      // КАЛЬКУЛЯТОР СРЕДНЕГО БАЛЛА
-      const getMarkClass = (avg, thr) => {
-        if (avg >= thr) return 'g5';
-        if (avg >= thr - 1) return 'g4';
-        if (avg >= thr - 2) return 'g3';
-        return 'g2';
-      };
-
-      const getFinalMark = (avg, thr) => {
-        if (avg >= thr) return 5;
-        if (avg >= thr - 1) return 4;
-        if (avg >= thr - 2) return 3;
-        return 2;
-      };
-
-      const neededGrades = (sum, count, targetAvg, addVal) => {
-        if (addVal <= targetAvg) return null;
-        if (count > 0 && sum / count >= targetAvg) return 0;
-        // (sum + k * addVal) / (count + k) >= targetAvg => k >= (targetAvg * count - sum) / (addVal - targetAvg)
-        const k = Math.ceil((targetAvg * count - sum - 1e-9) / (addVal - targetAvg));
-        return Math.max(1, k);
-      };
-
-      const plural = (n, forms) => {
-        const n10 = n % 10, n100 = n % 100;
-        if (n10 === 1 && n100 !== 11) return forms[0];
-        if (n10 >= 2 && n10 <= 4 && (n100 < 12 || n100 > 14)) return forms[1];
-        return forms[2];
-      };
+      // ==========================================
+      // GRADES VIEW
+      // ==========================================
+      const gradeClass = (avg, thr) => avg >= thr ? 'g5' : avg >= thr - 1 ? 'g4' : avg >= thr - 2 ? 'g3' : 'g2';
+      const finalMark = (avg, thr) => avg >= thr ? 5 : avg >= thr - 1 ? 4 : avg >= thr - 2 ? 3 : 2;
+      const needed = (sum, n, target, add) => add <= target ? null : (n > 0 && sum / n >= target ? 0 : Math.max(1, Math.ceil((target * n - sum - 1e-9) / (add - target))));
 
       const renderGrades = () => {
-        const subjects = ['Общий расчёт', ...getAllSubjects()];
-        if (!subjects.includes(selectedGradeSubject)) selectedGradeSubject = subjects[0];
-        DOM.gradeSubject.innerHTML = subjects.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+        const list = ['Общий расчёт', ...getAllSubjects()];
+        if (!list.includes(selectedGradeSubject)) selectedGradeSubject = list[0];
+        DOM.gradeSubject.innerHTML = list.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
         DOM.gradeSubject.value = selectedGradeSubject;
 
         const thr = state.gradeThreshold;
-        DOM.gradeThresholdGroup.querySelectorAll('[data-thr]').forEach((b) => {
-          b.classList.toggle('active', Number(b.dataset.thr) === thr);
-        });
+        DOM.gradeThrGroup.querySelectorAll('[data-thr]').forEach((b) =>
+          b.classList.toggle('active', Number(b.dataset.thr) === thr)
+        );
 
         const marks = Array.isArray(state.grades[selectedGradeSubject]) ? state.grades[selectedGradeSubject] : [];
         DOM.gradeChips.innerHTML = marks.length
-          ? marks.map((m, i) => `<button type="button" class="grade-chip g${m}" data-rm-grade="${i}" title="Нажми, чтобы удалить">${m}</button>`).join('')
-          : '<span style="font-size:12px; color:var(--muted); align-self:center; padding-left:4px;">Нажимай оценки 5 / 4 / 3 / 2 ниже</span>';
+          ? marks.map((m, i) => `<button type="button" class="g-chip g${m}" data-rm-grade="${i}">${m}</button>`).join('')
+          : '<span style="font-size:12px; color:var(--muted); align-self:center;">Нажимай оценки ниже</span>';
 
         if (!marks.length) {
-          DOM.gradeAvg.className = 'grade-avg';
+          DOM.gradeAvg.className = 'grade-big';
           DOM.gradeAvg.textContent = '—';
           DOM.gradeFinal.textContent = '—';
-          DOM.gradeAdvice.innerHTML = '<span>Выбери предмет и вбей текущие оценки из Дневник.ру — покажу средний балл и сколько оценок нужно до цели.</span>';
+          DOM.gradeAdvice.innerHTML = '';
         } else {
           const sum = marks.reduce((a, b) => a + b, 0);
           const avg = sum / marks.length;
-          const finalMark = getFinalMark(avg, thr);
-          const cls = getMarkClass(avg, thr);
-
-          DOM.gradeAvg.className = 'grade-avg ' + cls;
+          const fm = finalMark(avg, thr);
+          DOM.gradeAvg.className = 'grade-big ' + gradeClass(avg, thr);
           DOM.gradeAvg.textContent = avg.toFixed(2);
-          DOM.gradeFinal.textContent = finalMark;
+          DOM.gradeFinal.textContent = fm;
 
           const lines = [];
-          if (finalMark < 5) {
-            const n5 = neededGrades(sum, marks.length, thr, 5);
-            lines.push(`<span>🎯 До <strong>пятёрки (≥${thr.toFixed(2)})</strong>: нужно ещё <strong>${n5}</strong> ${plural(n5, ['пятёрка', 'пятёрки', 'пятёрок'])} подряд</span>`);
-          } else {
-            lines.push('<span>🔥 Отличный результат — уверенно идёт на <strong>5</strong>!</span>');
+          if (fm < 5) {
+            const n5 = needed(sum, marks.length, thr, 5);
+            lines.push(`<span>До <strong>5</strong> (≥${thr.toFixed(2)}): ещё <strong>${n5} × «5»</strong></span>`);
           }
-
-          if (finalMark < 4) {
+          if (fm < 4) {
             const thr4 = +(thr - 1).toFixed(2);
-            const n4 = neededGrades(sum, marks.length, thr4, 4);
-            const n5for4 = neededGrades(sum, marks.length, thr4, 5);
-            lines.push(`<span>📈 До <strong>четвёрки (≥${thr4.toFixed(2)})</strong>: <strong>${n5for4}</strong> ${plural(n5for4, ['пятёрка', 'пятёрки', 'пятёрок'])} или <strong>${n4}</strong> ${plural(n4, ['четвёрка', 'четвёрки', 'четвёрок'])}</span>`);
+            const n5 = needed(sum, marks.length, thr4, 5);
+            const n4 = needed(sum, marks.length, thr4, 4);
+            lines.push(`<span>До <strong>4</strong> (≥${thr4.toFixed(2)}): <strong>${n5} × «5»</strong> или <strong>${n4} × «4»</strong></span>`);
           }
-
-          const if5 = ((sum + 5) / (marks.length + 1)).toFixed(2);
-          const if4 = ((sum + 4) / (marks.length + 1)).toFixed(2);
-          const if3 = ((sum + 3) / (marks.length + 1)).toFixed(2);
-          lines.push(`<span>Если получишь: <strong>+5 → ${if5}</strong> • <strong>+4 → ${if4}</strong> • <strong>+3 → ${if3}</strong></span>`);
+          lines.push(`<span>Следующая: +5 → <strong>${((sum + 5) / (marks.length + 1)).toFixed(2)}</strong> · +4 → <strong>${((sum + 4) / (marks.length + 1)).toFixed(2)}</strong> · +3 → <strong>${((sum + 3) / (marks.length + 1)).toFixed(2)}</strong></span>`);
           DOM.gradeAdvice.innerHTML = lines.join('');
         }
 
-        // Обзор всех предметов с оценками
-        const savedEntries = Object.entries(state.grades).filter(([, arr]) => Array.isArray(arr) && arr.length > 0);
-        DOM.gradeOverviewList.innerHTML = savedEntries.length
-          ? savedEntries.map(([subj, arr]) => {
+        const saved = Object.entries(state.grades).filter(([, a]) => Array.isArray(a) && a.length);
+        DOM.gradeOverview.innerHTML = saved.length
+          ? saved.map(([subj, arr]) => {
               const avg = arr.reduce((a, b) => a + b, 0) / arr.length;
-              const cls = getMarkClass(avg, thr);
               return `
-                <div class="grade-summary-row" data-pick-grade-subj="${esc(subj)}">
-                  <div style="min-width:0;">
-                    <div style="font-size:14px; font-weight:700;">${esc(subj)}</div>
-                    <div style="font-size:11px; color:var(--muted); margin-top:2px;">Оценки: ${arr.join(' ')}</div>
+                <div class="grade-row" data-pick-subj="${esc(subj)}">
+                  <div>
+                    <div style="font-weight:600;">${esc(subj)}</div>
+                    <div style="font-size:11px; color:var(--muted);">${arr.join(' ')}</div>
                   </div>
-                  <div class="grade-avg ${cls}" style="font-size:20px;">${avg.toFixed(2)}</div>
+                  <span class="grade-big ${gradeClass(avg, thr)}" style="font-size:18px;">${avg.toFixed(2)}</span>
                 </div>`;
             }).join('')
-          : '<div class="empty" style="padding:16px;">Сохранённых предметов пока нет</div>';
+          : '<div class="empty">Пусто</div>';
       };
 
-      // БАЗА / НАСТРОЙКИ
+      // ==========================================
+      // SETTINGS SHEET (AUTO-SAVE)
+      // ==========================================
+      const renderDatalist = () => {
+        DOM.datalist.innerHTML = getAllSubjects().map((s) => `<option value="${esc(s)}"></option>`).join('');
+      };
+
       const renderBellsEditor = () => {
         DOM.bellsEditor.innerHTML = state.bells.map((b, i) => `
-          <div class="bell-row">
-            <div class="lesson-num">${i + 1}</div>
-            <input type="time" value="${b.start}" data-bell-start="${i}" />
-            <input type="time" value="${b.end}" data-bell-end="${i}" />
-            <button type="button" class="btn-ghost" data-rm-bell="${i}">✕</button>
+          <div class="edit-row-bell">
+            <span class="lesson-idx">${i + 1}</span>
+            <input type="time" value="${b.start}" data-bell-s="${i}" />
+            <input type="time" value="${b.end}" data-bell-e="${i}" />
+            <button type="button" class="btn-xs" data-rm-bell="${i}" style="color:var(--muted)">✕</button>
           </div>
         `).join('');
       };
 
       const renderSchedEditor = () => {
-        DOM.editDaysRow.innerHTML = DAYS_SHORT.map((name, i) => `
-          <button type="button" class="day-pill ${i === editDay ? 'active' : ''}" data-eday="${i}" style="padding:9px 4px;">
-            <span class="d-name">${name}</span>
+        DOM.editDaysRow.innerHTML = DAYS_SHORT.map((n, i) => `
+          <button type="button" class="day-pill ${i === editDay ? 'active' : ''}" data-eday="${i}" style="padding:7px 2px;">
+            <span class="d-name">${n}</span>
           </button>
         `).join('');
-
-        const dayRow = state.schedule[editDay] || [];
+        const row = state.schedule[editDay] || [];
         DOM.schedEditor.innerHTML = state.bells.map((b, i) => {
-          const s = dayRow[i] || EMPTY();
+          const s = row[i] || EMPTY();
           return `
-            <div class="sched-row">
-              <div class="lesson-num">${i + 1}</div>
-              <input type="text" list="subjects-datalist" value="${esc(s.name)}" placeholder="Нет (${b.start})" data-sched-name="${i}" />
-              <input type="text" value="${esc(s.room)}" placeholder="Каб." data-sched-room="${i}" />
-              <button type="button" class="dop-toggle ${s.dop ? 'on' : ''}" data-sched-dop="${i}">ДОП</button>
+            <div class="edit-row-sched">
+              <span class="lesson-idx">${i + 1}</span>
+              <input type="text" list="subjects-datalist" value="${esc(s.name)}" placeholder="—" data-sched-n="${i}" />
+              <input type="text" value="${esc(s.room)}" placeholder="Каб" data-sched-r="${i}" />
+              <button type="button" class="dop-btn ${s.dop ? 'on' : ''}" data-sched-d="${i}">доп</button>
             </div>`;
         }).join('');
       };
 
       // ==========================================
-      // ZOOMABLE LIGHTBOX (ПИНЧ + ДВОЙНОЙ ТАП + ПЕРЕТАСКИВАНИЕ)
+      // BULK REPLACEMENTS APPLY (1 TAP)
       // ==========================================
-      const zoom = { scale: 1, tx: 0, ty: 0, pinchDist: 0, pinchScale: 1, dragX: 0, dragY: 0, dragging: false, lastTap: 0 };
+      const applyReplacementsText = (raw, dayIdx) => {
+        const lines = raw.split(/\n|;/).map((s) => s.trim()).filter(Boolean);
+        if (!lines.length) return 0;
+        const dateKey = weekDates[dayIdx].key;
+        const slots = ensureDayOverrideSlots(dayIdx, dateKey);
+        let applied = 0;
 
-      const applyZoom = () => {
-        if (zoom.scale <= 1) { zoom.scale = 1; zoom.tx = 0; zoom.ty = 0; }
-        DOM.lightboxImg.style.transform = `translate3d(${zoom.tx}px, ${zoom.ty}px, 0) scale(${zoom.scale})`;
-        DOM.btnZoomReset.textContent = `${Math.round(zoom.scale * 100)}%`;
+        lines.forEach((line, lineIdx) => {
+          let slotIdx = lineIdx;
+          let rest = line;
+          const m = line.match(/^(\d{1,2})\s*[.)\-:\s]\s*(.+)$/);
+          if (m) { slotIdx = Number(m[1]) - 1; rest = m[2].trim(); }
+          if (slotIdx < 0 || slotIdx >= state.bells.length) return;
+
+          if (/^(отмен|нет|пуст|-|—)/i.test(rest)) {
+            slots[slotIdx].cancelled = true;
+            applied++;
+            return;
+          }
+
+          let room = '';
+          const rm = rest.match(/[\s\-–каб.]*(\d{1,3}|сз)\s*$/i);
+          if (rm) {
+            room = rm[1].toUpperCase();
+            rest = rest.slice(0, rm.index).replace(/[\-–,.\s]+$/, '').trim();
+          }
+          const res = resolveSubject(rest);
+          slots[slotIdx].name = res.name;
+          slots[slotIdx].room = room || res.room || slots[slotIdx].room;
+          slots[slotIdx].cancelled = false;
+          applied++;
+        });
+
+        cleanOverride(dateKey);
+        saveState();
+        return applied;
       };
 
-      const resetZoom = () => { zoom.scale = 1; zoom.tx = 0; zoom.ty = 0; applyZoom(); };
-
+      // ==========================================
+      // ZOOMABLE LIGHTBOX
+      // ==========================================
+      const zoom = { s: 1, x: 0, y: 0, pDist: 0, pScale: 1, dx: 0, dy: 0, drag: false, tap: 0 };
+      const applyZoom = () => {
+        if (zoom.s <= 1) { zoom.s = 1; zoom.x = 0; zoom.y = 0; }
+        DOM.lightboxImg.style.transform = `translate3d(${zoom.x}px,${zoom.y}px,0) scale(${zoom.s})`;
+        DOM.btnZoomReset.textContent = `${Math.round(zoom.s * 100)}%`;
+      };
       const openLightbox = (src, title) => {
         DOM.lightboxTitle.textContent = title;
         DOM.lightboxImg.src = src;
-        resetZoom();
+        zoom.s = 1; applyZoom();
         DOM.lightbox.classList.add('open');
       };
+      $('btn-zoom-in').addEventListener('click', () => { zoom.s = Math.min(4, +(zoom.s + .5).toFixed(2)); applyZoom(); });
+      $('btn-zoom-out').addEventListener('click', () => { zoom.s = Math.max(1, +(zoom.s - .5).toFixed(2)); applyZoom(); });
+      DOM.btnZoomReset.addEventListener('click', () => { zoom.s = 1; applyZoom(); });
+      $('btn-close-lightbox').addEventListener('click', () => DOM.lightbox.classList.remove('open'));
 
-      const closeLightbox = () => {
-        DOM.lightbox.classList.remove('open');
-        resetZoom();
-      };
-
-      $('btn-zoom-in').addEventListener('click', () => { zoom.scale = Math.min(4, +(zoom.scale + 0.5).toFixed(2)); applyZoom(); });
-      $('btn-zoom-out').addEventListener('click', () => { zoom.scale = Math.max(1, +(zoom.scale - 0.5).toFixed(2)); applyZoom(); });
-      DOM.btnZoomReset.addEventListener('click', resetZoom);
-      $('btn-close-lightbox').addEventListener('click', closeLightbox);
-
-      const touchDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
-
+      const tDist = (t) => Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY);
       DOM.lightboxStage.addEventListener('touchstart', (e) => {
-        if (e.touches.length === 2) {
-          zoom.dragging = false;
-          zoom.pinchDist = touchDist(e.touches);
-          zoom.pinchScale = zoom.scale;
-        } else if (e.touches.length === 1) {
+        if (e.touches.length === 2) { zoom.drag = false; zoom.pDist = tDist(e.touches); zoom.pScale = zoom.s; }
+        else if (e.touches.length === 1) {
           const now = Date.now();
-          if (now - zoom.lastTap < 280) {
-            zoom.scale = zoom.scale > 1.2 ? 1 : 2.5;
-            if (zoom.scale === 1) { zoom.tx = 0; zoom.ty = 0; }
-            applyZoom();
-            zoom.lastTap = 0;
-            return;
-          }
-          zoom.lastTap = now;
-          if (zoom.scale > 1) {
-            zoom.dragging = true;
-            zoom.dragX = e.touches[0].clientX - zoom.tx;
-            zoom.dragY = e.touches[0].clientY - zoom.ty;
-          }
+          if (now - zoom.tap < 280) { zoom.s = zoom.s > 1.2 ? 1 : 2.5; applyZoom(); zoom.tap = 0; return; }
+          zoom.tap = now;
+          if (zoom.s > 1) { zoom.drag = true; zoom.dx = e.touches[0].clientX - zoom.x; zoom.dy = e.touches[0].clientY - zoom.y; }
         }
       }, { passive: true });
-
       DOM.lightboxStage.addEventListener('touchmove', (e) => {
-        if (e.touches.length === 2 && zoom.pinchDist > 0) {
+        if (e.touches.length === 2 && zoom.pDist > 0) {
           e.preventDefault();
-          const ratio = touchDist(e.touches) / zoom.pinchDist;
-          zoom.scale = Math.min(4, Math.max(1, zoom.pinchScale * ratio));
+          zoom.s = Math.min(4, Math.max(1, zoom.pScale * (tDist(e.touches) / zoom.pDist)));
           applyZoom();
-        } else if (e.touches.length === 1 && zoom.dragging && zoom.scale > 1) {
+        } else if (e.touches.length === 1 && zoom.drag && zoom.s > 1) {
           e.preventDefault();
-          zoom.tx = e.touches[0].clientX - zoom.dragX;
-          zoom.ty = e.touches[0].clientY - zoom.dragY;
+          zoom.x = e.touches[0].clientX - zoom.dx;
+          zoom.y = e.touches[0].clientY - zoom.dy;
           applyZoom();
         }
       }, { passive: false });
+      DOM.lightboxStage.addEventListener('touchend', () => { zoom.drag = false; zoom.pDist = 0; });
 
-      DOM.lightboxStage.addEventListener('touchend', () => { zoom.dragging = false; zoom.pinchDist = 0; });
-
-      // ==========================================
-      // СВАЙПЫ ВЛЕВО/ВПРАВО ДЛЯ ПЕРЕКЛЮЧЕНИЯ ДНЕЙ
-      // ==========================================
-      let swipeStart = null;
+      // Swipe left/right to switch days
+      let swipe = null;
       DOM.viewSchedule.addEventListener('touchstart', (e) => {
-        if (e.touches.length !== 1) return;
-        if (e.target.closest('input, textarea, select')) return;
-        swipeStart = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        if (e.touches.length !== 1 || e.target.closest('input, textarea, select')) return;
+        swipe = { x: e.touches[0].clientX, y: e.touches[0].clientY };
       }, { passive: true });
-
       DOM.viewSchedule.addEventListener('touchend', (e) => {
-        if (!swipeStart || e.changedTouches.length !== 1) return;
-        const dx = e.changedTouches[0].clientX - swipeStart.x;
-        const dy = e.changedTouches[0].clientY - swipeStart.y;
-        swipeStart = null;
-        if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+        if (!swipe || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - swipe.x;
+        const dy = e.changedTouches[0].clientY - swipe.y;
+        swipe = null;
+        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.4) {
           const next = dx < 0 ? Math.min(4, selectedDay + 1) : Math.max(0, selectedDay - 1);
           if (next !== selectedDay) {
             selectedDay = next;
+            userManuallyPickedDay = true;
             expandedSlot = null;
-            renderDayPills();
+            renderDays();
             renderLessons();
           }
         }
       }, { passive: true });
 
       // ==========================================
-      // НАВИГАЦИЯ И ДЕЛЕГИРОВАНИЕ СОБЫТИЙ
+      // NAVIGATION & EVENTS
       // ==========================================
-      const switchTab = (target) => {
-        for (const b of DOM.tabbar.children) b.classList.toggle('active', b.dataset.tab === target);
-        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + target));
-        if (target === 'overrides') renderOverridesEditor();
-        else if (target === 'grades') renderGrades();
-        else if (target === 'settings') { renderBellsEditor(); renderSchedEditor(); }
+      const switchTab = (tab) => {
+        for (const b of DOM.tabbar.children) b.classList.toggle('active', b.dataset.tab === tab);
+        document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === 'view-' + tab));
+        if (tab === 'grades') renderGrades();
       };
 
       const renderAll = () => {
         applyTheme(state.theme);
         renderDatalist();
-        renderHero(true);
-        renderDayPills();
+        renderLive(true);
+        renderDays();
         renderLessons();
-        renderOverridesEditor();
-        renderAllHomework();
+        renderHomework();
         renderGrades();
         renderBellsEditor();
         renderSchedEditor();
       };
 
       DOM.tabbar.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-tab]');
-        if (btn) switchTab(btn.dataset.tab);
+        const b = e.target.closest('[data-tab]');
+        if (b) switchTab(b.dataset.tab);
       });
 
       DOM.daysRow.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-day]');
-        if (!btn) return;
-        selectedDay = Number(btn.dataset.day);
+        const b = e.target.closest('[data-day]');
+        if (!b) return;
+        selectedDay = Number(b.dataset.day);
+        userManuallyPickedDay = true;
         expandedSlot = null;
-        renderDayPills();
+        renderDays();
         renderLessons();
       });
 
-      // Заметка дня по кнопке или тапу на баннер
-      const promptDayNote = (dayIdx) => {
-        const d = weekDates[dayIdx];
-        const cur = state.overrides[d.key]?.note || '';
-        const next = prompt(`Заметка на ${d.label} (оставь пустым, чтобы убрать):`, cur);
-        if (next === null) return;
-        const val = next.trim();
-        state.overrides[d.key] = { ...(state.overrides[d.key] || {}), note: val };
-        cleanOverrideIfEmpty(d.key);
+      // Cycle shortened lessons: 40 -> 35 -> 30 -> 40
+      DOM.btnShortCycle.addEventListener('click', () => {
+        const dateKey = weekDates[selectedDay].key;
+        const cur = Number(state.overrides[dateKey]?.shortMode) || 0;
+        const next = cur === 0 ? 35 : (cur === 35 ? 30 : 0);
+        state.overrides[dateKey] = { ...(state.overrides[dateKey] || {}), shortMode: next };
+        cleanOverride(dateKey);
         saveState();
-        renderDayPills();
+        renderLive(true);
+        renderDays();
         renderLessons();
-        renderOverridesEditor();
-        showToast(val ? 'Заметка сохранена' : 'Заметка удалена');
+        toast(next ? `Уроки по ${next} мин` : 'Обычные звонки (40 мин)');
+      });
+
+      const editDayNote = () => {
+        const d = weekDates[selectedDay];
+        const val = prompt(`Заметка на ${d.shortLabel}:`, state.overrides[d.key]?.note || '');
+        if (val === null) return;
+        state.overrides[d.key] = { ...(state.overrides[d.key] || {}), note: val.trim() };
+        cleanOverride(d.key);
+        saveState();
+        renderDays();
+        renderLessons();
+        toast(val.trim() ? 'Заметка сохранена' : 'Заметка удалена');
       };
 
-      $('btn-day-note').addEventListener('click', () => promptDayNote(selectedDay));
-      $('btn-open-ovr').addEventListener('click', () => { ovrDay = selectedDay; switchTab('overrides'); });
-      $('btn-ovr-tomorrow').addEventListener('click', () => {
-        ovrDay = getTomorrowWeekdayIdx();
-        switchTab('overrides');
-        showToast(`Замены на ${weekDates[ovrDay].label}`);
-      });
-      $('btn-ovr-jump-tomorrow').addEventListener('click', () => {
-        ovrDay = getTomorrowWeekdayIdx();
-        renderOverridesEditor();
-        showToast(`Выбран день: ${weekDates[ovrDay].label}`);
-      });
-
-      DOM.dayNoteWrap.addEventListener('click', (e) => {
-        if (e.target.closest('[data-action="del-note"]')) {
-          const dateKey = weekDates[selectedDay].key;
-          if (state.overrides[dateKey]) {
-            state.overrides[dateKey].note = '';
-            cleanOverrideIfEmpty(dateKey);
-            saveState();
-            renderDayPills();
-            renderLessons();
-            renderOverridesEditor();
-            showToast('Заметка удалена');
-          }
-          return;
-        }
-        if (e.target.closest('[data-action="edit-note"]')) promptDayNote(selectedDay);
-      });
-
-      DOM.photoStripWrap.addEventListener('click', (e) => {
-        if (e.target.closest('[data-action="open-photo"]')) {
-          const d = weekDates[selectedDay];
-          const photo = state.overrides[d.key]?.photo;
-          if (photo) openLightbox(photo, `Замены • ${d.label}`);
-        } else if (e.target.closest('[data-action="edit-ovr"]')) {
-          ovrDay = selectedDay;
-          switchTab('overrides');
-        }
-      });
-
-      DOM.lessonList.addEventListener('click', (e) => {
-        if (handleHwClick(e)) return;
-        const head = e.target.closest('.lesson-head');
-        if (!head) return;
-        const slot = Number(head.dataset.slot);
-        expandedSlot = expandedSlot === slot ? null : slot;
-        renderLessons();
-      });
-
-      DOM.lessonList.addEventListener('submit', (e) => {
-        const form = e.target.closest('.hw-add-row');
-        if (!form) return;
-        e.preventDefault();
-        const inp = form.querySelector('input');
-        const text = inp.value.trim();
-        if (!text) return;
-        addHomework(form.dataset.subject, text);
-        inp.value = '';
-      });
-
-      DOM.allHwList.addEventListener('click', handleHwClick);
-
-      // Overrides events
-      DOM.ovrDaysRow.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-oday]');
-        if (!btn) return;
-        ovrDay = Number(btn.dataset.oday);
-        renderOverridesEditor();
-      });
-
-      DOM.shortModeGroup.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-short]');
-        if (!btn) return;
-        const mode = Number(btn.dataset.short) || 0;
-        const dateKey = weekDates[ovrDay].key;
-        state.overrides[dateKey] = { ...(state.overrides[dateKey] || {}), shortMode: mode };
-        cleanOverrideIfEmpty(dateKey);
-        saveState();
-        renderHero(true);
-        renderDayPills();
-        renderLessons();
-        renderOverridesEditor();
-        showToast(mode ? `Уроки по ${mode} мин включены` : 'Обычные звонки (40 мин)');
-      });
-
-      $('btn-save-note').addEventListener('click', () => {
-        const dateKey = weekDates[ovrDay].key;
-        const val = DOM.ovrNoteInput.value.trim();
-        state.overrides[dateKey] = { ...(state.overrides[dateKey] || {}), note: val };
-        cleanOverrideIfEmpty(dateKey);
-        saveState();
-        renderDayPills();
-        renderLessons();
-        showToast(val ? 'Заметка сохранена' : 'Заметка очищена');
-      });
-
-      DOM.ovrSlotsEditor.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-ovr-cancel]');
-        if (!btn) return;
-        btn.classList.toggle('on');
-        DOM.ovrSlotsEditor.querySelector(`[data-ovr-row="${btn.dataset.ovrCancel}"]`)
-          ?.classList.toggle('is-cancelled', btn.classList.contains('on'));
-      });
-
-      DOM.ovrSlotsEditor.addEventListener('change', (e) => {
-        const inp = e.target.closest('[data-ovr-name]');
-        if (!inp) return;
-        const val = inp.value.trim().toLowerCase();
-        if (!val) return;
-        const roomInp = DOM.ovrSlotsEditor.querySelector(`[data-ovr-room="${inp.dataset.ovrName}"]`);
-        const found = SUBJECT_DEFAULTS.find((d) => d.name.toLowerCase() === val);
-        if (found && roomInp && !roomInp.value.trim()) roomInp.value = found.room;
-      });
-
-      $('btn-parse-ovr').addEventListener('click', parseOvrText);
-
-      $('btn-save-ovr').addEventListener('click', () => {
-        const dateKey = weekDates[ovrDay].key;
-        const baseRow = state.schedule[ovrDay] || [];
-        const slots = state.bells.map((_, i) => ({
-          name: (DOM.ovrSlotsEditor.querySelector(`[data-ovr-name="${i}"]`)?.value || '').trim(),
-          room: (DOM.ovrSlotsEditor.querySelector(`[data-ovr-room="${i}"]`)?.value || '').trim(),
-          dop: Boolean(baseRow[i]?.dop),
-          cancelled: DOM.ovrSlotsEditor.querySelector(`[data-ovr-cancel="${i}"]`)?.classList.contains('on') || false
-        }));
-        const cur = state.overrides[dateKey] || {};
-        state.overrides[dateKey] = { ...cur, slots, note: DOM.ovrNoteInput.value.trim() };
-        saveState();
-        selectedDay = ovrDay;
-        renderAll();
-        showToast(`Замены сохранены на ${weekDates[ovrDay].label}`);
-      });
-
-      $('btn-clear-ovr').addEventListener('click', () => {
-        delete state.overrides[weekDates[ovrDay].key];
+      $('btn-day-note').addEventListener('click', editDayNote);
+      $('btn-day-photo').addEventListener('click', () => DOM.dayPhotoInput.click());
+      $('btn-open-ovr').addEventListener('click', () => {
+        DOM.ovrSheetTitle.textContent = `Замены · ${weekDates[selectedDay].shortLabel}`;
         DOM.ovrPasteText.value = '';
-        saveState();
-        renderAll();
-        showToast('День сброшен к базе');
+        DOM.ovrSheet.classList.add('open');
       });
 
-      DOM.ovrPhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        compressImageFile(file, 1080, 0.75, (dataUrl) => {
-          const dateKey = weekDates[ovrDay].key;
-          state.overrides[dateKey] = { ...(state.overrides[dateKey] || {}), photo: dataUrl };
+      $('btn-apply-ovr-text').addEventListener('click', () => {
+        const n = applyReplacementsText(DOM.ovrPasteText.value, selectedDay);
+        if (!n) return toast('Не удалось разобрать текст');
+        DOM.ovrSheet.classList.remove('open');
+        renderLive(true);
+        renderDays();
+        renderLessons();
+        toast(`Обновлено уроков: ${n}`);
+      });
+
+      $('btn-reset-day-ovr').addEventListener('click', () => {
+        delete state.overrides[weekDates[selectedDay].key];
+        saveState();
+        DOM.ovrSheet.classList.remove('open');
+        renderLive(true);
+        renderDays();
+        renderLessons();
+        toast('День сброшен');
+      });
+
+      DOM.dayPhotoInput.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        compressImage(f, 1080, 0.75, (url) => {
+          const k = weekDates[selectedDay].key;
+          state.overrides[k] = { ...(state.overrides[k] || {}), photo: url };
           saveState();
-          renderDayPills();
+          renderDays();
           renderLessons();
-          renderOverridesEditor();
-          showToast('Фото из Макса прикреплено');
+          toast('Фото прикреплено');
         });
         e.target.value = '';
       });
 
-      DOM.btnViewPhoto.addEventListener('click', () => {
-        const d = weekDates[ovrDay];
-        const photo = state.overrides[d.key]?.photo;
-        if (photo) openLightbox(photo, `Замены • ${d.label}`);
+      DOM.dayBanners.addEventListener('click', (e) => {
+        const d = weekDates[selectedDay];
+        if (e.target.closest('[data-action="del-note"]')) {
+          if (state.overrides[d.key]) { state.overrides[d.key].note = ''; cleanOverride(d.key); saveState(); renderDays(); renderLessons(); }
+          return;
+        }
+        if (e.target.closest('[data-action="del-photo"]')) {
+          if (state.overrides[d.key]) { state.overrides[d.key].photo = null; cleanOverride(d.key); saveState(); renderDays(); renderLessons(); }
+          return;
+        }
+        if (e.target.closest('[data-action="edit-note"]')) return editDayNote();
+        if (e.target.closest('[data-action="open-photo"]')) {
+          const p = state.overrides[d.key]?.photo;
+          if (p) openLightbox(p, `Замены · ${d.shortLabel}`);
+        }
       });
 
-      DOM.btnDelPhoto.addEventListener('click', () => {
-        const dateKey = weekDates[ovrDay].key;
-        if (!state.overrides[dateKey]) return;
-        state.overrides[dateKey].photo = null;
-        cleanOverrideIfEmpty(dateKey);
+      // Inline lesson interactions (Expand, HW, Inline Override Auto-Save)
+      DOM.lessonList.addEventListener('click', (e) => {
+        if (handleHwClick(e)) return;
+
+        const cancelBtn = e.target.closest('[data-toggle-cancel]');
+        if (cancelBtn) {
+          const idx = Number(cancelBtn.dataset.toggleCancel);
+          const dateKey = weekDates[selectedDay].key;
+          const slots = ensureDayOverrideSlots(selectedDay, dateKey);
+          slots[idx].cancelled = !slots[idx].cancelled;
+          cleanOverride(dateKey);
+          saveState();
+          renderLive(true);
+          renderDays();
+          renderLessons();
+          return;
+        }
+
+        const resetBtn = e.target.closest('[data-reset-slot]');
+        if (resetBtn) {
+          const idx = Number(resetBtn.dataset.resetSlot);
+          const dateKey = weekDates[selectedDay].key;
+          const base = state.schedule[selectedDay]?.[idx] || EMPTY();
+          const slots = ensureDayOverrideSlots(selectedDay, dateKey);
+          slots[idx] = { name: base.name, room: base.room, dop: base.dop, cancelled: false };
+          cleanOverride(dateKey);
+          saveState();
+          renderLive(true);
+          renderDays();
+          renderLessons();
+          toast('Урок восстановлен');
+          return;
+        }
+
+        const row = e.target.closest('.lesson-row');
+        if (row) {
+          const slot = Number(row.dataset.slot);
+          expandedSlot = expandedSlot === slot ? null : slot;
+          renderLessons();
+        }
+      });
+
+      DOM.lessonList.addEventListener('change', (e) => {
+        const nameInp = e.target.closest('[data-inline-name]');
+        const roomInp = e.target.closest('[data-inline-room]');
+        if (!nameInp && !roomInp) return;
+
+        const idx = Number(nameInp ? nameInp.dataset.inlineName : roomInp.dataset.inlineRoom);
+        const dateKey = weekDates[selectedDay].key;
+        const slots = ensureDayOverrideSlots(selectedDay, dateKey);
+
+        if (nameInp) {
+          const res = resolveSubject(nameInp.value);
+          slots[idx].name = res.name;
+          if (res.room && !slots[idx].room) slots[idx].room = res.room;
+        }
+        if (roomInp) slots[idx].room = roomInp.value.trim();
+
+        cleanOverride(dateKey);
         saveState();
-        renderDayPills();
+        renderLive(true);
+        renderDays();
         renderLessons();
-        renderOverridesEditor();
-        showToast('Фото удалено');
+        toast('Сохранено');
       });
 
-      // Homework events
-      $('btn-toggle-hw-bulk').addEventListener('click', () => {
-        const isOpen = DOM.hwBulkCard.style.display === 'block';
-        DOM.hwBulkCard.style.display = isOpen ? 'none' : 'block';
-      });
-      $('btn-close-hw-bulk').addEventListener('click', () => { DOM.hwBulkCard.style.display = 'none'; });
-      $('btn-parse-hw-bulk').addEventListener('click', parseBulkHomework);
-
-      $('btn-global-hw-photo').addEventListener('click', () => {
-        pendingHwPhotoTargetId = '__NEW_GLOBAL__';
-        DOM.hwAttachPhotoInput.click();
+      DOM.lessonList.addEventListener('submit', (e) => {
+        const form = e.target.closest('[data-add-hw-subj]');
+        if (!form) return;
+        e.preventDefault();
+        const inp = form.querySelector('input');
+        const txt = inp.value.trim();
+        if (!txt) return;
+        addHomework(form.dataset.addHwSubj, txt);
+        inp.value = '';
       });
 
-      $('btn-clear-global-hw-photo').addEventListener('click', () => {
-        pendingGlobalHwPhoto = null;
-        DOM.globalHwPhotoPreview.style.display = 'none';
+      // Smart Homework Form
+      DOM.smartHwInput.addEventListener('input', () => {
+        DOM.smartHwInput.style.height = 'auto';
+        DOM.smartHwInput.style.height = Math.min(140, DOM.smartHwInput.scrollHeight) + 'px';
+      });
+      DOM.smartHwInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' && !e.shiftKey && !DOM.smartHwInput.value.includes('\n')) {
+          e.preventDefault();
+          $('smart-hw-form').requestSubmit();
+        }
       });
 
-      DOM.hwAttachPhotoInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        compressImageFile(file, 960, 0.72, (dataUrl) => {
-          if (pendingHwPhotoTargetId === '__NEW_GLOBAL__') {
-            pendingGlobalHwPhoto = dataUrl;
-            DOM.globalHwPhotoImg.src = dataUrl;
-            DOM.globalHwPhotoPreview.style.display = 'flex';
-            showToast('Фото прикреплено');
+      $('smart-hw-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const raw = DOM.smartHwInput.value.trim();
+        if (!raw && !pendingNewHwPhoto) return;
+        parseAndAddSmartHw(raw, pendingNewHwPhoto);
+        DOM.smartHwInput.value = '';
+        DOM.smartHwInput.style.height = '40px';
+        pendingNewHwPhoto = null;
+        DOM.hwNewPhotoBar.style.display = 'none';
+      });
+
+      $('btn-hw-new-photo').addEventListener('click', () => {
+        pendingHwPhotoTargetId = '__NEW__';
+        DOM.hwPhotoInput.click();
+      });
+      $('btn-clear-hw-photo').addEventListener('click', () => {
+        pendingNewHwPhoto = null;
+        DOM.hwNewPhotoBar.style.display = 'none';
+      });
+
+      DOM.hwPhotoInput.addEventListener('change', (e) => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        compressImage(f, 960, 0.72, (url) => {
+          if (pendingHwPhotoTargetId === '__NEW__') {
+            pendingNewHwPhoto = url;
+            DOM.hwNewPhotoImg.src = url;
+            DOM.hwNewPhotoBar.style.display = 'flex';
           } else if (pendingHwPhotoTargetId) {
             const item = state.homework.find((h) => h.id === pendingHwPhotoTargetId);
-            if (item) {
-              item.photo = dataUrl;
-              saveState();
-              renderLessons();
-              renderAllHomework();
-              showToast('Фото добавлено к ДЗ');
-            }
+            if (item) { item.photo = url; saveState(); renderLessons(); renderHomework(); toast('Фото добавлено'); }
           }
           pendingHwPhotoTargetId = null;
         });
         e.target.value = '';
       });
 
-      DOM.quickHwForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = DOM.quickHwInput.value.trim();
-        if (!text || !activeLiveSubject) return;
-        addHomework(activeLiveSubject, text);
-        DOM.quickHwInput.value = '';
-      });
-
-      $('global-hw-form').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const text = DOM.globalHwInput.value.trim();
-        if (!text && !pendingGlobalHwPhoto) return;
-        addHomework(DOM.globalHwSubject.value, text || 'Фото задания', pendingGlobalHwPhoto);
-        DOM.globalHwInput.value = '';
-        pendingGlobalHwPhoto = null;
-        DOM.globalHwPhotoPreview.style.display = 'none';
-      });
-
+      DOM.allHwList.addEventListener('click', handleHwClick);
       $('btn-clear-done').addEventListener('click', () => {
-        const before = state.homework.length;
+        const n = state.homework.length;
         state.homework = state.homework.filter((h) => !h.done);
-        if (state.homework.length !== before) {
-          saveState();
-          renderLessons();
-          renderAllHomework();
-          showToast('Выполненные удалены');
-        }
+        if (state.homework.length !== n) { saveState(); renderLessons(); renderHomework(); toast('Готовые удалены'); }
       });
 
-      // Grade calculator events
-      DOM.gradeSubject.addEventListener('change', () => {
-        selectedGradeSubject = DOM.gradeSubject.value;
-        renderGrades();
-      });
-
-      DOM.gradeThresholdGroup.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-thr]');
-        if (!btn) return;
-        state.gradeThreshold = Number(btn.dataset.thr);
+      // Grades Events
+      DOM.gradeSubject.addEventListener('change', () => { selectedGradeSubject = DOM.gradeSubject.value; renderGrades(); });
+      DOM.gradeThrGroup.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-thr]');
+        if (!b) return;
+        state.gradeThreshold = Number(b.dataset.thr);
         saveState();
         renderGrades();
       });
-
       document.querySelector('.grade-pad').addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-add-grade]');
-        if (!btn) return;
-        const val = Number(btn.dataset.addGrade);
+        const b = e.target.closest('[data-add-grade]');
+        if (!b) return;
         if (!Array.isArray(state.grades[selectedGradeSubject])) state.grades[selectedGradeSubject] = [];
-        state.grades[selectedGradeSubject].push(val);
+        state.grades[selectedGradeSubject].push(Number(b.dataset.addGrade));
         saveState();
         renderGrades();
       });
-
       DOM.gradeChips.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-rm-grade]');
-        if (!btn) return;
-        const arr = state.grades[selectedGradeSubject];
-        if (!Array.isArray(arr)) return;
-        arr.splice(Number(btn.dataset.rmGrade), 1);
-        if (!arr.length) delete state.grades[selectedGradeSubject];
+        const b = e.target.closest('[data-rm-grade]');
+        if (!b) return;
+        state.grades[selectedGradeSubject]?.splice(Number(b.dataset.rmGrade), 1);
+        if (!state.grades[selectedGradeSubject]?.length) delete state.grades[selectedGradeSubject];
         saveState();
         renderGrades();
       });
-
       $('btn-grade-back').addEventListener('click', () => {
-        const arr = state.grades[selectedGradeSubject];
-        if (!Array.isArray(arr) || !arr.length) return;
-        arr.pop();
-        if (!arr.length) delete state.grades[selectedGradeSubject];
+        const a = state.grades[selectedGradeSubject];
+        if (!a?.length) return;
+        a.pop();
+        if (!a.length) delete state.grades[selectedGradeSubject];
         saveState();
         renderGrades();
       });
-
       $('btn-grade-clear').addEventListener('click', () => {
         if (!state.grades[selectedGradeSubject]?.length) return;
         delete state.grades[selectedGradeSubject];
         saveState();
         renderGrades();
-        showToast('Оценки очищены');
       });
-
-      DOM.gradeOverviewList.addEventListener('click', (e) => {
-        const row = e.target.closest('[data-pick-grade-subj]');
-        if (!row) return;
-        selectedGradeSubject = row.dataset.pickGradeSubj;
+      DOM.gradeOverview.addEventListener('click', (e) => {
+        const r = e.target.closest('[data-pick-subj]');
+        if (!r) return;
+        selectedGradeSubject = r.dataset.pickSubj;
         renderGrades();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
 
-      // Settings events
+      // Sheets Open/Close
+      $('btn-open-settings').addEventListener('click', () => {
+        renderBellsEditor();
+        renderSchedEditor();
+        DOM.settingsSheet.classList.add('open');
+      });
+
+      document.querySelectorAll('[data-close-sheet]').forEach((b) =>
+        b.addEventListener('click', () => $(b.dataset.closeSheet).classList.remove('open'))
+      );
+      document.querySelectorAll('.sheet-overlay').forEach((ov) =>
+        ov.addEventListener('click', (e) => { if (e.target === ov) ov.classList.remove('open'); })
+      );
+
+      // Settings Auto-Save Events
       DOM.themeGroup.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-set-theme]');
-        if (!btn) return;
-        applyTheme(btn.dataset.setTheme);
+        const b = e.target.closest('[data-set-theme]');
+        if (!b) return;
+        applyTheme(b.dataset.setTheme);
         saveState();
       });
 
+      $('btn-add-bell').addEventListener('click', () => {
+        const last = state.bells[state.bells.length - 1] || { end: '15:20' };
+        const sm = toMin(last.end) + 10;
+        state.bells.push({ start: fmtMin(sm), end: fmtMin(sm + 40) });
+        state.schedule.forEach((d) => d.push(EMPTY()));
+        saveState();
+        renderAll();
+      });
+
+      DOM.bellsEditor.addEventListener('change', (e) => {
+        const s = e.target.closest('[data-bell-s]');
+        const en = e.target.closest('[data-bell-e]');
+        if (s) state.bells[Number(s.dataset.bellS)].start = s.value || '08:15';
+        if (en) state.bells[Number(en.dataset.bellE)].end = en.value || '08:55';
+        saveState();
+        renderLive(true);
+        renderLessons();
+      });
+
       DOM.bellsEditor.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-rm-bell]');
-        if (!btn || state.bells.length <= 1) return;
-        const idx = Number(btn.dataset.rmBell);
-        state.bells.splice(idx, 1);
-        state.schedule.forEach((day) => day.splice(idx, 1));
+        const rm = e.target.closest('[data-rm-bell]');
+        if (!rm || state.bells.length <= 1) return;
+        const i = Number(rm.dataset.rmBell);
+        state.bells.splice(i, 1);
+        state.schedule.forEach((d) => d.splice(i, 1));
         saveState();
         renderAll();
       });
 
       DOM.editDaysRow.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-eday]');
-        if (!btn) return;
-        editDay = Number(btn.dataset.eday);
+        const b = e.target.closest('[data-eday]');
+        if (!b) return;
+        editDay = Number(b.dataset.eday);
         renderSchedEditor();
+      });
+
+      DOM.schedEditor.addEventListener('change', (e) => {
+        const n = e.target.closest('[data-sched-n]');
+        const r = e.target.closest('[data-sched-r]');
+        const i = Number(n ? n.dataset.schedN : r?.dataset.schedR);
+        if (isNaN(i)) return;
+        if (!state.schedule[editDay][i]) state.schedule[editDay][i] = EMPTY();
+        if (n) state.schedule[editDay][i].name = n.value.trim();
+        if (r) state.schedule[editDay][i].room = r.value.trim();
+        saveState();
+        renderDatalist();
+        renderLive(true);
+        renderLessons();
       });
 
       DOM.schedEditor.addEventListener('click', (e) => {
-        const btn = e.target.closest('[data-sched-dop]');
-        if (btn) btn.classList.toggle('on');
-      });
-
-      $('btn-add-bell').addEventListener('click', () => {
-        const last = state.bells[state.bells.length - 1] || { end: '15:20' };
-        const startMin = toMin(last.end) + 10;
-        state.bells.push({ start: fmtMin(startMin), end: fmtMin(startMin + 40) });
-        state.schedule.forEach((day) => day.push(EMPTY()));
-        renderBellsEditor();
-        renderSchedEditor();
-      });
-
-      $('btn-save-bells').addEventListener('click', () => {
-        state.bells = state.bells.map((_, i) => ({
-          start: DOM.bellsEditor.querySelector(`[data-bell-start="${i}"]`).value || '08:15',
-          end: DOM.bellsEditor.querySelector(`[data-bell-end="${i}"]`).value || '08:55'
-        }));
+        const d = e.target.closest('[data-sched-d]');
+        if (!d) return;
+        const i = Number(d.dataset.schedD);
+        if (!state.schedule[editDay][i]) state.schedule[editDay][i] = EMPTY();
+        state.schedule[editDay][i].dop = !state.schedule[editDay][i].dop;
+        d.classList.toggle('on', state.schedule[editDay][i].dop);
         saveState();
-        renderAll();
-        showToast('Звонки сохранены');
+        renderLessons();
       });
 
-      $('btn-save-sched').addEventListener('click', () => {
-        state.schedule[editDay] = state.bells.map((_, i) => ({
-          name: (DOM.schedEditor.querySelector(`[data-sched-name="${i}"]`)?.value || '').trim(),
-          room: (DOM.schedEditor.querySelector(`[data-sched-room="${i}"]`)?.value || '').trim(),
-          dop: DOM.schedEditor.querySelector(`[data-sched-dop="${i}"]`)?.classList.contains('on') || false
-        }));
-        saveState();
-        renderAll();
-        showToast(`Сохранено: ${DAYS_FULL[editDay]}`);
-      });
-
-      // Экспорт / Импорт .json файла
-      const applyBackupObject = (p) => {
-        if (!Array.isArray(p.bells) || !Array.isArray(p.schedule)) throw 0;
-        state.bells = p.bells;
-        state.schedule = p.schedule;
-        state.homework = Array.isArray(p.homework) ? p.homework : [];
-        if (p.grades && typeof p.grades === 'object') state.grades = p.grades;
-        if (p.overrides && typeof p.overrides === 'object') state.overrides = p.overrides;
-        if (THEME_COLORS[p.theme]) state.theme = p.theme;
-        if (p.gradeThreshold === 4.6 || p.gradeThreshold === 4.5) state.gradeThreshold = p.gradeThreshold;
-        saveState();
-        renderAll();
-      };
-
+      // Backups
       $('btn-download-backup').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2560,57 +2418,78 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('Файл бэкапа скачан');
+        toast('Бэкап скачан');
       });
 
       $('btn-upload-backup').addEventListener('click', () => DOM.backupFileInput.click());
-
       DOM.backupFileInput.addEventListener('change', (e) => {
-        const file = e.target.files?.[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => {
+        const f = e.target.files?.[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            applyBackupObject(JSON.parse(reader.result));
-            showToast('Бэкап из файла восстановлен');
-          } catch {
-            showToast('Неверный формат .json файла');
-          }
+            const p = JSON.parse(r.result);
+            if (!Array.isArray(p.bells) || !Array.isArray(p.schedule)) throw 0;
+            state = { ...clone(DEFAULT_STATE), ...p };
+            saveState();
+            renderAll();
+            toast('Восстановлено');
+          } catch { toast('Ошибка файла'); }
         };
-        reader.readAsText(file);
+        r.readAsText(f);
         e.target.value = '';
       });
 
-      $('btn-export').addEventListener('click', async () => {
-        const clean = { bells: state.bells, schedule: state.schedule, homework: state.homework, grades: state.grades, theme: state.theme };
-        const json = JSON.stringify(clean);
-        try { await navigator.clipboard.writeText(json); showToast('Бэкап скопирован в буфер'); }
-        catch { prompt('Скопируй бэкап:', json); }
+      $('btn-export-clip').addEventListener('click', async () => {
+        const json = JSON.stringify({ bells: state.bells, schedule: state.schedule, homework: state.homework, grades: state.grades });
+        try { await navigator.clipboard.writeText(json); toast('Скопировано'); }
+        catch { prompt('Бэкап:', json); }
       });
 
       $('btn-reset-demo').addEventListener('click', () => {
-        if (!confirm('Вернуть исходное расписание 9В и очистить замены, ДЗ и оценки?')) return;
+        if (!confirm('Сбросить всё к исходной базе 9В?')) return;
         state = clone(DEFAULT_STATE);
         saveState();
         renderAll();
-        showToast('Восстановлена база 9В');
+        toast('Сброшено');
       });
 
-      // Умный цикл таймера с паузой в фоне
+      // ==========================================
+      // URL AUTOMATION HOOKS (iOS Shortcuts / Siri)
+      // ==========================================
+      (() => {
+        const q = new URLSearchParams(location.search);
+        let handled = false;
+        if (q.has('hw')) {
+          parseAndAddSmartHw(q.get('hw') || '');
+          handled = true;
+        }
+        if (q.has('ovr')) {
+          const n = applyReplacementsText(q.get('ovr') || '', selectedDay);
+          if (n) toast(`Замены: ${n} ур.`);
+          handled = true;
+        }
+        if (q.has('note')) {
+          const k = weekDates[selectedDay].key;
+          state.overrides[k] = { ...(state.overrides[k] || {}), note: (q.get('note') || '').trim() };
+          cleanOverride(k);
+          saveState();
+          toast('Заметка добавлена');
+          handled = true;
+        }
+        if (handled) history.replaceState(null, '', location.pathname);
+      })();
+
+      // Smart Visibility Ticker
       let ticker = null;
       const startTicker = () => {
         if (ticker) clearInterval(ticker);
-        renderHero();
-        ticker = setInterval(renderHero, 1000);
+        renderLive(true);
+        ticker = setInterval(() => renderLive(false), 1000);
       };
-
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden) {
-          clearInterval(ticker);
-          ticker = null;
-        } else {
-          startTicker();
-        }
+        if (document.hidden) { clearInterval(ticker); ticker = null; }
+        else startTicker();
       });
 
       renderAll();
